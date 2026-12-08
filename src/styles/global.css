@@ -157,7 +157,7 @@ main { padding-bottom: 56px; min-height: 60vh; }
 /* Tables */
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
 table { border-collapse: collapse; width: 100%; font-size: 1rem; }
-#ctable tr.group-row th { background: var(--soft); color: var(--ink); text-align: left; position: static; border-top: 1px solid var(--line-strong); }
+#ctable tr.group-row th { white-space: normal; background: var(--soft); color: var(--ink); text-align: left; position: static; border-top: 1px solid var(--line-strong); }
 th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { background: var(--navy); color: var(--on-accent); font-weight: 700; white-space: nowrap; position: sticky; top: 0; }
 tr:last-child td { border-bottom: 0; }
@@ -169,7 +169,7 @@ tbody tr:hover { background: var(--soft); }
 .s-unverified { background: var(--amber-bg); color: var(--amber); }
 .filters { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
 .filters input[type='search'] { flex: 1 1 240px; font: inherit; padding: 10px 14px; border: 1.5px solid var(--line-strong); border-radius: var(--radius); min-height: 52px; }
-.filters select { font: inherit; padding: 10px 12px; border: 1.5px solid var(--line-strong); border-radius: var(--radius); min-height: 52px; background: var(--card); }
+.filters select { min-width: 0; max-width: 100%; font: inherit; padding: 10px 12px; border: 1.5px solid var(--line-strong); border-radius: var(--radius); min-height: 52px; background: var(--card); }
 @media (max-width: 900px) {
   #ctable thead { position: absolute; left: -9999px; }
   #ctable, #ctable tbody, #ctable tr, #ctable td { display: block; width: 100%; }
@@ -238,6 +238,7 @@ main > ol, main > ul:not(.cards):not(.changes) { max-width: 60em; }
 @media (max-width: 900px) {
   #ctable td.col-wide { display: none; }
   #ctable tr.group-row { padding: 0; }
+  #ctable .pill { white-space: normal; }
   #ctable tr.group-row th { display: block; position: static; padding: 14px 14px 10px; font-size: 1.05rem; border: 0; border-bottom: 1px solid var(--line); }
   #ctable td.cname a { display: flex; align-items: center; min-height: 48px; }
   #ctable tr { padding: 6px 14px 12px; }
