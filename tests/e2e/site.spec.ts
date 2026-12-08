@@ -277,3 +277,14 @@ test('country pages carry no raw research notes', async ({ page }) => {
     expect(text, path).not.toMatch(/expired_us_visa_ok|fetched today|re-check before publishing|verified today/i);
   }
 });
+
+test('a shared result draws no focus ring around the verdict', async ({ page }) => {
+  await page.goto('/');
+  await submit(page);
+  const shared = page.url();
+  await page.goto('about:blank');
+  await page.goto(shared);
+  const h2 = page.locator('#avr-verdict h2');
+  await expect(h2).toBeFocused();
+  expect(await h2.evaluate((e) => getComputedStyle(e).outlineStyle + '|' + getComputedStyle(e).boxShadow)).toBe('none|none');
+});

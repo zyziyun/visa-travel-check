@@ -141,7 +141,7 @@ main { padding-bottom: 56px; min-height: 60vh; }
 @media (max-width: 1023px) { .brief .quick { display: none; } }
 .next-step { background: var(--soft); border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 0 4px 4px 0; margin: 10px 0; }
 .next-step p { margin: 4px 0 0; }
-#avr-verdict h2:focus { outline: none; }
+#avr-verdict h2:focus, #avr-verdict h2:focus-visible { outline: none; box-shadow: none; }
 
 /* Before submit: a short brief instead of an empty box. */
 .brief h2 { margin-top: 0; font-size: 1.25rem; }
