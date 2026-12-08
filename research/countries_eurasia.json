@@ -1,6 +1,7 @@
 [
   {
     "country": "Georgia",
+    "nameZh": "格鲁吉亚",
     "slug": "georgia",
     "region": "Europe",
     "status": "visa_free_anyway",
@@ -12,6 +13,7 @@
     "expired_us_visa_ok": false,
     "source_url": "https://ge.china-embassy.gov.cn/xwdt/202405/t20240527_11312564.htm",
     "source_name": "Embassy of the PRC in Georgia, note on the China and Georgia ordinary passport visa exemption agreement",
+    "source_name_zh": "中国驻格鲁吉亚使馆",
     "source_quote": "单次停留不超过30日，每180日累计停留不超过90日，免办签证。 (Gloss: visa-free for single stays of up to 30 days and up to 90 days in total per 180 days.)",
     "second_source_url": "https://gc-pfiles.mfa.gov.ge/DocFiles//2023/12/14/LegalAct/37/9be1574b-1684-4cfd-89d0-d57c572df9fc.pdf",
     "verified_date": "2026-12-08",
@@ -19,6 +21,7 @@
   },
   {
     "country": "Albania",
+    "nameZh": "阿尔巴尼亚",
     "slug": "albania",
     "region": "Europe",
     "status": "visa_free_anyway",
@@ -30,6 +33,7 @@
     "expired_us_visa_ok": false,
     "source_url": "https://al.china-embassy.gov.cn/lsfw/202605/t20260512_11909342.htm",
     "source_name": "Embassy of the PRC in Albania, practical information (May 2026)",
+    "source_name_zh": "中国驻阿尔巴尼亚使馆",
     "source_quote": "在阿停留每180日累计不超过90日，可免办签证入境。 (Gloss: stays totaling no more than 90 days in each 180 days are visa-free.)",
     "second_source_url": "https://ambasadat.gov.al/poland/en/embassy-services/",
     "verified_date": "2026-12-08",
@@ -37,6 +41,7 @@
   },
   {
     "country": "Montenegro",
+    "nameZh": "黑山",
     "slug": "montenegro",
     "region": "Europe",
     "status": "unlocks",
@@ -48,6 +53,7 @@
     "expired_us_visa_ok": false,
     "source_url": "https://www.sluzbenilist.me/propisi/399550?page=2",
     "source_name": "Službeni list Crne Gore 158/2026, Uredba o viznom režimu (Government of Montenegro decree on the visa regime), Article 5",
+    "source_name_zh": "黑山政府公报",
     "source_quote": "Imaoci važećih stranih putnih isprava sa ... važećom vizom ... Sjedinjenih Američkih Država ... mogu ulaziti ... i boraviti u Crnoj Gori do 30 dana, a najduže do isteka vize (Gloss: holders of a valid US visa may enter and stay up to 30 days, at most until the visa expires.)",
     "second_source_url": "https://www.sluzbenilist.me/propisi/399550",
     "verified_date": "2026-12-08",
@@ -55,6 +61,7 @@
   },
   {
     "country": "North Macedonia",
+    "nameZh": "北马其顿",
     "slug": "north-macedonia",
     "region": "Europe",
     "status": "unlocks",
@@ -66,6 +73,7 @@
     "expired_us_visa_ok": false,
     "source_url": "https://mfa.gov.mk/en-GB/konzularni-uslugi/informacii-za-vlez-vo-rsm",
     "source_name": "Ministry of Foreign Affairs and Foreign Trade of North Macedonia, visa requirements for entering",
+    "source_name_zh": "北马其顿外交部",
     "source_quote": "a valid multiple-entry British, American or Canadian visa, inserted in the passport ... up to 15 days ... valid from 1 January 2026 to 31 December 2026",
     "second_source_url": "https://mk.china-embassy.gov.cn/lsyw/202602/t20260212_11857540.htm",
     "verified_date": "2026-12-08",
@@ -74,6 +82,7 @@
   },
   {
     "country": "Bosnia and Herzegovina",
+    "nameZh": "波斯尼亚和黑塞哥维那",
     "slug": "bosnia-and-herzegovina",
     "region": "Europe",
     "status": "visa_free_anyway",
@@ -85,6 +94,7 @@
     "expired_us_visa_ok": null,
     "source_url": "https://ba.china-embassy.gov.cn/lsfw/lsbh/201805/t20180528_2418423.htm",
     "source_name": "Embassy of the PRC in Bosnia and Herzegovina, main provisions of the visa exemption agreement",
+    "source_name_zh": "中国驻波黑使馆",
     "source_quote": "每180日停留最长不超过90日时，免办签证。 (Gloss: visa-free when staying no more than 90 days in each 180 days.)",
     "second_source_url": "https://cs.mfa.gov.cn/zggmcgx/cgqzapecswlxk/ylb/202607/t20260716_11984014.html",
     "verified_date": "2026-12-08",
@@ -92,6 +102,7 @@
   },
   {
     "country": "Serbia",
+    "nameZh": "塞尔维亚",
     "slug": "serbia",
     "region": "Europe",
     "status": "visa_free_anyway",
@@ -103,6 +114,7 @@
     "expired_us_visa_ok": false,
     "source_url": "https://rs.china-embassy.gov.cn/lsyw/tongzhi/202504/t20250418_11596760.htm",
     "source_name": "Embassy of the PRC in Serbia, notice to Chinese citizens visiting Serbia (April 2025)",
+    "source_name_zh": "中国驻塞尔维亚使馆",
     "source_quote": "每次入境后可免签停留不超过30天 ... 在此签证或居留有效期内，可免签入境塞尔维亚或在塞中转，停留期为6个月内累积不超过90天 (Gloss: up to 30 days per entry visa-free; with a valid US visa, visa-free entry or transit during its validity, up to 90 days in 6 months.)",
     "second_source_url": "https://cs.mfa.gov.cn/zggmcgx/cgqzapecswlxk/ylb/202607/t20260716_11984014.html",
     "verified_date": "2026-12-08",
@@ -110,6 +122,7 @@
   },
   {
     "country": "Moldova",
+    "nameZh": "摩尔多瓦",
     "slug": "moldova",
     "region": "Europe",
     "status": "unlocks",
@@ -121,6 +134,7 @@
     "expired_us_visa_ok": false,
     "source_url": "https://mfa.gov.md/ro/content/regimul-de-vize",
     "source_name": "Ministry of Foreign Affairs of the Republic of Moldova, visa regime page (footnote 2 to the list of visa-required states)",
+    "source_name_zh": "摩尔多瓦外交部",
     "source_quote": "Cu excepția titularilor de permis de ședere sau de viză valabilă (exceptând viza de tranzit), eliberate de ... Statele Unite ale Americii ... care pot călători în Republica Moldova pe perioada valabilității acestora. (Gloss: except holders of a valid US visa, not transit, who may travel to Moldova during its validity.)",
     "second_source_url": "https://www.evisa.gov.md/Info/CetateniStrainiNevoie?c=en-US",
     "verified_date": "2026-12-08",
@@ -128,6 +142,7 @@
   },
   {
     "country": "Armenia",
+    "nameZh": "亚美尼亚",
     "slug": "armenia",
     "region": "Europe",
     "status": "visa_free_anyway",
@@ -139,6 +154,7 @@
     "expired_us_visa_ok": null,
     "source_url": "https://am.china-embassy.gov.cn/lsqw/lszj/fhqz/202502/t20250221_11560280.htm",
     "source_name": "Embassy of the PRC in Armenia, notice on entry into force of the ordinary passport visa exemption agreement",
+    "source_name_zh": "中国驻亚美尼亚使馆",
     "source_quote": "自入境之日起每180天内累计停留不超过90天 (Gloss: up to 90 days in total in each 180 days from entry.)",
     "second_source_url": "https://www.mfa.am/en/whoneedvisa",
     "verified_date": "2026-12-08",
@@ -146,6 +162,7 @@
   },
   {
     "country": "Turkey",
+    "nameZh": "土耳其",
     "slug": "turkey",
     "region": "Europe",
     "status": "visa_free_anyway",
@@ -157,6 +174,7 @@
     "expired_us_visa_ok": null,
     "source_url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
     "source_name": "Republic of Türkiye Ministry of Foreign Affairs, visa information for foreigners",
+    "source_name_zh": "土耳其外交部",
     "source_quote": "Ordinary passport holder People's Republic of China nationals are exempt from visa up to 90 days in any 180 day period as of 2 January 2026.",
     "second_source_url": null,
     "verified_date": "2026-12-08",
@@ -164,6 +182,7 @@
   },
   {
     "country": "Saudi Arabia",
+    "nameZh": "沙特阿拉伯",
     "slug": "saudi-arabia",
     "region": "Middle East",
     "status": "not_unlocked",
@@ -179,6 +198,7 @@
     "expired_us_visa_ok": null,
     "source_url": "https://www.visitsaudi.com/en/plan-your-trip/visa-regulations",
     "source_name": "Visit Saudi (Saudi Tourism Authority), visa regulations, nationality set to China",
+    "source_name_zh": "沙特旅游局 Visit Saudi",
     "source_quote": "There are three visa types available to choose from: eVisa, Visa on arrival, Transit/Stopover Visa (shown for nationality China). FAQ: USA, UK, and Schengen tourist or business visa holders are eligible for Saudi tourist visa on arrival.",
     "second_source_url": null,
     "verified_date": "2026-12-08",
@@ -186,6 +206,7 @@
   },
   {
     "country": "United Arab Emirates",
+    "nameZh": "阿联酋",
     "slug": "united-arab-emirates",
     "region": "Middle East",
     "status": "visa_free_anyway",
@@ -197,6 +218,7 @@
     "expired_us_visa_ok": null,
     "source_url": "https://ae.china-embassy.gov.cn/lsyw/zytz/202504/t20250414_11594207.htm",
     "source_name": "Embassy of the PRC in the UAE, notice on UAE adjusting visa-free stay for Chinese citizens (14 April 2025)",
+    "source_name_zh": "中国驻阿联酋使馆",
     "source_quote": "持有效期6个月以上普通护照的中国公民可免签入境阿联酋，每180天内总停留时间不超过90天。 (Gloss: Chinese citizens with ordinary passports valid over 6 months may enter visa-free, up to 90 days per 180 days.)",
     "second_source_url": "https://cs.mfa.gov.cn/zggmcgx/cgqzapecswlxk/ylb/202607/t20260716_11984014.html",
     "verified_date": "2026-12-08",
@@ -204,6 +226,7 @@
   },
   {
     "country": "Oman",
+    "nameZh": "阿曼",
     "slug": "oman",
     "region": "Middle East",
     "status": "visa_free_anyway",
@@ -215,6 +238,7 @@
     "expired_us_visa_ok": null,
     "source_url": "https://www.fm.gov.om/en/visitors/entry-visas/",
     "source_name": "Sultanate of Oman Ministry of Foreign Affairs, entry visas (last updated 22 September 2026)",
+    "source_name_zh": "阿曼外交部",
     "source_quote": "visitors from more than 100 countries and regions are exempt from entry visas for stays up to 14 days ... China (includes Hong Kong and Macau)",
     "second_source_url": null,
     "verified_date": "2026-12-08",
@@ -222,6 +246,7 @@
   },
   {
     "country": "Qatar",
+    "nameZh": "卡塔尔",
     "slug": "qatar",
     "region": "Middle East",
     "status": "visa_free_anyway",
@@ -233,6 +258,7 @@
     "expired_us_visa_ok": null,
     "source_url": "https://cs.mfa.gov.cn/lgk1/201812/t20181214_831234.shtml",
     "source_name": "PRC MFA Consular Service, notice that the China and Qatar visa exemption agreement enters into force",
+    "source_name_zh": "中国外交部领事司",
     "source_quote": "中国公民持有效的中国护照因旅游、商务、探亲、过境等短期事由拟在卡塔尔停留不超过30天，免办签证。 (Gloss: Chinese citizens with a valid passport staying under 30 days for short-term purposes are visa-free.)",
     "second_source_url": "https://cs.mfa.gov.cn/zggmcgx/cgqzapecswlxk/ylb/202607/t20260716_11984014.html",
     "verified_date": "2026-12-08",
@@ -240,6 +266,7 @@
   },
   {
     "country": "Philippines",
+    "nameZh": "菲律宾",
     "slug": "philippines",
     "region": "Asia",
     "status": "visa_free_anyway",
@@ -251,6 +278,7 @@
     "expired_us_visa_ok": false,
     "source_url": "https://evisa.gov.ph/page/policy",
     "source_name": "Philippine Department of Foreign Affairs e-Visa portal, visa policy page",
+    "source_name_zh": "菲律宾外交部电子签网站",
     "source_quote": "Mainland Chinese for tourism with a valid or unexpired Australian, Japanese, Canadian, Schengen or US visa ... may enter the Philippines without a visa for an initial stay not exceeding seven (7) days",
     "second_source_url": null,
     "verified_date": "2026-12-08",
@@ -258,6 +286,7 @@
   },
   {
     "country": "South Korea",
+    "nameZh": "韩国",
     "slug": "south-korea",
     "region": "Asia",
     "status": "unlocks",
@@ -269,6 +298,7 @@
     "expired_us_visa_ok": false,
     "source_url": "https://overseas.mofa.go.kr/us-sanfrancisco-en/brd/m_24317/view.do?page=1&seq=24",
     "source_name": "Consulate General of the Republic of Korea in San Francisco, B-2 visa free entry for third country transit/transfer passengers",
+    "source_name_zh": "韩国驻旧金山总领馆",
     "source_quote": "Hold a confirmed onward flight ticket for departure within 30 days after entering Korea. ... Tourist/Transit (B-2), 30 days.",
     "second_source_url": "https://overseas.mofa.go.kr/in-mumbai-en/brd/m_1978/view.do?seq=759205",
     "verified_date": "2026-12-08",
@@ -276,6 +306,7 @@
   },
   {
     "country": "Japan",
+    "nameZh": "日本",
     "slug": "japan",
     "region": "Asia",
     "status": "not_unlocked",
@@ -287,9 +318,11 @@
     "expired_us_visa_ok": null,
     "source_url": "https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html",
     "source_name": "Ministry of Foreign Affairs of Japan, Exemption of Visa (Short-Term Stay)",
+    "source_name_zh": "日本外务省",
     "source_quote": "Japan has reciprocal visa exemption arrangements with 74 countries and regions listed in the table below.",
     "second_source_url": null,
     "verified_date": "2026-12-08",
-    "notes": "Page dated September 1, 2025. The table lists Hong Kong (SAR passport or BNO with right of residence), Macao (SAR passport) and Taiwan (passport with personal ID number). The People's Republic of China is not listed, and nothing on the page mentions third-country visas."
+    "notes": "Page dated September 1, 2025. The table lists Hong Kong (SAR passport or BNO with right of residence), Macao (SAR passport) and Taiwan (passport with personal ID number). The People's Republic of China is not listed, and nothing on the page mentions third-country visas.",
+    "max_stay_note": "Not applicable: a visa is needed, and the visa you are issued sets the stay."
   }
 ]

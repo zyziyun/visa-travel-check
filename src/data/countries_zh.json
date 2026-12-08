@@ -18,7 +18,15 @@
   "Up to 1 month on entry; up to 6 months only by applying for an extension": "入境一般给一个月，申请延期最多六个月",
   "Up to 3 months per Dominica; 30 days per the PRC MFA general note. Sources conflict, check embassy.": "多米尼克方面写最多 3 个月，中国外交部说明写 30 天。来源矛盾，请向使馆确认。",
   "Up to 90 consecutive days per entry on the tourist visa": "旅游签证每次入境最多连续 90 天",
-  "While the US visa is valid; no fixed day count stated": "美签有效期内均可，没有写明天数"
+  "While the US visa is valid; no fixed day count stated": "美签有效期内均可，没有写明天数",
+  "Up to 90 days, extendable by 90 more, 180 days per calendar year": "最多 90 天，可再延 90 天，每个日历年累计 180 天",
+  "Up to 90 days on the e-visa": "电子签最多 90 天",
+  "30 days, extendable once by 30 days": "30 天，可延期一次再加 30 天",
+  "180 days in any 12 months": "任意 12 个月内累计 180 天",
+  "30 days, extendable": "30 天，可以延期",
+  "14 days on the two-week visit eVisa": "两周访问电子签，14 天",
+  "Until midnight the day after arrival (transit only)": "仅限过境，最晚到抵达次日午夜",
+  "30 days per migratory year": "每个移民年度累计 30 天"
  },
  "us_visa_types": {
   "Any US visa category that allows multiple entries, including D and C1/D. Transit visas C1, C2 and C3 are not accepted. Single-entry visas do not qualify.": "任何可多次入境的美签，包括 D 和 C1/D。过境签 C1、C2、C3 不认，单次签证不算。",
@@ -52,6 +60,27 @@
   "Valid US visa sticker in the passport (or US permanent residence / re-entry permit), when transiting Korea to or from the US. E-visas do not qualify.": "护照上贴有有效美签，或有美国永久居民身份或回美证，并且是往返美国途经韩国。电子签证不算。",
   "Valid US visa. Decree 691-07 as quoted by MIREX specifies a valid multiple-entry visa; the Embassy in the US FAQ only says a valid visa. Plan on a valid multiple-entry US visa. US permanent residence also qualifies.": "有效美签。外交部引用的 691-07 号法令写的是有效多次签证，驻美使馆 FAQ 只说有效签证。按有效多次美签准备。美国永久居民也可以。",
   "Valid multiple-entry US visa, physically affixed in the passport. E-visas and separate entry permits do not count.": "贴在护照上的有效多次美签。电子签证和单独的入境许可不算。",
-  "Valid multiple-entry US visa. The page names no category limits; single-entry visas do not qualify.": "有效多次美签。页面没有写类别限制，单次签证不算。"
+  "Valid multiple-entry US visa. The page names no category limits; single-entry visas do not qualify.": "有效多次美签。页面没有写类别限制，单次签证不算。",
+  "None. A US visa does not replace the entry permit. Mainland residents studying in the US can apply for the permit on their own, and a valid US re-entry visa is one of the required documents.": "没有。美签不能代替入台证。在美国留学的大陆居民可以自己申请入台证，有效的美国再入境签证是所需材料之一。",
+  "None. China is already on Egypt's e-Visa list by nationality, and PRC nationals can also get a visa on arrival, so a US visa adds nothing.": "没有。中国本来就在埃及电子签名单上，中国公民也可以办落地签，美签不带来额外好处。",
+  "None. PRC nationals can already get a Jordan e-visa or visa on arrival by nationality; no US-visa rule applies to them.": "没有。中国公民本来就可以按国籍办约旦电子签或落地签，没有针对美签的规定。",
+  "Unknown. We could not read Bahrain's nationality eligibility lists today.": "不清楚。我们今天没能读到巴林按国籍划分的签证资格名单。",
+  "A valid US tourist visa (the Kuwait portal says 'US, UK, or Schengen valid tourist visa holder'). A US residence permit is a separate option that also asks for your occupation. Whether F-1 or J-1 student visas count as a tourist visa is not stated.": "有效的美国旅游签证，科威特签证网站写的是持有效美、英或申根旅游签证。美国居留许可是另一个选项，还会问职业。F-1 或 J-1 学生签证算不算旅游签证，网站没有说。",
+  "Transit only. Any valid US visa lets you change planes airside without a Direct Airside Transit visa. To pass through UK border control without a visa, you need a valid US visa and must be flying to or from the US (or on a reasonable journey to or from it); coming from the US, a visa you used to enter the US within the last 6 months also counts. E-visas are not accepted.": "仅限过境。任何有效美签都可以在机场禁区内转机，不用办直接过境签证。要不办签证出英国边检过境，需要有效美签，并且是飞往或来自美国的行程；从美国出发时，6 个月内用来入境美国的签证也算。电子签证不认。",
+  "None. A US visa does not replace an Irish visa. The Short-Stay Visa Waiver Programme uses a UK visitor visa, not a US visa.": "没有。美签不能代替爱尔兰签证。短期免签计划认的是英国访问签证，不是美签。",
+  "Any valid US visa (the table names no category limit). Valid Canadian, UK or EU visas also qualify.": "任何有效美签，表格没有写类别限制。有效的加拿大、英国或欧盟签证也可以。",
+  "None. Paraguay's official visa table gives no exemption for PRC citizens who hold a US visa.": "没有。巴拉圭官方签证表没有给持美签的中国公民免签。"
+ },
+ "max_stay_note": {
+  "Not applicable: a visa is needed, and the visa you are issued sets the stay.": "不适用：需要办签证，停留期以签发的签证为准。",
+  "Not stated: the entry rule itself is unverified, so no stay length is recorded.": "未注明：入境规定本身无法核实，所以没有记录停留期。",
+  "Set by the Border Force officer at entry; the Border Force pages give no fixed limit for visitors.": "由入境时的边境官员决定；边境部队网页没有给访客写固定期限。",
+  "Set by the officer at entry; no official page read states a fixed limit.": "由入境官员决定；读到的官方页面都没有写固定期限。",
+  "Set by the officer at entry; the official pages that could be read give no fixed limit.": "由入境官员决定；能读到的官方页面没有写固定期限。",
+  "Stay length depends on the visa issued; the official e-visa site was behind a bot check and its stay and fee details were not read.": "停留期取决于签发的签证；官方电子签网站有机器人验证，没能读到停留期和费用。",
+  "The e-Visa portal pages read today do not state the length of stay; the Chinese MFA country page that gave 30 days has been taken offline.": "今天读到的电子签网站页面没有写停留期；原来写 30 天的中国外交部国别页面已经下线。",
+  "No visa-free stay applies; stay is set by the Irish visa.": "没有免签停留期，以爱尔兰签证为准。",
+  "The Ministry of the Interior table does not state a stay limit for this route. The PRC MFA consular page reportedly says up to 90 days with multiple entries, but it could not be fetched today.": "内政部的表格没有写这条途径的停留期。据说中国外交部领事页面写的是最多 90 天、可多次入境，但今天没能打开。",
+  "No visa-free stay applies; stay is set by the Paraguayan visa.": "没有免签停留期，以巴拉圭签证为准。"
  }
 }

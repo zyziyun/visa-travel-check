@@ -3,7 +3,7 @@
 A static, bilingual (English and 简体中文) site for people in the U.S. on F-1, J-1, OPT, H-1B and other nonimmigrant statuses who want to take a short trip on an expired visa.
 
 1. **Automatic visa revalidation checker.** Answers whether 22 CFR 41.112(d) lets you return from Canada, Mexico or the adjacent Caribbean islands, with every reason tied to the regulation, the Federal Register, ICE, CBP or USCIS, and a verified date.
-2. **Where a U.S. visa gets a Chinese passport in.** 50 destinations, each row sourced from the destination government, its embassy or China's foreign ministry, with a verified date. Conflicting or unreadable sources are shown as "unverified, check embassy".
+2. **Where a U.S. visa gets a Chinese passport in.** 69 destinations, each row sourced from the destination government, its embassy or China's foreign ministry, with a verified date. Conflicting or unreadable sources are shown as "unverified, check embassy".
 
 Not legal advice. Border officers decide.
 

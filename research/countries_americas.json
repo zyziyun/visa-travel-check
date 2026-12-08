@@ -1,6 +1,7 @@
 [
   {
     "country": "Mexico",
+    "nameZh": "墨西哥",
     "slug": "mexico",
     "region": "Americas",
     "status": "unlocks",
@@ -12,6 +13,7 @@
     "expired_us_visa_ok": false,
     "source_url": "https://consulmex.sre.gob.mx/yuma/index.php/comunicados/64-visas-espanol",
     "source_name": "Consulado de México en Yuma (Secretaría de Relaciones Exteriores)",
+    "source_name_zh": "墨西哥驻尤马领事馆",
     "source_quote": "Si usted cuenta con una visa válida y vigente de los Estados Unidos de América, no necesita visa para entrar a México ... Ambos documentos deben ser válidos durante toda su estancia en México.",
     "second_source_url": "https://tijuana.china-consulate.gov.cn/fwzc/zxtz/202407/t20240713_11453317.htm",
     "verified_date": "2026-12-08",
@@ -19,6 +21,7 @@
   },
   {
     "country": "Canada",
+    "nameZh": "加拿大",
     "slug": "canada",
     "region": "Americas",
     "status": "not_unlocked",
@@ -30,13 +33,16 @@
     "expired_us_visa_ok": null,
     "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility/eta-x.html",
     "source_name": "Immigration, Refugees and Citizenship Canada (IRCC)",
+    "source_name_zh": "加拿大移民局 IRCC",
     "source_quote": "Your US NIV must be valid on the day you apply for your eTA, but it doesn't need to be valid when you travel to Canada. [Eligible list of 17 countries does not include China.]",
     "second_source_url": null,
     "verified_date": "2026-12-08",
-    "notes": "The eligible list fetched today is: Antigua and Barbuda, Argentina, Brazil, Costa Rica, Indonesia, Malaysia, Mexico, Morocco, Panama, Philippines, St. Kitts and Nevis, St. Lucia, St. Vincent and the Grenadines, Seychelles, Thailand, Trinidad and Tobago, Uruguay. China is absent, so a PRC passport holder gets nothing from a US visa here."
+    "notes": "The eligible list fetched today is: Antigua and Barbuda, Argentina, Brazil, Costa Rica, Indonesia, Malaysia, Mexico, Morocco, Panama, Philippines, St. Kitts and Nevis, St. Lucia, St. Vincent and the Grenadines, Seychelles, Thailand, Trinidad and Tobago, Uruguay. China is absent, so a PRC passport holder gets nothing from a US visa here.",
+    "max_stay_note": "Not applicable: a visa is needed, and the visa you are issued sets the stay."
   },
   {
     "country": "Costa Rica",
+    "nameZh": "哥斯达黎加",
     "slug": "costa-rica",
     "region": "Americas",
     "status": "unlocks",
@@ -48,6 +54,7 @@
     "expired_us_visa_ok": false,
     "source_url": "https://www.embajadadecostarica.org/wp-content/uploads/2025/12/Directrices-Generales-de-Visas-Noviembre-2025-Alcance-148-Gaceta-N%C2%B0-216-17-11-2025.pdf",
     "source_name": "Directrices Generales de Visas, Alcance 148 a La Gaceta 216 (17 Nov 2025), copy hosted by the Embassy of Costa Rica in Colombia",
+    "source_name_zh": "哥斯达黎加签证总则（驻哥伦比亚使馆转载）",
     "source_quote": "cuenten con visas o residencias que permitan múltiples ingresos en cualquier categoría, inclusive ... la visa tipo D y C1/D exclusivamente, con una vigencia mínima de 1 día natural",
     "second_source_url": "https://migracion.go.cr/wp-content/uploads/2025/11/Directrices-Generales-de-Visas-Noviembre-2025-Alcance-148-Gaceta-N%C2%B0-216-17-11-2025.pdf",
     "verified_date": "2026-12-08",
@@ -55,6 +62,7 @@
   },
   {
     "country": "Panama",
+    "nameZh": "巴拿马",
     "slug": "panama",
     "region": "Americas",
     "status": "unlocks",
@@ -66,6 +74,7 @@
     "expired_us_visa_ok": false,
     "source_url": "https://www.embassyofpanama.org/preguntas-frecuentes",
     "source_name": "Embassy of Panama in the United States",
+    "source_name_zh": "巴拿马驻美国使馆",
     "source_quote": "visa múltiple, haber sido utilizada de manera previa en el territorio del Estado otorgante y su vigencia no será inferior a seis (6) meses al momento de ingresar a territorio panameño",
     "second_source_url": "https://pa.china-embassy.gov.cn/zytz/202307/t20230704_11107189.htm",
     "verified_date": "2026-12-08",
@@ -73,6 +82,7 @@
   },
   {
     "country": "Belize",
+    "nameZh": "伯利兹",
     "slug": "belize",
     "region": "Americas",
     "status": "unlocks",
@@ -84,6 +94,7 @@
     "expired_us_visa_ok": false,
     "source_url": "https://immigration.gov.bz/visa/visa-who-qualify/",
     "source_name": "Belize Immigration and Nationality Department",
+    "source_name_zh": "伯利兹移民局",
     "source_quote": "Exemption for Belize Entry Visa for visits not exceeding 30 days ... If you hold a valid multiple entry visa or Permanent Residence Card from the United States of America.",
     "second_source_url": null,
     "verified_date": "2026-12-08",
@@ -91,6 +102,7 @@
   },
   {
     "country": "Guatemala",
+    "nameZh": "危地马拉",
     "slug": "guatemala",
     "region": "Americas",
     "status": "unverified",
@@ -102,13 +114,16 @@
     "expired_us_visa_ok": null,
     "source_url": "https://www.minex.gob.gt/din/3020-disposiciones-especiales-de-cambio-de-categoria-de-visado",
     "source_name": "Ministerio de Relaciones Exteriores de Guatemala (MINEX), not readable today",
+    "source_name_zh": "危地马拉外交部",
     "source_quote": null,
     "second_source_url": "https://igm.gob.gt/wp-content/uploads/2022/04/MANUAL-CA4-Unificado-2.pdf",
     "verified_date": "2026-12-08",
-    "notes": "All Guatemalan official pages (minex.gob.gt, igm.gob.gt, servicios.igm.gob.gt) returned 403 behind a Cloudflare bot check today, so no official text was read. Search-engine snippets of the IGM CA-4 manual and MINEX page indicate China is Category C ('China, República Popular (C) CONSULTADA') and that Category C holders of a valid US, Mexican, Canadian or Schengen visa get Category B treatment, meaning a consular visa is still needed. This conflicts with a 2016 Chinese embassy in Costa Rica notice that said US B1/B2, D or C1/D multiple-entry visa holders could enter Guatemala visa-free for 30 days; that page has since been removed. Likely real status is not_unlocked, but it is unverified."
+    "notes": "All Guatemalan official pages (minex.gob.gt, igm.gob.gt, servicios.igm.gob.gt) returned 403 behind a Cloudflare bot check today, so no official text was read. Search-engine snippets of the IGM CA-4 manual and MINEX page indicate China is Category C ('China, República Popular (C) CONSULTADA') and that Category C holders of a valid US, Mexican, Canadian or Schengen visa get Category B treatment, meaning a consular visa is still needed. This conflicts with a 2016 Chinese embassy in Costa Rica notice that said US B1/B2, D or C1/D multiple-entry visa holders could enter Guatemala visa-free for 30 days; that page has since been removed. Likely real status is not_unlocked, but it is unverified.",
+    "max_stay_note": "Not stated: the entry rule itself is unverified, so no stay length is recorded."
   },
   {
     "country": "Honduras",
+    "nameZh": "洪都拉斯",
     "slug": "honduras",
     "region": "Americas",
     "status": "unverified",
@@ -120,13 +135,16 @@
     "expired_us_visa_ok": null,
     "source_url": "https://hondurasemb.org/red-consular/visas-honduras",
     "source_name": "Embajada de Honduras en Estados Unidos",
+    "source_name_zh": "洪都拉斯驻美国使馆",
     "source_quote": "China, República Popular | Consular / Sin consulta (B) | Exento (A)",
     "second_source_url": "https://www.hondurasembassykr.com/visas",
     "verified_date": "2026-12-08",
-    "notes": "The US embassy page only says that special provisions 'pueden cambiar la categoría aplicable en determinados casos' and does not state the US-visa rule. The Honduran embassy in Seoul page says 'Los ciudadanos chinos constituyen una excepción' and need prior review and approval from Honduras. Search snippets of the PRC MFA consular page say Chinese citizens with a US, Canadian or Schengen visa valid at least 6 months may enter visa-free (A class), but cs.mfa.gov.cn redirected to an error page today, so that could not be read. No Honduran INM page was readable."
+    "notes": "The US embassy page only says that special provisions 'pueden cambiar la categoría aplicable en determinados casos' and does not state the US-visa rule. The Honduran embassy in Seoul page says 'Los ciudadanos chinos constituyen una excepción' and need prior review and approval from Honduras. Search snippets of the PRC MFA consular page say Chinese citizens with a US, Canadian or Schengen visa valid at least 6 months may enter visa-free (A class), but cs.mfa.gov.cn redirected to an error page today, so that could not be read. No Honduran INM page was readable.",
+    "max_stay_note": "Not stated: the entry rule itself is unverified, so no stay length is recorded."
   },
   {
     "country": "El Salvador",
+    "nameZh": "萨尔瓦多",
     "slug": "el-salvador",
     "region": "Americas",
     "status": "unverified",
@@ -142,6 +160,7 @@
     "expired_us_visa_ok": false,
     "source_url": "https://sv.china-embassy.gov.cn/sgdt/202009/t20200926_4845377.htm",
     "source_name": "Embassy of the PRC in El Salvador",
+    "source_name_zh": "中国驻萨尔瓦多使馆",
     "source_quote": "中国公民持有在有效期内的美国、加拿大、申根签证，可享受落地签待遇，手续费12美元。入境后最多可停留90天。 (Chinese citizens with a valid US, Canadian or Schengen visa get landing-visa treatment, fee 12 USD, stay up to 90 days.)",
     "second_source_url": "https://www.jurisprudencia.gob.sv/DocumentosBoveda/D/2/2010-2019/2019/05/D5109.PDF",
     "verified_date": "2026-12-08",
@@ -149,6 +168,7 @@
   },
   {
     "country": "Nicaragua",
+    "nameZh": "尼加拉瓜",
     "slug": "nicaragua",
     "region": "Americas",
     "status": "unverified",
@@ -160,31 +180,36 @@
     "expired_us_visa_ok": null,
     "source_url": "https://ni.china-embassy.gov.cn/zngx/202304/t20230427_11067373.htm",
     "source_name": "Embassy of the PRC in Nicaragua (visa exemption agreement notice; covers only diplomatic, service and public affairs passports)",
+    "source_name_zh": "中国驻尼加拉瓜使馆",
     "source_quote": null,
     "second_source_url": null,
     "verified_date": "2026-12-08",
-    "notes": "The China and Nicaragua mutual visa exemption (in force 2022-07-07) covers only diplomatic, service and public-affairs passports, not ordinary passports (per search snippets; the page itself was not fetched). Secondary reports (EFE, Divergentes, Artículo 66, Feb 2026) say Disposición 002-2026 abolished Category B and moved PRC ordinary passports to Category C (visa consultada). No official Nicaraguan text (mint.gob.ni, migob.gob.ni) was found or read. Under the older CA-4 rules, a US visa only moves Category C to Category B, which still needs a visa. Likely real status is not_unlocked."
+    "notes": "The China and Nicaragua mutual visa exemption (in force 2022-07-07) covers only diplomatic, service and public-affairs passports, not ordinary passports (per search snippets; the page itself was not fetched). Secondary reports (EFE, Divergentes, Artículo 66, Feb 2026) say Disposición 002-2026 abolished Category B and moved PRC ordinary passports to Category C (visa consultada). No official Nicaraguan text (mint.gob.ni, migob.gob.ni) was found or read. Under the older CA-4 rules, a US visa only moves Category C to Category B, which still needs a visa. Likely real status is not_unlocked.",
+    "max_stay_note": "Not stated: the entry rule itself is unverified, so no stay length is recorded."
   },
   {
     "country": "Colombia",
+    "nameZh": "哥伦比亚",
     "slug": "colombia",
     "region": "Americas",
     "status": "unlocks",
     "us_visa_types": "Any US visa, as long as it has more than 180 days of validity left on the day you enter Colombia.",
     "conditions_en": "PRC nationals can enter Colombia for a short stay without a Colombian visa if they hold a US visa that is still valid for more than 180 days on the day they arrive. A US visa with less than 180 days left does not qualify.",
     "conditions_zh": "中国公民持入境哥伦比亚当天剩余有效期超过180天的美国签证，可免办哥伦比亚签证短期入境。剩余有效期不足180天的美国签证不适用。",
-    "max_stay": null,
+    "max_stay": "Up to 90 days, extendable by 90 more, 180 days per calendar year",
     "authorization": null,
     "expired_us_visa_ok": false,
     "source_url": "https://cancilleria.gov.co/sites/default/files/DOCUMENTOS-2026/Visas/Lista-Paises-exigen-visa-mayo-2026.pdf",
     "source_name": "Cancillería de Colombia, Lista de países que exigen visa (May 2026)",
+    "source_name_zh": "哥伦比亚外交部",
     "source_quote": "China República Popular ... SI Exento de visa si es poseedor de visa USA o Schengen con validez superior a 180 días al momento de ingresar a Colombia",
     "second_source_url": "https://www.cancilleria.gov.co/sites/default/files/Normograma/docs/resolucion_minrelaciones_3717_2023.htm",
     "verified_date": "2026-12-08",
-    "notes": "The list's last column is headed '¿COLOMBIA LES EXIGE VISA PARA VISITAS CORTAS? (Res. 5488 2022 y 3717 de 2023)'. Resolution 3717 of 2023 on cancilleria.gov.co returned 403 today; search snippets show the same wording ('vigencia mínima de ciento ochenta (180) días al momento de ingreso'). The fetched list does not state a maximum stay or whether the visa must be multiple-entry or previously used, so max_stay is null. Admission is still at the discretion of Migración Colombia."
+    "notes": "Max stay from Migración Colombia's FAQ (Base del Conocimiento v47, 2025, migracioncolombia.gov.co), read 2026-12-08: 'El permiso es otorgado hasta por 90 días calendario, prorrogables por solicitud del extranjero hasta por 90 días más, para un total de 180 días por año calendario'. The list's last column is headed '¿COLOMBIA LES EXIGE VISA PARA VISITAS CORTAS? (Res. 5488 2022 y 3717 de 2023)'. Resolution 3717 of 2023 on cancilleria.gov.co returned 403 today; search snippets show the same wording ('vigencia mínima de ciento ochenta (180) días al momento de ingreso'). The fetched list does not state a maximum stay or whether the visa must be multiple-entry or previously used, so max_stay is null. Admission is still at the discretion of Migración Colombia."
   },
   {
     "country": "Peru",
+    "nameZh": "秘鲁",
     "slug": "peru",
     "region": "Americas",
     "status": "unlocks",
@@ -196,6 +221,7 @@
     "expired_us_visa_ok": false,
     "source_url": "https://busquedas.elperuano.pe/normaslegales/exoneran-del-requisito-de-visa-en-las-calidades-migratorias-decreto-supremo-n-069-2016-re-1423003-3",
     "source_name": "Decreto Supremo N° 069-2016-RE, Diario Oficial El Peruano",
+    "source_name_zh": "秘鲁官方公报",
     "source_quote": "Exonérese del requisito de visa temporal en las calidades migratorias de turista y negocios ... Ser titulares de visas con una vigencia mínima de seis (6) meses",
     "second_source_url": "https://cdn.www.gob.pe/uploads/document/file/3284513/2315744-exoneracion-de-visas-pas-ordinario-16-07-2026-v2.pdf?v=1784239755",
     "verified_date": "2026-12-08",
@@ -203,6 +229,7 @@
   },
   {
     "country": "Chile",
+    "nameZh": "智利",
     "slug": "chile",
     "region": "Americas",
     "status": "unlocks",
@@ -214,6 +241,7 @@
     "expired_us_visa_ok": false,
     "source_url": "https://www.chile.gob.cl/beijing/noticias/visa-de-estados-unidos-o-canada",
     "source_name": "Embajada de Chile en China (Chile en el Exterior)",
+    "source_name_zh": "智利驻华使馆",
     "source_quote": "Los nacionales de la R.P China ... portadora de cualquier visa otorgada por Canadá o EE.UU (todos los tipos de visas otorgadas, excepto la visa C) con al menos 6 meses de vigencia",
     "second_source_url": null,
     "verified_date": "2026-12-08",
@@ -221,6 +249,7 @@
   },
   {
     "country": "Argentina",
+    "nameZh": "阿根廷",
     "slug": "argentina",
     "region": "Americas",
     "status": "unlocks",
@@ -232,6 +261,7 @@
     "expired_us_visa_ok": false,
     "source_url": "https://echin.cancilleria.gob.ar/es/visas-y-exenciones",
     "source_name": "Embajada de la República Argentina en China (Cancillería)",
+    "source_name_zh": "阿根廷驻华使馆",
     "source_quote": "titulares de pasaporte ordinario y que cuenten con visa estadounidense válida y vigente ... B1/B2, B2, J, B1, O, P (P1, P2 y P3), E y H-1B ... por un plazo máximo de 30 (treinta) días",
     "second_source_url": "https://www.boletinoficial.gob.ar/detalleAviso/primera/328606/20250721",
     "verified_date": "2026-12-08",
@@ -239,6 +269,7 @@
   },
   {
     "country": "Ecuador",
+    "nameZh": "厄瓜多尔",
     "slug": "ecuador",
     "region": "Americas",
     "status": "not_unlocked",
@@ -250,9 +281,11 @@
     "expired_us_visa_ok": null,
     "source_url": "https://www.cancilleria.gob.ec/2020/06/30/lista-de-paises-que-deben-presentar-visa-al-ingresar-al-ecuador/",
     "source_name": "Ministerio de Relaciones Exteriores y Movilidad Humana del Ecuador",
+    "source_name_zh": "厄瓜多尔外交部",
     "source_quote": "Conforme la normativa, requieren visa para ingresar al Ecuador los siguientes países: ... República Popular China",
     "second_source_url": "https://www.cancilleria.gob.ec/2025/08/30/ecuador-exigira-visa-de-transeunte-a-partir-del-1-de-septiembre-de-2025/",
     "verified_date": "2026-12-08",
-    "notes": "The 2025-08-30 MFA notice lists República Popular China among nationals needing the Visa de Visitante Temporal de Transeúnte from 1 Sept 2025, applied online at https://serviciosdigitales.cancilleria.gob.ec (form 50 USD plus visa 30 USD). The 1 July 2024 suspension date comes from news reports of the MFA statement; the MFA statement itself was not fetched. Neither fetched page mentions any exception for US visa holders."
+    "notes": "The 2025-08-30 MFA notice lists República Popular China among nationals needing the Visa de Visitante Temporal de Transeúnte from 1 Sept 2025, applied online at https://serviciosdigitales.cancilleria.gob.ec (form 50 USD plus visa 30 USD). The 1 July 2024 suspension date comes from news reports of the MFA statement; the MFA statement itself was not fetched. Neither fetched page mentions any exception for US visa holders.",
+    "max_stay_note": "Not applicable: a visa is needed, and the visa you are issued sets the stay."
   }
 ]
