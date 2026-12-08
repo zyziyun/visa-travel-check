@@ -1,0 +1,10 @@
+# Vercel builds from source; skip what the build never reads so deploys upload fewer files.
+node_modules
+dist
+test-results
+playwright-report
+tests
+research/*.txt
+research/*.html
+research/*.pdf
+research/i18n
