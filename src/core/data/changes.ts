@@ -25,8 +25,8 @@ const ENTRIES: Change[] = [
   },
   {
     date: '2026-11-01',
-    en: 'Montenegro now requires a visa from Chinese passport holders, but a valid U.S. visa still gets you in for up to 30 days.',
-    zh: '黑山开始要求中国护照办签证，但持有效美签仍可免签入境，最多停留 30 天。',
+    en: 'Montenegro now requires a visa from Chinese passport holders, but a valid U.S. visa still gets you in for up to 30 days, and no later than the date the U.S. visa expires.',
+    zh: '黑山开始要求中国护照办签证，但持有效美签仍可免签入境，最多停留 30 天，并且不能超过美签到期日。',
     sources: [],
     countries: ['montenegro'],
   },
@@ -38,8 +38,8 @@ const ENTRIES: Change[] = [
   },
   {
     date: '2026-11-16',
-    en: 'A federal court in Massachusetts vacated the September 2026 rule that replaced D/S with fixed I-94 dates. Students are admitted for D/S again for now; an appeal could change that. Automatic revalidation was not affected either way.',
-    zh: '马萨诸塞州联邦法院撤销了 2026 年 9 月用固定日期取代 D/S 的新规。目前学生重新按 D/S 入境，上诉后可能再变。自动重新生效不受影响。',
+    en: 'A federal court in Massachusetts vacated the September 2026 rule that replaced D/S with fixed I-94 dates. The ICE notice does not say how CBP is endorsing I-94s now, so check yours after you return. Automatic revalidation was not affected either way.',
+    zh: '马萨诸塞州联邦法院撤销了 2026 年 9 月用固定日期取代 D/S 的新规。ICE 的通知没有说明 CBP 现在怎么签注 I-94，回来后请查一下自己的 I-94。自动重新生效不受影响。',
     sources: ['ice_vacatur', 'fr_fixed_admission'],
   },
   {

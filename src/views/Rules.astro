@@ -23,7 +23,7 @@ const nm = (c: string) => (c === 'PS' ? P.palestine : rn.of(c) ?? c);
 
   <h2>{P.exclusionsTitle}</h2>
   <p>{P.sstIntro} <strong>{SST_NATIONALITIES.map(nm).join(L.listSep)}</strong>{L.period}</p>
-  <SourceCite ids={['fr_cuba_sst', 'proc_10949', 'fr_dprk_sst']} lang={lang} />
+  <SourceCite ids={['state_sst', 'fr_cuba_sst', 'proc_10949', 'fr_dprk_sst']} lang={lang} />
   <p>{P.removed}</p>
   <SourceCite ids={['fr_sudan_rescission', 'fr_syria_rescission', 'ice_sevp_travel', 'cbp_carrier_guide']} lang={lang} />
   <p>{P.proclamations}</p>

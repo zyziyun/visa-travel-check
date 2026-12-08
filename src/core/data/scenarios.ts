@@ -61,7 +61,7 @@ const ZH = {
   mexicoExpired: s('先解决进墨西哥的问题。墨西哥驻尤马领事馆说明，美签过期就要办墨西哥签证，I-20、DS-2019 也不能代替。订行程之前先去墨西哥领事馆把签证办好。', YUMA),
   mexicoMulti: s('中国护照想免签进墨西哥，需要一张仍然有效、可以多次入境或者至少两次入境的美签。过期的美签不算，所以要先办墨西哥签证。', YUMA, TIJUANA),
   f1Docs: s('找 DSO 在 I-20 上做旅行签字。护照、过期的 F-1 签证、I-94 和资金证明都带上。', ICE),
-  only: (place: string) => s(`整趟行程只待在${place}，控制在 30 天以内，期间不要申请新的美国签证。`, CFR),
+  only: (place: string) => s(`整趟行程只待在${place}，少于 30 天，期间不要申请新的美国签证。`, CFR),
 };
 
 export const SCENARIOS: Scenario[] = [
@@ -91,7 +91,7 @@ export const SCENARIOS: Scenario[] = [
       h1: 'F-1 学生美签过期，去巴哈马玩一周',
       intro: '巴哈马属于 F、J 学生可以用自动重新生效的邻近岛屿。对中国护照来说，巴哈马和中国互免签证，所以美签过期时，去程和回程都有机会走得通。',
       steps: [
-        s('订票前先确认：整趟只去巴哈马，30 天以内回来。巴哈马在 CBP 的邻近岛屿名单上。中途只要去了别的国家，就不符合规定。', CFR, CBP, 'ina_101b5'),
+        s('订票前先确认：整趟只去巴哈马，少于 30 天回来。巴哈马在 CBP 的邻近岛屿名单上。中途只要去了别的国家，就不符合规定。', CFR, CBP, 'ina_101b5'),
         ZH.f1Docs,
         ZH.airline,
         ZH.inspect,
@@ -123,7 +123,7 @@ export const SCENARIOS: Scenario[] = [
       faq: [
         f('Does my I-20 count as a U.S. document for entering Mexico?', 'No. The Mexican consulate in Yuma lists the I-20, DS-2019, I-797A and advance parole as not accepted for entry.', YUMA),
         f('Can I drive back across the land border?', 'Yes. The rule does not depend on how you cross. Bring a printed I-94 either way.', CFR),
-        f('What if I am away exactly 30 days?', 'Treat it as a gray zone. The regulation says not more than 30 days, while the ICE student FAQ says fewer than thirty. Come back a day earlier.', CFR, ICE),
+        f('What if I am away exactly 30 days?', 'Treat it as a gray zone. The regulation says not more than 30 days, while the ICE student FAQ says less than thirty. Come back a day earlier.', CFR, ICE),
       ],
     },
     zh: {
@@ -252,7 +252,7 @@ export const SCENARIOS: Scenario[] = [
         s('把 F-1 转 H-1B 的 I-797 批准通知找出来。规定把你的旧 F-1 签证视为转换成了 H-1B，官员就是靠这张 I-797 确认的。', CFR),
         s('确认转身份时拿到的 I-94 还没到期，并且能覆盖你回来的那一天。', CFR),
         ZH.canada,
-        s('护照、旧 F-1 签证、I-797、I-94 和近期的在职证明都带上。整趟只待在加拿大，30 天以内回来。', CFR),
+        s('护照、旧 F-1 签证、I-797、I-94 和近期的在职证明都带上。整趟只待在加拿大，少于 30 天回来。', CFR),
         ZH.inspect,
         ZH.refused,
       ],
@@ -363,7 +363,7 @@ export const SCENARIOS: Scenario[] = [
       intro: '阿鲁巴在 CBP 的邻近岛屿名单上，持有效 DS-2019 的 J-1 可以用自动重新生效回美国。',
       steps: [
         s('找项目担保方在 DS-2019 上做旅行签字，并确认它的有效期能覆盖你回来的日子。', CFR8),
-        s('整趟只去阿鲁巴，30 天以内回来。阿鲁巴在 CBP 的邻近岛屿名单上。', CFR, CBP),
+        s('整趟只去阿鲁巴，少于 30 天回来。阿鲁巴在 CBP 的邻近岛屿名单上。', CFR, CBP),
         s('能不能进阿鲁巴是另一回事。订票前先看上面那一节，中国护照只有过期美签可能不够。'),
         ZH.airline,
         ZH.inspect,
@@ -393,7 +393,7 @@ export const SCENARIOS: Scenario[] = [
       ],
       faq: [
         f('My OPT is still pending. Can I go?', 'SEVP says to travel with caution while OPT is pending, because USCIS can send a request for evidence or the EAD only to a U.S. address.', ICE),
-        f('Does the 2026 fixed I-94 date rule apply to me?', 'A federal court vacated it on November 16, 2026, so for now students are admitted for D/S as before. Check your I-94 after you return.', 'ice_vacatur'),
+        f('Does the 2026 fixed I-94 date rule apply to me?', 'A federal court vacated it on November 16, 2026. The ICE notice does not say how CBP is endorsing I-94s now, so check your I-94 after you return and ask your DSO if it shows a fixed date.', 'ice_vacatur'),
       ],
     },
     zh: {
@@ -410,7 +410,7 @@ export const SCENARIOS: Scenario[] = [
       ],
       faq: [
         f('OPT 还在审，能出去吗？', 'SEVP 建议谨慎。USCIS 的补件通知和 EAD 只会寄到美国地址，人在境外可能收不到。', ICE),
-        f('2026 年那条 I-94 固定日期的新规还适用吗？', '已经在 2026 年 11 月 16 日被联邦法院撤销，目前学生仍按 D/S 入境。回来后上网查一下 I-94。', 'ice_vacatur'),
+        f('2026 年那条 I-94 固定日期的新规还适用吗？', '已经在 2026 年 11 月 16 日被联邦法院撤销。ICE 的通知没有说明 CBP 现在怎么签注 I-94，所以回来后上网查一下 I-94，如果上面是固定日期就问 DSO。', 'ice_vacatur'),
       ],
     },
   },
@@ -433,7 +433,7 @@ export const SCENARIOS: Scenario[] = [
       faq: [
         f('Can I fall back on automatic revalidation if the visa is delayed?', 'No. A visa application that is pending or refused rules it out.', CFR, ICE),
         f('Does this apply to H-1B too?', 'Yes. The regulation bars anyone who applies for a new visa during the trip.', CFR),
-        f('My earlier application is stuck in 221(g). Can I still use automatic revalidation?', 'No. SEVP lists a pending application, such as one in administrative processing, as ruling it out.', ICE, CFR),
+        f('My earlier application is stuck in 221(g). Can I still use automatic revalidation?', 'It is unclear, so do not count on it. The SEVP FAQ lists a pending application, such as one in administrative processing, as ruling it out for M students. The regulation itself only bars applying for a new visa while abroad. Ask your DSO before you travel.', ICE, CFR),
       ],
     },
     zh: {
@@ -451,7 +451,7 @@ export const SCENARIOS: Scenario[] = [
       faq: [
         f('签证被拖住了，还能退回去用自动重新生效吗？', '不能。签证申请在审或者被拒，都会排除自动重新生效。', CFR, ICE),
         f('H-1B 也一样吗？', '一样。法规对所有在行程中申请新签证的人都适用。', CFR),
-        f('之前的申请卡在 221(g)，还能用自动重新生效吗？', '不能。SEVP 把还在行政审查的申请列为排除情形之一。', ICE, CFR),
+        f('之前的申请卡在 221(g)，还能用自动重新生效吗？', '不确定，别指望它。SEVP FAQ 把还在行政审查的申请列为 M 类学生的排除情形之一，法规本身只禁止在境外期间申请新签证。出行前先问 DSO。', ICE, CFR),
       ],
     },
   },
@@ -472,7 +472,7 @@ export const SCENARIOS: Scenario[] = [
         EN.refused,
       ],
       faq: [
-        f('Is exactly 30 days fine?', 'It is a gray zone. The regulation says not more than 30 days, the ICE FAQ says fewer than thirty. Plan to come back a day earlier.', CFR, ICE),
+        f('Is exactly 30 days fine?', 'It is a gray zone. The regulation says not more than 30 days, the ICE FAQ says less than thirty. Plan to come back a day earlier.', CFR, ICE),
         f('Is a long trip a problem for my F-1 status?', 'SEVP\'s general guidance for students is to keep trips abroad under five months.', ICE),
       ],
     },
@@ -482,7 +482,7 @@ export const SCENARIOS: Scenario[] = [
       intro: '这条规定只覆盖 30 天以内的离境。第 31 天就需要有效签证了。',
       steps: [
         s('把在美国境外的天数全部算一遍，超过 30 天，这条规定就不适用。', CFR, CFR8),
-        s('二选一：要么把行程缩到 30 天以内，要么出发前先办好新的 F-1 签证。', CFR, ICE),
+        s('二选一：要么把行程缩到少于 30 天，要么出发前先办好新的 F-1 签证。', CFR, ICE),
         s('如果在墨西哥申请新签证，签证下来之前只能在那边等，被拒签就不能再以学生身份回来。', ICE),
         ZH.mexicoExpired,
         ZH.noVisaBoard,
@@ -500,7 +500,7 @@ export const SCENARIOS: Scenario[] = [
     en: {
       title: 'Exactly 30 days outside the U.S. on an expired visa',
       h1: 'Exactly 30 days: a gray zone',
-      intro: 'The regulation says "not exceeding 30 days". The ICE student FAQ says "fewer than thirty days". When two official sources disagree, plan for the stricter one.',
+      intro: 'The regulation says "not exceeding 30 days". The ICE student FAQ says "less than thirty days". When two official sources disagree, plan for the stricter one.',
       steps: [
         s('Move the return to day 29 if you can. That satisfies both the regulation and the ICE FAQ.', CFR, ICE),
         s('If you cannot move it, carry a printout of 22 CFR 41.112(d) and the CBP carrier guide section on automatic revalidation. Both say 30 days or fewer.', CFR, CBP),
@@ -546,7 +546,7 @@ export const SCENARIOS: Scenario[] = [
       ],
       faq: [
         f('What if my visa is still valid?', 'Then you return on that visa under the normal rules. The Cuba exclusion is only about automatic revalidation.', CFR),
-        f('I am a Cuban national. Can I use the rule for Mexico?', 'No. Nationals of state sponsors of terrorism, which include Cuba, cannot use automatic revalidation at all.', CFR, 'fr_cuba_sst'),
+        f('I am a Cuban national. Can I use the rule for Mexico?', 'No. The rule excludes nationals of countries the State Department identifies as supporting terrorism, and Cuba is one of them. They cannot use automatic revalidation at all.', CFR, 'state_sst', 'fr_cuba_sst'),
       ],
     },
     zh: {
@@ -562,7 +562,7 @@ export const SCENARIOS: Scenario[] = [
       ],
       faq: [
         f('签证还有效的话呢？', '那就按正常规则用这张签证回来。古巴的排除只针对自动重新生效。', CFR),
-        f('我是古巴国籍，去墨西哥能用吗？', '不能。被列为支持恐怖主义国家的公民完全不能用自动重新生效，古巴在名单上。', CFR, 'fr_cuba_sst'),
+        f('我是古巴国籍，去墨西哥能用吗？', '不能。规定排除国务院认定为支持恐怖主义的国家的公民，古巴就在其中，这些公民完全不能用自动重新生效。', CFR, 'state_sst', 'fr_cuba_sst'),
       ],
     },
   },
@@ -632,7 +632,7 @@ export const SCENARIOS: Scenario[] = [
       intro: 'M 类学生只能去加拿大和墨西哥，岛屿只对 F、J 开放。',
       steps: [
         s('对 M 类学生，法规只覆盖加拿大和墨西哥，巴哈马不在里面。', CFR8, CFR),
-        s('改去墨西哥或加拿大可以，I-20 要有 DSO 的旅行签字，行程在 30 天以内。', ICE, CFR8),
+        s('改去墨西哥或加拿大可以，I-20 要有 DSO 的旅行签字，行程少于 30 天。', ICE, CFR8),
         s('一定要去巴哈马的话，先办好新的 M-1 签证。', CFR),
         s('不管去哪，都要保证能在项目结束日期之前回来。SEVP 把这一条列为 M 类学生的条件。', ICE),
         ZH.noVisaBoard,
@@ -813,7 +813,7 @@ export const SCENARIOS: Scenario[] = [
         s('Japan is not Canada, Mexico or an adjacent island, so automatic revalidation cannot bring you back. With an expired F-1 visa you need a new one before you return.', CFR),
         s('If you apply for the new F-1 visa abroad, you cannot return until it is issued, and a refusal keeps you out as a student. Leave room in the schedule.', ICE),
         s('Getting into Japan is its own question. The section above shows what Japan asks of a mainland Chinese passport and links the Japanese government source.'),
-        s('If your F-1 visa is still valid, none of this applies. You return on it under the normal rules, with a travel-signed I-20 and a passport valid six months past your return.', CFR, ICE, 'cfr8_214_1a3'),
+        s('If your F-1 visa is still valid, none of this applies. You return on it under the normal rules, with a travel-signed I-20 and a passport valid six months past your return, unless your country is on the State Department six-month list.', CFR, ICE, 'cfr8_214_1a3', 'fam_403_9'),
         EN.noVisaBoard,
         EN.refused,
       ],
@@ -831,7 +831,7 @@ export const SCENARIOS: Scenario[] = [
         s('日本不是加拿大、墨西哥，也不是邻近岛屿，所以不能靠自动重新生效回来。F-1 签证过期的话，回美国之前要先办新签证。', CFR),
         s('如果在境外办新的 F-1 签证，签证下来之前回不了美国，被拒签就不能再以学生身份回来。行程里多留点余地。', ICE),
         s('能不能进日本是另一回事。上面那一节写了日本对中国大陆护照的要求，并附了日本政府的来源。'),
-        s('如果 F-1 签证还有效，上面这些都不用管。按正常规则用这张签证回来，I-20 要有旅行签字，护照有效期要比回来的日子多出六个月。', CFR, ICE, 'cfr8_214_1a3'),
+        s('如果 F-1 签证还有效，上面这些都不用管。按正常规则用这张签证回来，I-20 要有旅行签字，护照有效期要比回来的日子多出六个月，除非你的国家在国务院“护照额外加六个月”名单上。', CFR, ICE, 'cfr8_214_1a3', 'fam_403_9'),
         ZH.noVisaBoard,
         ZH.refused,
       ],
@@ -869,7 +869,7 @@ export const SCENARIOS: Scenario[] = [
       intro: '邻近岛屿这条不只给学生本人，F、J 学生的配偶和子女也适用。牙买加在名单上。',
       steps: [
         s('先确认 F-1 那一位身份有效，你自己也有有效的 I-20。找 F-1 的 DSO 在你的 I-20 上做旅行签字。', ICE),
-        s('整趟只待在牙买加，30 天以内回来。牙买加在 CBP 的邻近岛屿名单上，F、J 家属可以用。', CFR, CBP, 'ina_101b5'),
+        s('整趟只待在牙买加，少于 30 天回来。牙买加在 CBP 的邻近岛屿名单上，F、J 家属可以用。', CFR, CBP, 'ina_101b5'),
         s('护照、过期的 F-2 签证、你的 I-20、I-94，再加一份 F-1 的 I-20 复印件。F-1 在 OPT 期间的话，再带一份对方的 EAD 复印件。', ICE),
         ZH.airline,
         ZH.inspect,
