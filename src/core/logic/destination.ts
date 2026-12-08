@@ -47,20 +47,35 @@ export const ENTRY_TEXT: Record<EntryResult, { en: string; zh: string }> = {
   },
 };
 
-/** Entry sentence with the destination's name filled in. */
-export const entryText = (e: EntryResult, name: { en: string; zh: string }) => ({
-  en: ENTRY_TEXT[e].en.replace('{name}', name.en),
-  zh: ENTRY_TEXT[e].zh.replace('{name}', name.zh),
+type Name = { en: string; zh: string };
+/** A sentence in English and Chinese with the name filled in. `tpl` keeps the English template,
+ * which is the key French and Spanish are translated from. */
+export type Filled = { en: string; zh: string; tpl: string; nameEn: string };
+const fill = (p: { en: string; zh: string }, name: Name): Filled => ({
+  en: p.en.replace('{name}', name.en),
+  zh: p.zh.replace('{name}', name.zh),
+  tpl: p.en,
+  nameEn: name.en,
 });
 
+/** The sentence in one language. `tr` maps English text to the reader's language for fr and es. */
+export const inLang = (lang: string, f: Filled, tr: (en: string) => string) =>
+  lang === 'zh' ? f.zh : lang === 'en' ? f.en : tr(f.tpl).replace('{name}', tr(f.nameEn));
+
+/** Entry sentence with the destination's name filled in. */
+export const entryText = (e: EntryResult, name: Name) => fill(ENTRY_TEXT[e], name);
+
 /** Short badge for the entry result, named after the destination. */
-export const entryTag = (e: EntryResult, name: { en: string; zh: string }) =>
-  ({
-    ok: { en: 'Entry allowed', zh: '可以入境' },
-    ok_if_conditions: { en: 'Entry if conditions met', zh: '满足条件可入境' },
-    needs_visa: { en: `Needs a visa for ${name.en}`, zh: `需要先办${name.zh}签证` },
-    check: { en: 'Unverified', zh: '无法核实' },
-  })[e];
+export const entryTag = (e: EntryResult, name: Name) =>
+  fill(
+    {
+      ok: { en: 'Entry allowed', zh: '可以入境' },
+      ok_if_conditions: { en: 'Entry if conditions met', zh: '满足条件可入境' },
+      needs_visa: { en: 'Needs a visa for {name}', zh: '需要先办{name}签证' },
+      check: { en: 'Unverified', zh: '无法核实' },
+    }[e],
+    name,
+  );
 
 /**
  * How a verdict is shown once the trip out is known. A return that works is never shown
@@ -69,13 +84,12 @@ export const entryTag = (e: EntryResult, name: { en: string; zh: string }) =>
 export function presentVerdict(
   verdict: string,
   entry: EntryResult | undefined,
-  name: { en: string; zh: string },
-): { cls: string; en?: string; zh?: string } {
+  name: Name,
+): { cls: string; text?: Filled } {
   if (verdict === 'eligible' && entry === 'needs_visa') {
     return {
       cls: 'check',
-      en: `Coming back likely works, but you need a visa for ${name.en} first`,
-      zh: `回美国大概率没问题，但去${name.zh}要先办签证`,
+      text: fill({ en: 'Coming back likely works, but you need a visa for {name} first', zh: '回美国大概率没问题，但去{name}要先办签证' }, name),
     };
   }
   return { cls: verdict };

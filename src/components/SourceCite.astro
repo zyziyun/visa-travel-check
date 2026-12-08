@@ -3,14 +3,14 @@
 // The short form, used where many claims sit together, keeps the date in the link title and
 // the page prints it once with VerifiedLine, so the same date is not repeated on every line.
 import { getSource } from '../core/data/sources';
-import { t, type Lang } from '../core/i18n/ui';
+import { t, locale, type Lang } from '../core/i18n/ui';
 interface Props { ids: string[]; lang: Lang; short?: boolean }
 const { ids, lang, short = false } = Astro.props;
 const s = t(lang);
 const when = (v: string | null) => (v ? `${s.verified} ${v}` : s.notVerified);
 ---
 <div class="cite">
-  {s.sources}{lang === 'zh' ? '：' : ': '}
+  {s.sources}{locale(lang).colon}
   {ids.map((id, i) => {
     const src = getSource(id);
     return (

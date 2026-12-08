@@ -2,6 +2,8 @@
 // tested truth table, so the page and the tests can never disagree.
 // Every step or FAQ answer that states a rule cites ids from ./sources.
 import { CASES } from './avr-cases';
+import { translateDeep } from '../i18n/content';
+import type { Lang } from '../i18n/ui';
 
 /** A practical step. `sources` is empty only when the step states no rule. */
 export interface Step { text: string; sources: string[] }
@@ -1001,3 +1003,6 @@ export const scenarioCase = (s: Scenario) => {
   if (!c) throw new Error(`Scenario ${s.slug} points to a missing case: ${s.caseName}`);
   return c;
 };
+
+/** A scenario's text in the reader's language. French and Spanish are translated from English. */
+export const scenarioText = (sc: Scenario, lang: Lang): Scenario['en'] => (lang === 'zh' ? sc.zh : translateDeep(lang, sc.en));

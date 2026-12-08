@@ -1,8 +1,11 @@
 // Copy for /rules/: every condition of automatic revalidation, and the exclusions.
 import type { Lang } from '../ui';
+import zh from '../locales/zh/rules';
+import fr from '../locales/fr/rules';
+import es from '../locales/es/rules';
 
 /** Heading, plain-language body, and the source ids that back it. */
-type Rule = [string, string, string[]];
+export type Rule = [string, string, string[]];
 
 const en = {
   title: 'Automatic revalidation rules and sources',
@@ -32,32 +35,7 @@ const en = {
   allSources: 'All sources',
 };
 
-const zh: typeof en = {
-  title: '自动重新生效规则与官方来源',
-  description: '22 CFR 41.112(d) 和 8 CFR 214.1(b) 的逐条中文说明、邻近岛屿名单、国籍排除名单，以及每条规则的官方来源和核实日期。',
-  h1: '规则与来源',
-  lede: '下面每一条都必须满足。我们只引用联邦法规、联邦公报和美国政府网站。',
-  rules: [
-    ['签证本身', '过期的非移民签证可以被视为自动延长到你申请重新入境那天。如果你在美国境内转换过身份，旧签证无论是否过期，都可以被视为转换成新类别。', ['cfr22_41_112d']],
-    ['去哪里', '只能是加拿大、墨西哥。F、J 学生和家属还可以去邻近岛屿，古巴除外。M 类学生只能去加拿大和墨西哥。整段时间只能在这些地方。', ['cfr22_41_112d', 'cfr8_214_1b', 'ina_101b5', 'cbp_carrier_guide']],
-    ['多久', '不超过 30 天。ICE 学生 FAQ 写的是“少于 30 天”，所以刚好 30 天属于灰色地带。', ['cfr22_41_112d', 'ice_sevp_travel']],
-    ['I-94 和学生文件', 'I-94 显示未过期的停留期、延期或 D/S；F 学生需要有效的 I-20，J 需要有效的 DS-2019；你必须在获准停留期内返回。2026 年 9 月 15 日生效的新规曾用固定日期取代 D/S，但已在 2026 年 11 月 16 日被联邦法院撤销，目前学生仍按 D/S。上诉后可能再变。自动重新生效本身一直没有变。', ['cfr22_41_112d', 'cfr8_214_1b', 'ice_vacatur']],
-    ['身份', '一直保持身份，并打算回来后继续这个身份。F 和 M 学生的 SEVIS 记录被 terminated 就不能用。J 交流访问者的情况条文没写那么直接，记录被 terminated 时先联系项目担保方。', ['cfr22_41_112d', 'ice_sevp_travel']],
-    ['护照', '持有效护照，并且一般要比停留期多出六个月有效期。国务院列出了护照有效期可以按到期日再加六个月计算的国家，这些国家的护照只需覆盖停留期。中国大陆不在名单上，中国香港、中国澳门、中国台湾在。', ['cfr22_41_112d', 'cfr8_214_1a3', 'fam_403_9']],
-    ['审理中的申请', '转换身份（包括 cap-gap 期间 F-1 转 H-1B）审理中出境，会被视为放弃。F、J 按 2026 年新规向 USCIS 递交的延期申请，新规被撤销后怎么处理不明确，出行前问 DSO。绿卡申请审理中出境，除 H、L 身份外，没有回美证会被视为放弃。', ['uscis_capgap', 'ice_vacatur', 'cfr8_245_2a4']],
-    ['豁免', '不需要 INA 212(d)(3) 豁免。', ['cfr22_41_112d']],
-    ['新签证', '行程中没有申请新签证。SEVP 还说明，申请了还没签发或被拒签都不行。', ['cfr22_41_112d', 'ice_sevp_travel']],
-    ['国籍', '被列为支持恐怖主义国家的公民不适用。规定看的是国籍，不是护照，所以双重国籍也算。', ['cfr22_41_112d']],
-  ],
-  palestine: '巴勒斯坦权力机构证件',
-  exclusionsTitle: '国籍排除，以及官方来源不一致的地方',
-  sstIntro: '支持恐怖主义国家由国务卿认定，国务院每年在《恐怖主义国别报告》里更新。截至最近一次核实，被列入的是：',
-  removed: '苏丹（2020 年移出）和叙利亚（2026 年 8 月 24 日移出）已经不在名单上，但 ICE 学生 FAQ 和 CBP 承运人指南还把它们列为排除对象。这两个国籍我们一律显示“无法核实”。',
-  proclamations: '2025 年两份总统公告限制以下国籍入境。公告只适用于生效日在美国境外、且当时没有有效签证的人，它和自动重新生效的关系没有写明，所以我们显示“无法核实”：',
-  fullSuspension: '全面暂停：',
-  partialSuspension: '部分暂停（只涉及 B、F、M、J 签证）：',
-  islandsTitle: '邻近岛屿名单（CBP）',
-  allSources: '全部来源',
-};
+export type RulesCopy = typeof en;
 
-export const rulesCopy = (lang: Lang) => (lang === 'zh' ? zh : en);
+
+export const rulesCopy = (lang: Lang): RulesCopy => ({ en, zh, fr, es })[lang];

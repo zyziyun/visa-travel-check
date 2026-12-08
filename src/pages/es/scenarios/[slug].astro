@@ -1,0 +1,7 @@
+---
+import V from '../../../views/Scenario.astro';
+import { SCENARIOS } from '../../../core/data/scenarios';
+export function getStaticPaths() { return SCENARIOS.map((sc) => ({ params: { slug: sc.slug }, props: { sc } })); }
+const { sc } = Astro.props;
+---
+<V lang="es" sc={sc} />

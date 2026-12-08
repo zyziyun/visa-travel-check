@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Checker from '../components/Checker.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Affiliate from '../components/Affiliate.astro';
-import { SCENARIOS } from '../core/data/scenarios';
+import { SCENARIOS, scenarioText } from '../core/data/scenarios';
 import { COUNTRIES } from '../core/data/countries';
 import { SITE } from '../config/site';
 import { t, href, locale, type Lang } from '../core/i18n/ui';
@@ -56,7 +56,7 @@ const jsonLd = [
   <h2>{P.situations}</h2>
   <ul class="cards">
     {SCENARIOS.slice(0, 9).map((sc) => (
-      <li><a class="card" href={href(lang, `/scenarios/${sc.slug}/`)}><strong>{sc[lang].h1}</strong><span class="small muted">{L.firstSentence(sc[lang].intro)}</span></a></li>
+      <li><a class="card" href={href(lang, `/scenarios/${sc.slug}/`)}><strong>{scenarioText(sc, lang).h1}</strong><span class="small muted">{L.firstSentence(scenarioText(sc, lang).intro)}</span></a></li>
     ))}
   </ul>
   <p><a href={href(lang, '/scenarios/')}>{P.allSituations}</a></p>

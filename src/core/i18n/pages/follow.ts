@@ -1,5 +1,8 @@
 // Copy for the follow box shown at the end of country and scenario pages.
 import type { Lang } from '../ui';
+import zh from '../locales/zh/follow';
+import fr from '../locales/fr/follow';
+import es from '../locales/es/follow';
 
 const en = {
   label: 'Rule change alerts',
@@ -11,14 +14,7 @@ const en = {
   qrCaption: 'Scan to join the WeChat group for updates',
 };
 
-const zh: typeof en = {
-  label: '规则变化提醒',
-  title: '规则变了怎么知道',
-  body: '每次官方规则或名单变化，我们会记在变更记录里并更新核实日期。不需要注册，用 RSS 订阅就行。',
-  changeLog: '变更记录',
-  xiaohongshu: '小红书',
-  qrAlt: '微信群二维码',
-  qrCaption: '扫码进群，规则有变第一时间说',
-};
+export type FollowCopy = typeof en;
 
-export const followCopy = (lang: Lang) => (lang === 'zh' ? zh : en);
+
+export const followCopy = (lang: Lang): FollowCopy => ({ en, zh, fr, es })[lang];

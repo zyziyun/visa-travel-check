@@ -5,12 +5,13 @@ import SourceCite from '../components/SourceCite.astro';
 import VerifiedLine from '../components/VerifiedLine.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Affiliate from '../components/Affiliate.astro';
-import { type Scenario, scenarioCase } from '../core/data/scenarios';
+import { type Scenario, scenarioCase, scenarioText } from '../core/data/scenarios';
 import { withDefaults } from '../core/data/avr-cases';
 import { evaluate } from '../core/logic/avr';
 import { checklist } from '../core/logic/checklist';
 import { getCountry } from '../core/data/countries';
-import { destinationEntry, entryText, entryTag, presentVerdict } from '../core/logic/destination';
+import { destinationEntry, entryText, entryTag, presentVerdict, inLang } from '../core/logic/destination';
+import { trFor } from '../core/i18n/content';
 import { SITE } from '../config/site';
 import { t, href, pick, locale, type Lang } from '../core/i18n/ui';
 import { scenarioCopy } from '../core/i18n/pages/scenario';
@@ -28,11 +29,12 @@ const country = sc.country ? getCountry(sc.country) : undefined;
 const entry = country ? destinationEntry(country, input.visaStamp, input.visaEntries) : undefined;
 const nm = country ? { en: country.country, zh: country.nameZh } : { en: '', zh: '' };
 const pv = presentVerdict(r.verdict, input.nationality === 'CN' ? entry : undefined, nm);
-const headline = pv.en ? pick(lang, pv.en, pv.zh!) : s.verdict[r.verdict];
+const tr = trFor(lang);
+const headline = pv.text ? inLang(lang, pv.text, tr) : s.verdict[r.verdict];
 const P = scenarioCopy(lang);
 const dot = locale(lang).period === '.' ? '. ' : '。';
 const shareHash = new URLSearchParams(Object.entries(input).map(([k, v]) => [k, String(v)])).toString();
-const L = sc[lang];
+const L = scenarioText(sc, lang);
 const citedIds = [...new Set([...reasons, ...items, ...L.steps, ...L.faq].flatMap((x) => x.sources))];
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
@@ -61,7 +63,7 @@ const jsonLd = [
   {country && entry && input.nationality === 'CN' && (
     <>
       <h2>{P.gettingIn(countryName(country, lang))}</h2>
-      <p data-entry={entry}><span class={`tag ${entry === 'needs_visa' ? 'fail' : entry === 'check' ? 'check' : 'ok'}`}>{pick(lang, entryTag(entry, nm).en, entryTag(entry, nm).zh)}</span> <strong>{pick(lang, entryText(entry, nm).en, entryText(entry, nm).zh)}</strong></p>
+      <p data-entry={entry}><span class={`tag ${entry === 'needs_visa' ? 'fail' : entry === 'check' ? 'check' : 'ok'}`}>{inLang(lang, entryTag(entry, nm), tr)}</span> <strong>{inLang(lang, entryText(entry, nm), tr)}</strong></p>
       <p class="small">{conditions(country, lang)} <a href={href(lang, `/countries/${country.slug}/`)}>{P.details}</a></p>
     </>
   )}

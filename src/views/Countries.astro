@@ -64,9 +64,9 @@ const jsonLd = {
       </thead>
       <tbody>
         {rows.map((c) => (
-          <tr data-region={c.region} data-status={c.status} data-name={`${c.country} ${c.nameZh}`.toLowerCase()}>
+          <tr data-region={c.region} data-status={c.status} data-name={`${c.country} ${c.nameZh} ${countryName(c, lang)}`.toLowerCase()}>
             <td class="cname"><a href={href(lang, `/countries/${c.slug}/`)}>{countryName(c, lang)}</a></td>
-            <td><span class={`pill s-${c.status}`} data-expires={c.expires}>{s.countryStatus[c.status]}</span></td>
+            <td><span class={`pill s-${c.status}`} data-expires={c.expires} data-lapsed={s.countryStatus.unverified}>{s.countryStatus[c.status]}</span></td>
             <td class="small col-wide" data-label={P.colVisas}>{c.status === 'unlocks' ? visaTypes(c, lang) : <span class="muted">{P.na}</span>}</td>
             <td class="small" data-label={P.colExpired}>{c.status === 'unlocks' ? expiredLabel(c.expired_us_visa_ok) : <span class="muted">{P.na}</span>}</td>
             <td class="small" data-label={P.colStay}>{stayOrNote(c, lang) ?? P.stayNotStated}</td>

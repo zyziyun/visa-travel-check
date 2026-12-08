@@ -1,26 +1,37 @@
 ---
+// One static 404 serves every language, so the page swaps to the language in the URL prefix.
 import Base from '../layouts/Base.astro';
+import { t, href, LANGS, LANG_TAGS, LANG_NAMES } from '../core/i18n/ui';
+const links = ['/', '/countries/', '/scenarios/', '/rules/'] as const;
+const copy = Object.fromEntries(LANGS.map((l) => {
+  const s = t(l);
+  const labels = [s.nav.checker, s.nav.countries, s.nav.scenarios, s.nav.rules];
+  return [l, { tag: LANG_TAGS[l], title: `${s.notFoundTitle} | ${s.siteName}`, h: s.notFoundTitle, p: s.notFoundBody, disclaimer: `<strong>${s.disclaimerTitle}</strong> ${s.disclaimer}`, links: links.map((p, i) => [href(l, p), labels[i]]), langName: LANG_NAMES[l] }];
+}));
+const en = t('en');
 ---
-<Base lang="en" title="Page not found" description="This page does not exist." path="/404/" noindex>
-  <h1 id="nf-h">Page not found</h1>
-  <p id="nf-p">The link may be old, or the page may have moved. Try one of these:</p>
+<Base lang="en" title={en.notFoundTitle} description={en.notFoundBody} path="/404/" noindex>
+  <h1 id="nf-h">{en.notFoundTitle}</h1>
+  <p id="nf-p">{en.notFoundBody}</p>
   <ul id="nf-links">
-    <li><a href="/">Automatic revalidation checker</a></li>
-    <li><a href="/countries/">Where a U.S. visa gets a Chinese passport in</a></li>
-    <li><a href="/scenarios/">Common cases</a></li>
-    <li><a href="/rules/">Rules and sources</a></li>
+    {links.map((p, i) => <li><a href={p}>{[en.nav.checker, en.nav.countries, en.nav.scenarios, en.nav.rules][i]}</a></li>)}
   </ul>
-  <script is:inline>
-    if (location.pathname.startsWith('/zh/')) {
-      document.documentElement.lang = 'zh-CN';
-      document.title = '页面不存在 | 美签出行自查';
-      document.getElementById('nf-h').textContent = '页面不存在';
-      document.getElementById('nf-p').textContent = '链接可能过期了，或者页面换了地址。可以试试这些：';
+  <script is:inline define:vars={{ copy }}>
+    const m = location.pathname.match(/^\/(zh|fr|es)(?=\/)/);
+    const c = m && copy[m[1]];
+    if (c) {
+      document.documentElement.lang = c.tag;
+      document.title = c.title;
+      document.getElementById('nf-h').textContent = c.h;
+      document.getElementById('nf-p').textContent = c.p;
+      const esc = (x) => x.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
       const nav = document.querySelector('.site-header nav');
-      if (nav) nav.innerHTML = '<a href="/zh/">自动重新生效自查</a><a href="/zh/countries/">有美签能去哪</a><a href="/zh/scenarios/">常见情况</a><a href="/zh/rules/">规则与来源</a><a class="lang" href="/" hreflang="en" lang="en">English</a>';
-      const banner = document.querySelector('.disclaimer .wrap');
-      if (banner) banner.innerHTML = '<strong>不构成法律意见。</strong> 本站整理官方规定，帮你弄清楚该问什么。它不是法律意见，能否入境由边境官员最终决定。出行前请和学校 DSO、雇主的移民律师或使馆确认。';
-      document.getElementById('nf-links').innerHTML = '<li><a href="/zh/">自动重新生效自查</a></li><li><a href="/zh/countries/">有美签能去哪</a></li><li><a href="/zh/scenarios/">常见情况</a></li><li><a href="/zh/rules/">规则与来源</a></li>';
+      if (nav) nav.innerHTML = c.links.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('');
+      const banner = document.querySelector('.disc-text');
+      if (banner) banner.innerHTML = c.disclaimer;
+      const sum = document.querySelector('.lang-menu summary');
+      if (sum) sum.lastChild.textContent = ' ' + c.langName;
+      document.getElementById('nf-links').innerHTML = c.links.map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join('');
     }
   </script>
 </Base>

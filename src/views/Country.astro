@@ -5,8 +5,9 @@ import AdSlot from '../components/AdSlot.astro';
 import Affiliate from '../components/Affiliate.astro';
 import { type Country } from '../core/data/countries';
 import { ADJACENT_ISLANDS, CONTIGUOUS } from '../core/data/avr-data';
-import { destinationEntry, entryText } from '../core/logic/destination';
-import { SCENARIOS } from '../core/data/scenarios';
+import { trFor } from '../core/i18n/content';
+import { destinationEntry, entryText, inLang } from '../core/logic/destination';
+import { SCENARIOS, scenarioText } from '../core/data/scenarios';
 import { SITE } from '../config/site';
 import { t, href, locale, type Lang } from '../core/i18n/ui';
 import { countryCopy } from '../core/i18n/pages/country';
@@ -21,7 +22,7 @@ const isIsland = ADJACENT_ISLANDS.some((p) => p.countryPage === c.slug);
 const withValid = destinationEntry(c, 'unexpired');
 const withExpired = destinationEntry(c, 'expired');
 const nm = { en: c.country, zh: c.nameZh };
-const entry = (e: typeof withValid) => entryText(e, nm)[lang];
+const entry = (e: typeof withValid) => inLang(lang, entryText(e, nm), trFor(lang));
 const srcName = sourceName(c, lang);
 const stay = stayOrNote(c, lang) ?? P.stayNotStated;
 const related = SCENARIOS.filter((x) => x.country === c.slug);
@@ -38,7 +39,7 @@ const jsonLd = [
 <Base lang={lang} title={title} description={description} path={`/countries/${c.slug}/`} jsonLd={jsonLd}>
   <p class="breadcrumbs"><a href={href(lang, '/countries/')}>{s.nav.countries}</a> / {name}</p>
   <h1>{P.h1(name)}</h1>
-  <p><span class={`pill s-${c.status}`} data-expires={c.expires}>{s.countryStatus[c.status]}</span> <span class="small muted">{s.verified} <time datetime={c.verified_date}>{c.verified_date}</time></span></p>
+  <p><span class={`pill s-${c.status}`} data-expires={c.expires} data-lapsed={s.countryStatus.unverified}>{s.countryStatus[c.status]}</span> <span class="small muted">{s.verified} <time datetime={c.verified_date}>{c.verified_date}</time></span></p>
   {c.expires && (
     <div class="verdict v-check" role="note"><p><strong>{P.lapses(c.expires)}</strong> {P.lapsesAfter}</p></div>
   )}
@@ -71,7 +72,7 @@ const jsonLd = [
   {related.length > 0 && (
     <>
       <h3>{P.related}</h3>
-      <ul>{related.map((x) => <li><a href={href(lang, `/scenarios/${x.slug}/`)}>{x[lang].h1}</a></li>)}</ul>
+      <ul>{related.map((x) => <li><a href={href(lang, `/scenarios/${x.slug}/`)}>{scenarioText(x, lang).h1}</a></li>)}</ul>
     </>
   )}
   <AdSlot slot="inArticle" />

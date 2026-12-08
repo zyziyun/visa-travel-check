@@ -2,17 +2,19 @@
 // modules the static pages and tests use, so a result here matches a scenario page.
 import { evaluate, DEFAULT_INPUT, FIELDS, STUDENT_ANY, type AvrInput, type Verdict } from '../core/logic/avr';
 import { checklist } from '../core/logic/checklist';
-import { destinationEntry, entryText, entryTag, presentVerdict, liveStatus, type EntryResult, type DestEntry } from '../core/logic/destination';
+import { destinationEntry, entryText, entryTag, presentVerdict, liveStatus, inLang, type EntryResult, type DestEntry } from '../core/logic/destination';
 import { checkerCopy } from '../core/i18n/checker';
 import type { Lang } from '../core/i18n/ui';
 
 
 export interface CheckerData {
   lang: Lang;
-  ui: { verdict: Record<Verdict, string>; effect: Record<string, string>; sources: string; verified: string; notVerified: string };
+  ui: { verdict: Record<Verdict, string>; effect: Record<string, string>; sources: string; verified: string; notVerified: string; colon: string };
   sources: Record<string, { title: string; short: string; url: string; verified: string | null }>;
   destEntry: Record<string, DestEntry>;
   destNames: Record<string, string>;
+  /** English to reader's language for engine text; empty for en and zh. */
+  tr: Record<string, string>;
   countryBase: string;
 }
 
@@ -20,7 +22,9 @@ const esc = (x: string) => x.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 export function initChecker(data: CheckerData) {
   const C = checkerCopy(data.lang);
-  const zh = data.lang === 'zh';
+  const lang = data.lang;
+  const tr = (en: string) => data.tr[en] ?? en;
+  const say = (x: { en: string; zh: string }) => (lang === 'zh' ? x.zh : lang === 'en' ? x.en : tr(x.en));
   const $ = (id: string) => document.getElementById(id)!;
   const form = $('avr-form') as HTMLFormElement;
   const track = (name: string, props?: Record<string, string>) => {
@@ -73,7 +77,7 @@ export function initChecker(data: CheckerData) {
     const r = evaluate(input);
     const dest = destFor(input);
     const pv = dest ? presentVerdict(r.verdict, dest.entry, { en: dest.d.name, zh: dest.d.name }) : { cls: r.verdict };
-    return { r, dest, cls: pv.cls, text: pv.en ? (zh ? pv.zh! : pv.en) : data.ui.verdict[r.verdict] };
+    return { r, dest, cls: pv.cls, text: pv.text ? inLang(lang, pv.text, tr) : data.ui.verdict[r.verdict] };
   }
 
   function updateQuick() {
@@ -123,7 +127,7 @@ export function initChecker(data: CheckerData) {
     const order = { fail: 0, check: 1, ok: 2, info: 3 } as const;
     const reasons = r.reasons.filter((x) => r.verdict !== 'not_eligible' || x.effect !== 'ok').slice().sort((a, b) => order[a.effect] - order[b.effect]);
     $('avr-reasons').innerHTML = reasons
-      .map((x) => `<li class="${x.effect}" data-reason="${x.id}"><span class="tag ${x.effect}">${esc(data.ui.effect[x.effect])}</span>${esc(zh ? x.zh : x.en)}<div class="cite">${data.ui.sources}${zh ? '：' : ': '}${cite(x.sources, dates)}</div></li>`)
+      .map((x) => `<li class="${x.effect}" data-reason="${x.id}"><span class="tag ${x.effect}">${esc(data.ui.effect[x.effect])}</span>${esc(say(x))}<div class="cite">${data.ui.sources}${data.ui.colon}${cite(x.sources, dates)}</div></li>`)
       .join('');
 
     const destWrap = $('avr-dest');
@@ -146,7 +150,7 @@ export function initChecker(data: CheckerData) {
       const next = entry === 'needs_visa' || entry === 'check'
         ? `<div class="next-step"><strong>${esc(C.nextTitle)}</strong><p>${esc(entry === 'needs_visa' ? C.nextVisa(d.name) : C.nextCheck(d.name))} <a href="${esc(d.sourceUrl)}" target="_blank" rel="noopener">${esc(d.sourceName)}</a></p></div>`
         : '';
-      destBody.innerHTML = `<p data-entry="${entry}"><span class="tag ${tone}">${esc(zh ? tag.zh : tag.en)}</span><strong>${esc(zh ? msg.zh : msg.en)}</strong></p>${next}<p class="small">${esc(d.text)} <a href="${data.countryBase}${d.slug}/">${esc(C.detailsLink)}</a></p>`;
+      destBody.innerHTML = `<p data-entry="${entry}"><span class="tag ${tone}">${esc(inLang(lang, tag, tr))}</span><strong>${esc(inLang(lang, msg, tr))}</strong></p>${next}<p class="small">${esc(d.text)} <a href="${data.countryBase}${d.slug}/">${esc(C.detailsLink)}</a></p>`;
     } else if (input.nationality !== 'CN' && data.destNames[input.destination]) {
       destWrap.hidden = false;
       destBody.innerHTML = `<p class="small" data-entry="other-passport">${esc(C.destOther(data.destNames[input.destination]))}</p>`;
@@ -156,7 +160,7 @@ export function initChecker(data: CheckerData) {
     if (r.verdict === 'eligible' || r.verdict === 'check') {
       listWrap.hidden = false;
       $('avr-checklist').innerHTML = checklist(input)
-        .map((i) => `<li>${esc(zh ? i.zh : i.en)}<div class="cite">${cite(i.sources, dates)}</div></li>`)
+        .map((i) => `<li>${esc(say(i))}<div class="cite">${cite(i.sources, dates)}</div></li>`)
         .join('');
     } else listWrap.hidden = true;
 

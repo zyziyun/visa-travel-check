@@ -1,19 +1,16 @@
 ---
 import { AFFILIATE, isPlaceholder } from '../config/site';
-import type { Lang } from '../core/i18n/ui';
+import { t, type Lang } from '../core/i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const s = t(lang);
 const a = AFFILIATE.travelInsurance;
 const live = a.enabled && !isPlaceholder(a.url);
 ---
 {live ? (
-  <aside class="affiliate card" aria-label={lang === 'zh' ? '赞助' : 'Sponsored'}>
-    <p class="small muted">{lang === 'zh' ? '赞助链接' : 'Sponsored link'}</p>
-    <p>
-      {lang === 'zh'
-        ? '出境前先确认你的医保在国外是否报销。如果不报销，可以考虑买一份旅行医疗险。'
-        : 'Check whether your health plan covers you abroad. If it does not, consider travel medical cover.'}
-    </p>
+  <aside class="affiliate card" aria-label={s.sponsored}>
+    <p class="small muted">{s.sponsoredLink}</p>
+    <p>{s.affiliatePitch}</p>
     <a class="btn secondary plausible-event-name=Affiliate+Click" href={a.url} rel="sponsored noopener" target="_blank">{a.partnerName}</a>
   </aside>
 ) : import.meta.env.DEV ? (

@@ -6,6 +6,7 @@ import { STATUSES } from '../core/logic/avr';
 import { destEntryFor } from '../core/data/countries';
 import { SOURCES } from '../core/data/sources';
 import { t, href, pick, locale, type Lang } from '../core/i18n/ui';
+import { ENGINE_MAPS } from '../core/i18n/content';
 import { checkerCopy } from '../core/i18n/checker';
 import type { CheckerData } from '../lib/checker-client';
 
@@ -29,7 +30,8 @@ const nationalities = [
 const places = [...CONTIGUOUS, ...ADJACENT_ISLANDS];
 const clientData: CheckerData = {
   lang,
-  ui: { verdict: s.verdict, effect: s.effect, sources: s.sources, verified: s.verified, notVerified: s.notVerified },
+  ui: { verdict: s.verdict, effect: s.effect, sources: s.sources, verified: s.verified, notVerified: s.notVerified, colon: locale(lang).colon },
+  tr: ENGINE_MAPS[lang] ?? {},
   sources: Object.fromEntries(Object.values(SOURCES).map((x) => [x.id, { title: x.title, short: x.short ?? x.title, url: x.url, verified: x.verified ?? null }])),
   destEntry: destEntryFor(lang),
   destNames: Object.fromEntries(places.map((p) => [p.id, pick(lang, p.en, p.zh)])),

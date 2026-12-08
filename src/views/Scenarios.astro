@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SCENARIOS, scenarioCase } from '../core/data/scenarios';
+import { SCENARIOS, scenarioCase, scenarioText } from '../core/data/scenarios';
 import { withDefaults } from '../core/data/avr-cases';
 import { evaluate } from '../core/logic/avr';
 import { t, href, type Lang } from '../core/i18n/ui';
@@ -16,7 +16,7 @@ const rows = SCENARIOS.map((sc) => ({ sc, v: evaluate(withDefaults(scenarioCase(
   <p class="lede">{P.lede}</p>
   <ul class="cards">
     {rows.map(({ sc, v }) => (
-      <li><a class="card" href={href(lang, `/scenarios/${sc.slug}/`)}><strong>{sc[lang].h1}</strong><span class={`tag ${v === 'eligible' ? 'ok' : v === 'not_eligible' ? 'fail' : v === 'check' ? 'check' : 'info'}`}>{s.verdictShort[v]}</span></a></li>
+      <li><a class="card" href={href(lang, `/scenarios/${sc.slug}/`)}><strong>{scenarioText(sc, lang).h1}</strong><span class={`tag ${v === 'eligible' ? 'ok' : v === 'not_eligible' ? 'fail' : v === 'check' ? 'check' : 'info'}`}>{s.verdictShort[v]}</span></a></li>
     ))}
   </ul>
 </Base>

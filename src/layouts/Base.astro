@@ -3,7 +3,7 @@ import '../styles/global.css';
 import { existsSync } from 'node:fs';
 import { SITE, ANALYTICS } from '../config/site';
 import { cssVariables } from '../core/tokens';
-import { t, href, altPath, type Lang } from '../core/i18n/ui';
+import { t, href, LANGS, LANG_NAMES, LANG_TAGS, type Lang } from '../core/i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -22,26 +22,26 @@ const cardPath = pageCard ? `/og/${pageCard[1]}/${pageCard[2]}.jpg` : undefined;
 const ogImage = Astro.props.ogImage ?? (cardPath && existsSync(`${process.cwd()}/public${cardPath}`) ? cardPath : '/og.png');
 const s = t(lang);
 const canonical = new URL(href(lang, path), SITE.url).toString();
-const enUrl = new URL(href('en', path), SITE.url).toString();
-const zhUrl = new URL(href('zh', path), SITE.url).toString();
-const other = lang === 'en' ? 'zh' : 'en';
-const otherHref = altPath(lang, href(lang, path));
+const urlFor = (l: Lang) => new URL(href(l, path), SITE.url).toString();
+const OG_LOCALE: Record<Lang, string> = { en: 'en_US', zh: 'zh_CN', fr: 'fr_FR', es: 'es_ES' };
 const fullTitle = path === '/' ? title : `${title} | ${s.siteName}`;
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) ? 'page' : undefined);
 ---
 <!doctype html>
-<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+<html lang={LANG_TAGS[lang]}>
   <head>
     <meta charset="utf-8" />
+    {/* Language choice: ?lang= wins and is remembered; a remembered choice comes next; on the
+        English root a first visit follows the browser's languages. Prefixed URLs never move. */}
+    <script is:inline define:vars={{ pageLang: lang }}>(function(){try{var L=['en','zh','fr','es'],p=location.pathname.replace(/^\/(zh|fr|es)(?=\/|$)/,'')||'/',go=function(l){if(l!==pageLang)location.replace((l==='en'?'':'/'+l)+p+location.hash)};var u=new URLSearchParams(location.search),q=u.get('lang');if(q&&L.indexOf(q)>=0){localStorage.setItem('lang',q);go(q);return}var s=localStorage.getItem('lang');if(pageLang!=='en'){if(!s)localStorage.setItem('lang',pageLang);return}if(/bot|crawl|spider|preview/i.test(navigator.userAgent))return;if(s){go(s);return}var n=navigator.languages||[navigator.language||'en'];for(var i=0;i<n.length;i++){var c=String(n[i]).slice(0,2).toLowerCase();if(L.indexOf(c)>=0){go(c);return}}}catch(e){}})();</script>
     <style is:inline set:html={cssVariables()} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
-    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={LANG_TAGS[l]} href={urlFor(l)} />)}
+    <link rel="alternate" hreflang="x-default" href={urlFor('en')} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#113264" />
@@ -51,7 +51,8 @@ const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) 
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(ogImage, SITE.url).toString()} />
-    <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -63,20 +64,27 @@ const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) 
     <link rel="alternate" type="application/rss+xml" title="Rule changes" href="/changes.xml" />
 </head>
   <body>
-    <a class="skip" href="#main">{lang === 'zh' ? '跳到正文' : 'Skip to content'}</a>
+    <a class="skip" href="#main">{s.skip}</a>
     <header class="site-header">
       <div class="wrap header-row">
         <a class="brand" href={href(lang, '/')}>
           <img src="/favicon.svg" alt="" width="28" height="28" />
           <span>{s.siteName}</span>
         </a>
-        <nav aria-label={lang === 'zh' ? '主导航' : 'Main'}>
+        <nav aria-label={s.mainNav}>
           <a href={href(lang, '/')} aria-current={current('/') && path === '/' ? 'page' : undefined}>{s.nav.checker}</a>
           <a href={href(lang, '/countries/')} aria-current={current('/countries/')}>{s.nav.countries}</a>
           <a href={href(lang, '/scenarios/')} aria-current={current('/scenarios/')}>{s.nav.scenarios}</a>
           <a href={href(lang, '/rules/')} aria-current={current('/rules/')}>{s.nav.rules}</a>
         </nav>
-        <a class="lang" href={otherHref} hreflang={other === 'zh' ? 'zh-CN' : 'en'} lang={other === 'zh' ? 'zh-CN' : 'en'}>{s.langSwitch}</a>
+        <details class="lang-menu">
+          <summary aria-label={s.langLabel}><span aria-hidden="true">🌐</span> {LANG_NAMES[lang]}</summary>
+          <ul>
+            {LANGS.map((l) => (
+              <li><a href={href(l, path)} hreflang={LANG_TAGS[l]} lang={LANG_TAGS[l]} data-lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAMES[l]}</a></li>
+            ))}
+          </ul>
+        </details>
       </div>
     </header>
     <div class="disclaimer" role="note">
@@ -91,11 +99,12 @@ const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) 
         <p>{s.lastReviewed}: <time datetime={SITE.lastReviewed}>{SITE.lastReviewed}</time></p>
         <p class="footer-links">
           <a href={href(lang, '/about/')}>{s.nav.about}</a>
-          <a href={href(lang, '/changes/')}>{lang === 'zh' ? '变更记录' : 'Change log'}</a>
+          <a href={href(lang, '/changes/')}>{s.changeLog}</a>
           <a href={href(lang, '/privacy/')}>{s.privacy}</a>
           <a href={SITE.repo} rel="noopener">{s.openSource}</a>
         </p>
       </div>
     </footer>
+    <script is:inline>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem('lang',a.dataset.lang)}catch(_){}});</script>
   </body>
 </html>

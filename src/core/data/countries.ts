@@ -2,6 +2,7 @@ import raw from './countries.json';
 import zhTerms from './countries_zh.json';
 import { ADJACENT_ISLANDS } from './avr-data';
 import type { DestEntry } from '../logic/destination';
+import { pick, type Lang } from '../i18n/ui';
 
 export type CountryStatus = 'unlocks' | 'visa_free_anyway' | 'not_unlocked' | 'unverified';
 
@@ -37,12 +38,15 @@ export interface Country {
 // A rule past its stated end date is shown as unverified on the next build,
 // so a stale "unlocks" can never outlive the source that granted it.
 const today = new Date().toISOString().slice(0, 10);
+/** English lapse note; translations key on this template with {date}. */
+export const LAPSE_EN = 'The rule below lapsed on {date}. Unverified, check embassy for any renewal.';
+
 export const lapse = (c: Country, now: string = today): Country =>
   c.expires && c.expires < now
     ? {
         ...c,
         status: 'unverified',
-        conditions_en: `The rule below lapsed on ${c.expires}. Unverified, check embassy for any renewal. ${c.conditions_en}`,
+        conditions_en: `${LAPSE_EN.replace('{date}', c.expires)} ${c.conditions_en}`,
         conditions_zh: `下面这条规定已于 ${c.expires} 到期。无法核实是否续期，请向使馆确认。${c.conditions_zh}`,
       }
     : c;
@@ -76,22 +80,21 @@ export const DEST_PAGE: Record<string, string> = {
 };
 
 /** The compact entry data the checker needs in the browser, in one language. */
-export function destEntryFor(lang: 'en' | 'zh'): Record<string, DestEntry> {
-  const zh = lang === 'zh';
+export function destEntryFor(lang: Lang): Record<string, DestEntry> {
   const out: Record<string, DestEntry> = {};
   for (const [dest, slug] of Object.entries(DEST_PAGE)) {
     const c = getCountry(slug);
     if (!c) continue;
     out[dest] = {
       slug,
-      name: zh ? c.nameZh : c.country,
+      name: pick(lang, c.country, c.nameZh),
       status: c.status,
       expiredOk: c.expired_us_visa_ok,
       expires: c.expires,
-      text: zh ? c.conditions_zh : c.conditions_en,
+      text: pick(lang, c.conditions_en, c.conditions_zh),
       verified: c.verified_date,
       sourceUrl: c.source_url,
-      sourceName: zh && c.source_name_zh ? c.source_name_zh : c.source_name,
+      sourceName: lang === 'zh' && c.source_name_zh ? c.source_name_zh : c.source_name,
     };
   }
   return out;

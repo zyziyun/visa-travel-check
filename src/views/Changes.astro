@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SourceCite from '../components/SourceCite.astro';
 import { CHANGES } from '../core/data/changes';
-import type { Lang } from '../core/i18n/ui';
+import { pick, type Lang } from '../core/i18n/ui';
 import { infoCopy } from '../core/i18n/pages/info';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -15,7 +15,7 @@ const P = infoCopy(lang).changes;
     {CHANGES.map((c) => (
       <li class="card">
         <time datetime={c.date}><strong>{c.date}</strong></time>
-        <p>{c[lang]}</p>
+        <p>{pick(lang, c.en, c.zh)}</p>
         <SourceCite ids={c.sources} lang={lang} />
       </li>
     ))}
