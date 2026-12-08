@@ -15,10 +15,16 @@ export const CHANGES: Change[] = [
     sources: ['fam_403_9'],
   },
   {
+    date: '2026-11-16',
+    en: 'A federal court in Massachusetts vacated the September 2026 rule that replaced D/S with fixed I-94 dates. Students are admitted for D/S again for now; an appeal could change that. Automatic revalidation was not affected either way.',
+    zh: '马萨诸塞州联邦法院撤销了 2026 年 9 月用固定日期取代 D/S 的新规。目前学生重新按 D/S 入境，上诉后可能再变。自动重新生效不受影响。',
+    sources: ['ice_vacatur', 'fr_fixed_admission'],
+  },
+  {
     date: '2026-09-15',
-    en: 'New F and J admissions get a fixed end date instead of D/S. Automatic revalidation itself was kept. People admitted for D/S before this date move to the later of their program end date or EAD expiry, capped at four years.',
-    zh: '新入境的 F、J 拿到固定截止日期，不再是 D/S。自动重新生效本身保留。在这之前以 D/S 入境的人，停留期改为项目结束日期和 EAD 到期日中较晚的那个，最长四年。',
-    sources: ['fr_fixed_admission', 'cfr8_214_1m'],
+    en: 'New F and J admissions get a fixed end date instead of D/S. Automatic revalidation itself was kept. A court vacated this rule on November 16, 2026.',
+    zh: '新入境的 F、J 拿到固定截止日期，不再是 D/S。自动重新生效本身保留。这条新规已在 2026 年 11 月 16 日被法院撤销。',
+    sources: ['fr_fixed_admission'],
   },
   {
     date: '2026-08-24',

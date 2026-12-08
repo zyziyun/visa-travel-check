@@ -106,7 +106,7 @@ const CFR = 'cfr22_41_112d';
 const CFR8 = 'cfr8_214_1b';
 const ICE = 'ice_sevp_travel';
 const CBP = 'cbp_carrier_guide';
-const DS_RULE = 'fr_fixed_admission';
+const VACATUR = 'ice_vacatur';
 const FAM = 'fam_403_9';
 
 function finish(reasons: Reason[]): Verdict {
@@ -169,10 +169,10 @@ function generalChecks(input: AvrInput, add: (r: Reason) => void) {
       if (has(STUDENT_J, s)) {
         add({
           id: 'sevis_terminated_j',
-          effect: 'check',
-          en: 'A terminated SEVIS record usually means your exchange program status has ended. Talk to your program sponsor before you travel.',
-          zh: 'SEVIS 记录被 terminated 通常意味着交流项目身份已经结束。出行前请先联系项目担保方。',
-          sources: [CFR],
+          effect: 'fail',
+          en: 'A terminated SEVIS record means your DS-2019 is no longer valid, and automatic revalidation needs a valid DS-2019 and maintained status. Do not travel until your program sponsor has sorted out the record.',
+          zh: 'SEVIS 记录被 terminated 意味着你的 DS-2019 已经失效，而自动重新生效要求 DS-2019 有效并且一直保持身份。在项目担保方处理好记录之前不要出境。',
+          sources: [CFR, CFR8, ICE],
         });
       } else {
         add({
@@ -207,7 +207,7 @@ function generalChecks(input: AvrInput, add: (r: Reason) => void) {
   // Travel-ban proclamations. Dual nationals on a non-designated passport are exempt.
   const fullBan = has(PROCLAMATION_FULL, input.nationality);
   const partialBan = has(PROCLAMATION_PARTIAL, input.nationality) && has(PARTIAL_BAN_CLASSES, s);
-  if ((fullBan || partialBan) && !has(SST_NATIONALITIES, input.nationality)) {
+  if (fullBan || partialBan) {
     add({
       id: 'nationality_proclamation',
       effect: 'check',
@@ -231,9 +231,9 @@ function generalChecks(input: AvrInput, add: (r: Reason) => void) {
       add({
         id: 'pending_eos_fj',
         effect: 'check',
-        en: 'F and J extensions of stay are not treated as abandoned by a trip if you come back before your current admission period ends and ask to be admitted only for the rest of it. Coming back on an I-20 or DS-2019 with a later end date can abandon it. Carry your I-797C receipt.',
-        zh: 'F、J 的延期申请，只要你在现有停留期结束前回来、并且只申请剩余的停留期，出境不会被视为放弃。如果回来时拿的是结束日期更晚的 I-20 或 DS-2019，可能被视为放弃。随身带 I-797C 收据。',
-        sources: ['cfr8_214_1c8'],
+        en: 'The 2026 rule that made F and J students file extensions of stay with USCIS was vacated by a federal court on November 16, 2026. How a pending extension filed under it is treated is unsettled. Unverified, check with your DSO before you travel, and carry your I-797C receipt.',
+        zh: '2026 年那条要求 F、J 学生向 USCIS 申请延期的新规，已在 2026 年 11 月 16 日被联邦法院撤销。按新规递交、还在审理中的延期申请怎么处理，目前不明确。无法核实，出行前请和 DSO 确认，并随身带 I-797C 收据。',
+        sources: [VACATUR, 'cfr8_214_1c8'],
       });
     } else {
       add({
@@ -531,14 +531,14 @@ export function evaluate(input: AvrInput): AvrResult {
     add({ id: 'trip_ok', effect: 'ok', en: 'Your trip is within 30 days.', zh: '你的行程在 30 天以内。', sources: [CFR] });
   }
 
-  // I-94: 22 CFR 41.112(d)(2)(i) and (iv). D/S ended for new F and J admissions on 2026-09-15.
+  // I-94: 22 CFR 41.112(d)(2)(i) and (iv). The 2026 fixed-admission rule was vacated on 2026-11-16.
   if (input.i94Valid === 'no') {
     add({
       id: 'i94_expired',
       effect: 'fail',
-      en: 'Your I-94 must show an unexpired admission period or extension of stay, and you must return within it. Since September 15, 2026, new F and J admissions get a fixed end date. If you were admitted for D/S before then and kept your status, your stay runs until the later of your I-20 or DS-2019 program end date or your EAD expiry, and no longer than four years after the rule took effect. Extensions a DSO grants after that date no longer count; you now need a USCIS extension of stay.',
-      zh: '你的 I-94 必须显示未过期的停留期或延期，并且你必须在这段期间内返回。2026 年 9 月 15 日起，新入境的 F、J 会拿到固定截止日期。如果你在那之前以 D/S 入境并一直保持身份，停留期到 I-20 或 DS-2019 上的项目结束日期和 EAD 到期日两者中较晚的那个，最长不超过新规生效后四年。新规生效后 DSO 给的延期不再算数，需要向 USCIS 申请延期。',
-      sources: [CFR, 'cfr8_214_1m', DS_RULE],
+      en: 'Your I-94 must show an unexpired admission period, an extension of stay, or D/S, and you must return within it. For students, D/S lasts while you keep your status on a current I-20 or DS-2019. A federal court vacated the 2026 rule that replaced D/S with fixed dates on November 16, 2026. If your I-94 shows a fixed date from that rule, ask your DSO how it is being treated now.',
+      zh: '你的 I-94 必须显示未过期的停留期、延期或 D/S，并且你必须在这段期间内返回。学生的 D/S 在你保持身份、I-20 或 DS-2019 有效期间一直有效。2026 年那条用固定日期取代 D/S 的新规，已在 2026 年 11 月 16 日被联邦法院撤销。如果你的 I-94 上是按新规给的固定日期，请问 DSO 现在怎么认定。',
+      sources: [CFR, VACATUR],
     });
   }
 
@@ -594,11 +594,11 @@ export function evaluate(input: AvrInput): AvrResult {
   const verdict = finish(reasons);
   if (verdict !== 'not_eligible' && has(STUDENT_FJ, s)) {
     add({
-      id: 'fixed_admission_info',
+      id: 'ds_rule_vacated',
       effect: 'info',
-      en: 'When you come back, CBP updates your I-94 to a fixed end date, your program end date plus 30 days, instead of D/S. Check your new I-94 online after you return.',
-      zh: '回来时 CBP 会把你的 I-94 更新为固定截止日期，也就是项目结束日期加 30 天，而不是 D/S。回美国后上网查一下新的 I-94。',
-      sources: [DS_RULE],
+      en: 'A federal court vacated the 2026 rule that replaced D/S with fixed I-94 dates on November 16, 2026. For now, students are admitted for D/S as before. This could change on appeal, so check your I-94 online after you return and ask your DSO if it shows a fixed date.',
+      zh: '2026 年那条用固定日期取代 D/S 的新规，已在 2026 年 11 月 16 日被联邦法院撤销。目前学生仍按 D/S 入境。上诉后可能还会变，所以回美国后上网查一下 I-94，如果上面是固定日期就问 DSO。',
+      sources: [VACATUR],
     });
   }
   return { verdict, reasons };

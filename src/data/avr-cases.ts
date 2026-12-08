@@ -361,8 +361,8 @@ export const CASES: AvrCase[] = [
     name: 'F-1 on OPT with EAD, Mexico',
     input: { onOpt: 'yes', optEad: 'yes' },
     verdict: 'eligible',
-    reasons: ['basis_expired', 'fixed_admission_info'],
-    basis: '22 CFR 41.112(d); 91 FR 44976 on fixed I-94 dates after return',
+    reasons: ['basis_expired', 'ds_rule_vacated'],
+    basis: '22 CFR 41.112(d); ICE notice that 91 FR 44976 was vacated on 2026-11-16',
   },
   {
     name: 'J-1 with an extension of stay pending, Canada',
@@ -454,6 +454,20 @@ export const CASES: AvrCase[] = [
     verdict: 'check',
     reasons: ['i485_hl'],
     basis: '8 CFR 245.2(a)(4)(ii)(C) needs a valid H or L visa if one is required',
+  },
+  {
+    name: 'J-1 with a terminated SEVIS record, Canada',
+    input: { status: 'J-1', destination: 'canada', sevisActive: 'no' },
+    verdict: 'not_eligible',
+    reasons: ['sevis_terminated_j'],
+    basis: '8 CFR 214.1(b) needs a valid DS-2019; a terminated record ends it',
+  },
+  {
+    name: 'Iranian F-1 with a valid visa, Japan trip',
+    input: { nationality: 'IR', visaStamp: 'unexpired', destination: 'other' },
+    verdict: 'check',
+    reasons: ['valid_visa', 'nationality_proclamation'],
+    basis: 'Proclamation 10998 lists Iran; a valid visa does not answer the travel-ban question by itself',
   },
 ];
 

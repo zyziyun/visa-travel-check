@@ -24,6 +24,27 @@ export function checklist(input: AvrInput): ChecklistItem[] {
     },
   ];
   const s = input.status;
+  const WORK = ['H-1B', 'H-4', 'L-1', 'L-2', 'O-1', 'E'];
+  if (input.visaMatchesStatus === 'no' || WORK.includes(s)) {
+    items.push({
+      id: 'i797',
+      en: input.visaMatchesStatus === 'no'
+        ? 'The I-797 approval notice for your change of status. It is how the officer sees that your old visa now counts in your new classification.'
+        : 'Your current I-797 approval notice.',
+      zh: input.visaMatchesStatus === 'no'
+        ? '转换身份的 I-797 批准通知。官员靠它确认你的旧签证现在按新类别算。'
+        : '现在身份的 I-797 批准通知。',
+      sources: ['cfr22_41_112d'],
+    });
+    if (['H-1B', 'L-1', 'O-1', 'E'].includes(s)) {
+      items.push({
+        id: 'employer_letter',
+        en: 'A recent letter from your employer confirming your job, and recent pay stubs. These show you are resuming your status.',
+        zh: '雇主近期开的在职证明和最近的工资单，用来证明你回来后继续这个身份。',
+        sources: ['cfr22_41_112d'],
+      });
+    }
+  }
   if (s === 'F-1' || s === 'F-2' || s === 'M-1' || s === 'M-2') {
     items.push({
       id: 'i20',
@@ -61,7 +82,7 @@ export function checklist(input: AvrInput): ChecklistItem[] {
       id: 'i797c',
       en: 'A copy of the I-797C receipt for your pending extension, and the I-20 or DS-2019 that shows the proposed stay.',
       zh: '延期申请的 I-797C 收据复印件，以及显示拟议停留期的 I-20 或 DS-2019。',
-      sources: ['cfr8_214_1c8'],
+      sources: ['ice_vacatur'],
     });
   }
   items.push({
