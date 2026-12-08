@@ -19,7 +19,9 @@ interface Props {
 const { lang, title, description, path, jsonLd, noindex = false } = Astro.props;
 // Country and scenario pages get their own share card from scripts/og.mjs when it exists.
 const pageCard = path.match(/^\/(countries|scenarios)\/([^/]+)\/$/);
-const cardPath = pageCard ? `/og/${pageCard[1]}/${pageCard[2]}.jpg` : undefined;
+// French and Spanish pages get their own card; English and Chinese share the bilingual one.
+const cardDir = lang === 'fr' || lang === 'es' ? `/og/${lang}` : '/og';
+const cardPath = pageCard ? `${cardDir}/${pageCard[1]}/${pageCard[2]}.jpg` : undefined;
 const ogImage = Astro.props.ogImage ?? (cardPath && existsSync(`${process.cwd()}/public${cardPath}`) ? cardPath : '/og.png');
 const s = t(lang);
 const canonical = new URL(href(lang, path), SITE.url).toString();

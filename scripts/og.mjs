@@ -47,6 +47,14 @@ for (const section of ['countries', 'scenarios']) {
     const en = pageInfo(new URL(`${slug}/index.html`, dir));
     const zh = pageInfo(new URL(`zh/${section}/${slug}/index.html`, dist));
     const [bg, fg] = TONE[en.cls] ?? info;
+    for (const lang of ['fr', 'es']) {
+      const tr = pageInfo(new URL(`${lang}/${section}/${slug}/index.html`, dist));
+      mkdirSync(new URL(`public/og/${lang}/${section}/`, root), { recursive: true });
+      jobs.push({
+        out: `public/og/${lang}/${section}/${slug}.jpg`,
+        html: `<div class="k">${mark}Visa Travel Check</div><h1>${esc(tr.h1)}</h1>${tr.badge ? `<div class="badge" style="background:${bg};color:${fg}">${esc(tr.badge)}</div>` : ''}`,
+      });
+    }
     jobs.push({
       out: `public/og/${section}/${slug}.jpg`,
       html: `<div class="k">${mark}Visa Travel Check · 美签出行自查</div><h1>${esc(en.h1)}</h1><div class="zh">${esc(zh.h1)}</div>${en.badge ? `<div class="badge" style="background:${bg};color:${fg}">${esc(en.badge)}</div>` : ''}`,
