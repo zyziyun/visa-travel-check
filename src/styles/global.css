@@ -238,7 +238,7 @@ main > ol, main > ul:not(.cards):not(.changes) { max-width: 60em; }
 @media (max-width: 900px) {
   #ctable td.col-wide { display: none; }
   #ctable tr.group-row { padding: 0; }
-  #ctable .pill { white-space: normal; }
+  .pill { white-space: normal; max-width: 100%; }
   #ctable tr.group-row th { display: block; position: static; padding: 14px 14px 10px; font-size: 1.05rem; border: 0; border-bottom: 1px solid var(--line); }
   #ctable td.cname a { display: flex; align-items: center; min-height: 48px; }
   #ctable tr { padding: 6px 14px 12px; }
