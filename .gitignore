@@ -30,3 +30,4 @@ playwright-report/
 research/*.html
 research/*.pdf
 .vercel
+source-report.md
