@@ -16,6 +16,8 @@ const title = zh ? '美签过期还能去墨西哥、加拿大、加勒比吗？
 const description = zh
   ? '美签过期想去墨西哥、加拿大或巴哈马？回答几个问题，看 22 CFR 41.112(d) 自动重新生效是否适用，每条结论都附官方来源和核实日期。'
   : 'Expired U.S. visa and a short trip to Mexico, Canada or the Caribbean? Answer a few questions and see whether automatic revalidation under 22 CFR 41.112(d) covers you, with an official source on every rule.';
+const today = new Date().toISOString().slice(0, 10);
+const watch = COUNTRIES.filter((c) => c.expires && c.expires >= today).sort((a, b) => a.expires!.localeCompare(b.expires!));
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebApplication', name: s.siteName, url: new URL(href(lang, '/'), SITE.url).toString(), applicationCategory: 'TravelApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, inLanguage: zh ? 'zh-CN' : 'en' },
 ];
@@ -24,8 +26,8 @@ const jsonLd = [
   <h1>{zh ? '美签过期，这趟还能回来吗？' : 'Expired U.S. visa. Can you still make this trip?'}</h1>
   <p class="lede">
     {zh
-      ? '自动重新生效（automatic visa revalidation）让一部分人用过期的美签，从加拿大、墨西哥或加勒比岛屿短途回到美国。条件很细，错一条就可能卡在境外。回答下面的问题，每条结论都标了出处。'
-      : 'Automatic visa revalidation lets some travelers come back from a short trip to Canada, Mexico or the Caribbean on an expired visa. The conditions are narrow and one wrong detail can leave you stuck outside. Answer the questions below. Every answer points to the rule it comes from.'}
+      ? '美签过期，想从加拿大、墨西哥或加勒比短途回美国？回答下面的问题，每条结论都标了官方出处。'
+      : 'Coming back from a short trip to Canada, Mexico or the Caribbean on an expired visa? Answer the questions below. Every answer points to the official rule it comes from.'}
   </p>
   <Checker lang={lang} />
 
@@ -40,6 +42,16 @@ const jsonLd = [
       </ul>
     </section>
   )}
+
+  <section class="watch">
+    <h2>{zh ? '近期可能变化的规定' : 'Rules that may change soon'}</h2>
+    <ul>
+      {watch.map((c) => (
+        <li><a href={href(lang, `/countries/${c.slug}/`)}>{zh ? c.nameZh : c.country}</a>{zh ? `：持美签入境的安排写明在 ${c.expires} 到期，之后出行先向使馆确认是否续期。` : `: the U.S. visa entry rule is set to lapse on ${c.expires}. Check with the embassy for travel after that.`}</li>
+      ))}
+      <li>{zh ? '学生 I-94 的 D/S：用固定日期取代 D/S 的 2026 年新规已在 11 月 16 日被联邦法院撤销，政府可能上诉。' : 'D/S on student I-94s: the 2026 rule that replaced D/S with fixed dates was vacated by a federal court on November 16, 2026. The government may appeal.'} <a href={href(lang, '/changes/')}>{zh ? '变更记录' : 'Change log'}</a></li>
+    </ul>
+  </section>
 
   <AdSlot slot="inArticle" />
   <h2>{zh ? '常见情况' : 'Common situations'}</h2>

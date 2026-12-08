@@ -1,5 +1,7 @@
 import raw from './countries.json';
 import zhTerms from './countries_zh.json';
+import { ADJACENT_ISLANDS } from './avr-data';
+import type { DestEntry } from '../lib/checker-client';
 
 export type CountryStatus = 'unlocks' | 'visa_free_anyway' | 'not_unlocked' | 'unverified';
 
@@ -23,6 +25,10 @@ export interface Country {
   notes: string;
   /** Date the rule itself lapses, if the source gives one. */
   expires?: string;
+  /** Passport these entry rules are for. Every row today is for PRC ordinary passports. */
+  passport: 'CN';
+  source_name_zh?: string;
+  max_stay_note?: string | null;
   max_stay_zh?: string | null;
   us_visa_types_zh?: string | null;
 }
@@ -30,8 +36,8 @@ export interface Country {
 // A rule past its stated end date is shown as unverified on the next build,
 // so a stale "unlocks" can never outlive the source that granted it.
 const today = new Date().toISOString().slice(0, 10);
-const lapse = (c: Country): Country =>
-  c.expires && c.expires < today
+export const lapse = (c: Country, now: string = today): Country =>
+  c.expires && c.expires < now
     ? {
         ...c,
         status: 'unverified',
@@ -47,7 +53,7 @@ const withZh = (c: Country): Country => ({
   us_visa_types_zh: c.us_visa_types ? ZH.us_visa_types[c.us_visa_types] ?? null : null,
 });
 
-export const COUNTRIES: Country[] = (raw as Country[]).map(withZh).map(lapse).sort((a, b) => a.country.localeCompare(b.country));
+export const COUNTRIES: Country[] = (raw as Omit<Country, 'passport'>[]).map((c) => ({ ...c, passport: 'CN' as const })).map(withZh).map((c) => lapse(c)).sort((a, b) => a.country.localeCompare(b.country));
 
 export const REGION_ZH: Record<string, string> = {
   Americas: '美洲',
@@ -57,4 +63,33 @@ export const REGION_ZH: Record<string, string> = {
   Asia: '亚洲',
 };
 
-export const getCountry = (slug: string) => COUNTRIES.find((c) => c.slug === slug);
+export const getCountry = (slug: string, passport: Country['passport'] = 'CN') => COUNTRIES.find((c) => c.slug === slug && c.passport === passport);
+
+/** Checker destination id to country row, for every place the checker offers that has a row. */
+export const DEST_PAGE: Record<string, string> = {
+  canada: 'canada',
+  mexico: 'mexico',
+  ...Object.fromEntries(ADJACENT_ISLANDS.filter((i) => i.countryPage).map((i) => [i.id, i.countryPage!])),
+};
+
+/** The compact entry data the checker needs in the browser, in one language. */
+export function destEntryFor(lang: 'en' | 'zh'): Record<string, DestEntry> {
+  const zh = lang === 'zh';
+  const out: Record<string, DestEntry> = {};
+  for (const [dest, slug] of Object.entries(DEST_PAGE)) {
+    const c = getCountry(slug);
+    if (!c) continue;
+    out[dest] = {
+      slug,
+      name: zh ? c.nameZh : c.country,
+      status: c.status,
+      expiredOk: c.expired_us_visa_ok,
+      expires: c.expires,
+      text: zh ? c.conditions_zh : c.conditions_en,
+      verified: c.verified_date,
+      sourceUrl: c.source_url,
+      sourceName: zh && c.source_name_zh ? c.source_name_zh : c.source_name,
+    };
+  }
+  return out;
+}

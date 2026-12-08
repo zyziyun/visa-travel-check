@@ -18,6 +18,11 @@ const isContiguous = CONTIGUOUS.some((p) => p.id === c.slug);
 const isIsland = ADJACENT_ISLANDS.some((p) => p.countryPage === c.slug);
 const withValid = destinationEntry(c, 'unexpired');
 const withExpired = destinationEntry(c, 'expired');
+const nm = { en: c.country, zh: c.nameZh };
+const entry = (e: typeof withValid) => (zh ? entryText(e, nm).zh : entryText(e, nm).en);
+const srcName = zh && c.source_name_zh ? c.source_name_zh : c.source_name;
+const stayRaw = zh ? c.max_stay_zh ?? c.max_stay : c.max_stay;
+const stay = stayRaw ?? (c.max_stay_note ? c.max_stay_note : zh ? '来源未说明' : 'Not stated in the source');
 const related = SCENARIOS.filter((x) => x.country === c.slug);
 const title = zh ? `有美签去${name}要签证吗？中国护照` : `${name} visa-free with a U.S. visa? Chinese passport`;
 const description = zh
@@ -34,27 +39,31 @@ const jsonLd = [
 <Base lang={lang} title={title} description={description} path={`/countries/${c.slug}/`} jsonLd={jsonLd}>
   <p class="breadcrumbs"><a href={href(lang, '/countries/')}>{s.nav.countries}</a> / {name}</p>
   <h1>{zh ? `中国护照持美签去${name}` : `${name}: entry with a Chinese passport and a U.S. visa`}</h1>
-  <p><span class={`pill s-${c.status}`}>{s.countryStatus[c.status]}</span> <span class="small muted">{s.verified} <time datetime={c.verified_date}>{c.verified_date}</time></span></p>
+  <p><span class={`pill s-${c.status}`} data-expires={c.expires}>{s.countryStatus[c.status]}</span> <span class="small muted">{s.verified} <time datetime={c.verified_date}>{c.verified_date}</time></span></p>
   {c.expires && (
     <div class="verdict v-check" role="note"><p><strong>{zh ? `这条规定写明在 ${c.expires} 到期。` : `This rule is set to lapse on ${c.expires}.`}</strong> {zh ? '之后的行程请先向使馆确认是否续期。' : 'For travel after that date, check with the embassy whether it was renewed.'}</p></div>
   )}
-  <div class="card">
-    <p>{zh ? c.conditions_zh : c.conditions_en}</p>
-    <dl class="facts">
-      <dt>{zh ? '地区' : 'Region'}</dt><dd>{zh ? REGION_ZH[c.region] ?? c.region : c.region}</dd>
-      {c.status === 'unlocks' && <><dt>{zh ? '认哪些美签' : 'Which U.S. visas'}</dt><dd>{zh ? c.us_visa_types_zh ?? c.us_visa_types : c.us_visa_types}</dd></>}
-      <dt>{zh ? '最长停留' : 'Max stay'}</dt><dd>{(zh ? c.max_stay_zh : c.max_stay) ?? (zh ? '来源未说明' : 'Not stated in the source')}</dd>
-      {c.authorization && <><dt>{zh ? '需要提前办理' : 'Pre-arrival step'}</dt><dd><a href={c.authorization.url} rel="noopener" target="_blank">{c.authorization.name}</a>{c.authorization.fee ? `. ${zh ? '费用' : 'Fee'}: ${c.authorization.fee}` : ''}</dd></>}
-      <dt>{zh ? '持有效美签' : 'With a valid U.S. visa'}</dt><dd>{zh ? entryText(withValid, { en: c.country, zh: c.nameZh }).zh : entryText(withValid, { en: c.country, zh: c.nameZh }).en}</dd>
-      <dt>{zh ? '美签已过期' : 'With an expired U.S. visa'}</dt><dd>{zh ? entryText(withExpired, { en: c.country, zh: c.nameZh }).zh : entryText(withExpired, { en: c.country, zh: c.nameZh }).en}</dd>
-    </dl>
+  <div class="country-grid">
+    <div>
+      <p class="summary">{zh ? c.conditions_zh : c.conditions_en}</p>
+      <h2>{s.source}</h2>
+      <p><a href={c.source_url} rel="noopener" target="_blank">{srcName}</a> · {s.verified} {c.verified_date}</p>
+      <blockquote lang={/[áéíóúñ]/i.test(c.source_quote) ? 'es' : undefined}>{c.source_quote}</blockquote>
+      {c.second_source_url && <p class="small">{zh ? '第二来源' : 'Second source'}: <a href={c.second_source_url} rel="noopener" target="_blank">{new URL(c.second_source_url).hostname}</a></p>}
+      <p class="small muted">{zh ? '这一行的核实过程和原始笔记在公开数据集里：' : 'How this row was checked, with the raw research notes, is in the public dataset: '}<a href={`${SITE.repo}/blob/master/src/data/countries.json`} rel="noopener" target="_blank">countries.json</a></p>
+    </div>
+    <aside class="card facts-panel" aria-label={zh ? '要点' : 'Key facts'}>
+      <dl class="facts">
+        <dt>{zh ? '美签已过期' : 'With an expired U.S. visa'}</dt><dd class={`key${withExpired === 'needs_visa' || withExpired === 'check' ? '' : ' ok'}`}>{entry(withExpired)}</dd>
+        <dt>{zh ? '持有效美签' : 'With a valid U.S. visa'}</dt><dd>{entry(withValid)}</dd>
+        {c.status === 'unlocks' && <><dt>{zh ? '认哪些美签' : 'Which U.S. visas'}</dt><dd>{zh ? c.us_visa_types_zh ?? c.us_visa_types : c.us_visa_types}</dd></>}
+        <dt>{zh ? '最长停留' : 'Max stay'}</dt><dd>{stay}</dd>
+        {c.authorization && <><dt>{zh ? '需要提前办理' : 'Pre-arrival step'}</dt><dd><a href={c.authorization.url} rel="noopener" target="_blank">{c.authorization.name}</a>{c.authorization.fee ? `. ${zh ? '费用' : 'Fee'}: ${c.authorization.fee}` : ''}</dd></>}
+        <dt>{zh ? '地区' : 'Region'}</dt><dd>{zh ? REGION_ZH[c.region] ?? c.region : c.region}</dd>
+      </dl>
+      <p><a class="btn" href={href(lang, '/')}>{zh ? '用自查工具算一下我的情况' : 'Check my own situation'}</a></p>
+    </aside>
   </div>
-
-  <h2>{s.source}</h2>
-  <p><a href={c.source_url} rel="noopener" target="_blank">{c.source_name}</a> · {s.verified} {c.verified_date}</p>
-  <blockquote lang={/[áéíóúñ]/i.test(c.source_quote) ? 'es' : undefined}>{c.source_quote}</blockquote>
-  {c.second_source_url && <p class="small">{zh ? '第二来源' : 'Second source'}: <a href={c.second_source_url} rel="noopener" target="_blank">{new URL(c.second_source_url).hostname}</a></p>}
-  <p class="small muted">{zh ? '这一行的核实过程和原始笔记在公开数据集里：' : 'How this row was checked, with the raw research notes, is in the public dataset: '}<a href={`${SITE.repo}/blob/master/src/data/countries.json`} rel="noopener" target="_blank">countries.json</a></p>
 
   <h2>{zh ? '回美国：自动重新生效' : 'Coming back to the U.S.: automatic revalidation'}</h2>
   <p>
@@ -64,7 +73,6 @@ const jsonLd = [
         ? zh ? `${name}在 CBP 的邻近岛屿名单上。只有 F、J 学生和 F-2、J-2 家属可以在 30 天以内往返时使用自动重新生效。H-1B、H-4、M 类等身份不行。` : `${name} is on the CBP list of adjacent islands. Only F and J students and their F-2 or J-2 dependents can use automatic revalidation after 30 days or less there. H-1B, H-4 and M status cannot.`
         : zh ? `${name}不在自动重新生效的范围内。从这里回美国需要有效美签。` : `${name} is outside automatic revalidation. You need a valid U.S. visa to return from here.`}
   </p>
-  <p><a class="btn" href={href(lang, '/')}>{zh ? '用自查工具算一下我的情况' : 'Check my own situation'}</a></p>
   {related.length > 0 && (
     <>
       <h3>{zh ? '相关情况' : 'Related situations'}</h3>
@@ -74,4 +82,8 @@ const jsonLd = [
   <AdSlot slot="inArticle" />
   <Affiliate lang={lang} />
   <FollowBox lang={lang} />
+  <script>
+    import { markLapsed } from '../lib/lapse-client';
+    markLapsed();
+  </script>
 </Base>

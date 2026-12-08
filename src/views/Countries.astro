@@ -9,6 +9,10 @@ const { lang } = Astro.props;
 const s = t(lang);
 const zh = lang === 'zh';
 const regions = [...new Set(COUNTRIES.map((c) => c.region))];
+// Most useful first: rows where the U.S. visa actually helps, then by name in the reader's own order.
+const ORDER = { unlocks: 0, visa_free_anyway: 1, not_unlocked: 2, unverified: 3 } as const;
+const collator = new Intl.Collator(zh ? 'zh-Hans-CN-u-co-pinyin' : 'en');
+const rows = [...COUNTRIES].sort((a, b) => ORDER[a.status] - ORDER[b.status] || collator.compare(zh ? a.nameZh : a.country, zh ? b.nameZh : b.country));
 const counts = { unlocks: 0, visa_free_anyway: 0, not_unlocked: 0, unverified: 0 } as Record<string, number>;
 for (const c of COUNTRIES) counts[c.status]++;
 const expiredLabel = (v: boolean | null) => (v === true ? (zh ? '可以' : 'Yes') : v === false ? (zh ? '不可以' : 'No') : (zh ? '来源未说明' : 'Source silent'));
@@ -60,14 +64,14 @@ const jsonLd = {
         </tr>
       </thead>
       <tbody>
-        {COUNTRIES.map((c) => (
+        {rows.map((c) => (
           <tr data-region={c.region} data-status={c.status} data-name={`${c.country} ${c.nameZh}`.toLowerCase()}>
-            <td><a href={href(lang, `/countries/${c.slug}/`)}>{zh ? c.nameZh : c.country}</a></td>
-            <td><span class={`pill s-${c.status}`}>{s.countryStatus[c.status]}</span></td>
-            <td class="small" data-label={zh ? '认哪些美签' : 'Which U.S. visas'}>{c.status === 'unlocks' ? (zh ? c.us_visa_types_zh ?? c.us_visa_types : c.us_visa_types) : <span class="muted">{zh ? '不适用' : 'n/a'}</span>}</td>
+            <td class="cname"><a href={href(lang, `/countries/${c.slug}/`)}>{zh ? c.nameZh : c.country}</a></td>
+            <td><span class={`pill s-${c.status}`} data-expires={c.expires}>{s.countryStatus[c.status]}</span></td>
+            <td class="small col-wide" data-label={zh ? '认哪些美签' : 'Which U.S. visas'}>{c.status === 'unlocks' ? (zh ? c.us_visa_types_zh ?? c.us_visa_types : c.us_visa_types) : <span class="muted">{zh ? '不适用' : 'n/a'}</span>}</td>
             <td class="small" data-label={zh ? '过期美签可用' : 'Expired visa OK'}>{c.status === 'unlocks' ? expiredLabel(c.expired_us_visa_ok) : <span class="muted">{zh ? '不适用' : 'n/a'}</span>}</td>
-            <td class="small" data-label={zh ? '最长停留' : 'Max stay'}>{(zh ? c.max_stay_zh : c.max_stay) ?? (zh ? '来源未说明' : 'Not stated')}</td>
-            <td class="small" data-label={zh ? '来源' : 'Source'}><a href={c.source_url} rel="noopener" target="_blank">{c.source_name}</a><br /><span class="muted">{s.verified} {c.verified_date}</span></td>
+            <td class="small" data-label={zh ? '最长停留' : 'Max stay'}>{(zh ? c.max_stay_zh ?? c.max_stay : c.max_stay) ?? (zh ? '来源未说明' : 'Not stated')}</td>
+            <td class="small col-wide" data-label={zh ? '来源' : 'Source'}><a href={c.source_url} rel="noopener" target="_blank">{zh && c.source_name_zh ? c.source_name_zh : c.source_name}</a><br /><span class="muted">{s.verified} {c.verified_date}</span></td>
           </tr>
         ))}
       </tbody>
@@ -81,6 +85,8 @@ const jsonLd = {
   <p class="small muted">{zh ? '点进每个国家可以看完整条件、来源原文和核实备注。' : 'Open a destination for the full conditions, the quote from the source and notes.'}</p>
   <AdSlot slot="sidebar" />
   <script>
+    import { markLapsed } from '../lib/lapse-client';
+    markLapsed();
     const q = document.getElementById('q') as HTMLInputElement;
     const region = document.getElementById('region') as HTMLSelectElement;
     const status = document.getElementById('status') as HTMLSelectElement;
