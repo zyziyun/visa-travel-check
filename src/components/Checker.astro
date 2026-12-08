@@ -5,7 +5,7 @@ import { ADJACENT_ISLANDS, CONTIGUOUS, CUBA, NATIONALITY_CODES, OTHER_DESTINATIO
 import { STATUSES } from '../lib/avr';
 import { destEntryFor } from '../data/countries';
 import { SOURCES } from '../data/sources';
-import { t, href, type Lang } from '../i18n/ui';
+import { t, href, pick, locale, type Lang } from '../i18n/ui';
 import { checkerCopy } from '../i18n/checker';
 import type { CheckerData } from '../lib/checker-client';
 
@@ -15,15 +15,15 @@ const s = t(lang);
 const zh = lang === 'zh';
 const C = checkerCopy(lang);
 
-const regionNames = new Intl.DisplayNames([zh ? 'zh-Hans' : 'en'], { type: 'region' });
+const regionNames = new Intl.DisplayNames([locale(lang).intl], { type: 'region' });
 const ZH_OVERRIDE: Record<string, string> = { TW: '中国台湾', HK: '中国香港', MO: '中国澳门' };
-const natName = (code: string) => (zh && ZH_OVERRIDE[code] ? ZH_OVERRIDE[code] : code === 'PS' ? (zh ? '巴勒斯坦权力机构证件' : 'Palestinian Authority documents') : code === 'XK' ? (zh ? '科索沃' : 'Kosovo') : regionNames.of(code) ?? code);
+const natName = (code: string) => (zh && ZH_OVERRIDE[code] ? ZH_OVERRIDE[code] : code === 'PS' ? C.palestine : code === 'XK' ? C.kosovo : regionNames.of(code) ?? code);
 const TOP = ['CN', 'IN', 'KR', 'TW', 'HK'];
 const nationalities = [
   ...TOP.map((c) => ({ code: c, name: natName(c) })),
   ...NATIONALITY_CODES.filter((c) => !TOP.includes(c))
     .map((c) => ({ code: c, name: natName(c) }))
-    .sort((a, b) => a.name.localeCompare(b.name, zh ? 'zh-Hans-CN' : 'en')),
+    .sort((a, b) => a.name.localeCompare(b.name, locale(lang).collation)),
 ];
 
 const places = [...CONTIGUOUS, ...ADJACENT_ISLANDS];
@@ -32,7 +32,7 @@ const clientData: CheckerData = {
   ui: { verdict: s.verdict, effect: s.effect, sources: s.sources, verified: s.verified, notVerified: s.notVerified },
   sources: Object.fromEntries(Object.values(SOURCES).map((x) => [x.id, { title: x.title, short: x.short ?? x.title, url: x.url, verified: x.verified ?? null }])),
   destEntry: destEntryFor(lang),
-  destNames: Object.fromEntries(places.map((p) => [p.id, zh ? p.zh : p.en])),
+  destNames: Object.fromEntries(places.map((p) => [p.id, pick(lang, p.en, p.zh)])),
   countryBase: href(lang, '/countries/'),
 };
 const YN: [string, string][] = [['yes', C.yes], ['no', C.no]];
@@ -75,15 +75,15 @@ const step = (n: number) => `<span class="step-num">${C.stepOf(n)}</span>${C.ste
       <label class="q" for="destination">{C.dest}</label>
       <select id="destination" name="destination">
         <optgroup label={C.destGroups.contiguous}>
-          {CONTIGUOUS.map((p) => <option value={p.id} selected={p.id === 'mexico'}>{zh ? p.zh : p.en}</option>)}
+          {CONTIGUOUS.map((p) => <option value={p.id} selected={p.id === 'mexico'}>{pick(lang, p.en, p.zh)}</option>)}
         </optgroup>
         <optgroup label={C.destGroups.island}>
-          {ADJACENT_ISLANDS.map((p) => <option value={p.id}>{zh ? p.zh : p.en}</option>)}
+          {ADJACENT_ISLANDS.map((p) => <option value={p.id}>{pick(lang, p.en, p.zh)}</option>)}
         </optgroup>
         <optgroup label={C.destGroups.other}>
-          <option value={CUBA.id}>{zh ? CUBA.zh : CUBA.en}</option>
-          {US_TERRITORIES.map((p) => <option value={p.id}>{C.territory(zh ? p.zh : p.en)}</option>)}
-          <option value={OTHER_DESTINATION.id}>{zh ? OTHER_DESTINATION.zh : OTHER_DESTINATION.en}</option>
+          <option value={CUBA.id}>{pick(lang, CUBA.en, CUBA.zh)}</option>
+          {US_TERRITORIES.map((p) => <option value={p.id}>{C.territory(pick(lang, p.en, p.zh))}</option>)}
+          <option value={OTHER_DESTINATION.id}>{pick(lang, OTHER_DESTINATION.en, OTHER_DESTINATION.zh)}</option>
         </optgroup>
       </select>
     </fieldset>

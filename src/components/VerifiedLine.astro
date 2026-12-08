@@ -2,14 +2,11 @@
 // One line saying when the sources behind a block were last read. Pairs with SourceCite short.
 import { getSource } from '../data/sources';
 import type { Lang } from '../i18n/ui';
+import { citeCopy } from '../i18n/cite';
 interface Props { ids: string[]; lang: Lang; extra?: string[] }
 const { ids, lang, extra = [] } = Astro.props;
 const dates = [...new Set([...ids.map((id) => getSource(id).verified).filter((d): d is string => !!d), ...extra])].sort();
-const zh = lang === 'zh';
-const text = dates.length === 0
-  ? ''
-  : dates.length === 1
-    ? zh ? `本页引用的来源都在 ${dates[0]} 核实过。` : `All sources on this page were last read on ${dates[0]}.`
-    : zh ? `本页引用的来源核实于 ${dates[0]} 到 ${dates[dates.length - 1]} 之间。` : `Sources on this page were last read between ${dates[0]} and ${dates[dates.length - 1]}.`;
+const C = citeCopy(lang);
+const text = dates.length === 0 ? '' : dates.length === 1 ? C.all(dates[0]) : C.range(dates[0], dates[dates.length - 1]);
 ---
 {text && <p class="cite verified-line">{text}</p>}
