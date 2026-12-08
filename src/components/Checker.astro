@@ -64,7 +64,7 @@ const step = (n: number) => `<span class="step-num">${C.stepOf(n)}</span>${C.ste
       </select>
     </fieldset>
     <Question name="onOpt" legend={C.opt} opts={YN} missing={C.missing} attrs={{ 'data-show': 'F-1' }} />
-    <Question name="optEad" legend={C.ead} opts={YN} missing={C.missing} attrs={{ 'data-show-opt': '' }} />
+    <Question name="optEad" legend={C.ead} opts={C.eadOpts} missing={C.missing} attrs={{ 'data-show-opt': '' }} />
 
     <h2 class="step-title" set:html={step(2)} />
     <Question name="visaStamp" legend={C.stamp} opts={C.stampOpts} checked="expired" missing={C.missing} />

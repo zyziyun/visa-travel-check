@@ -196,7 +196,7 @@ test.describe('country table and pages', () => {
     await page.goto('/scenarios/h1b-expired-visa-bahamas/');
     await expect(page.locator('.verdict').first()).toHaveAttribute('data-verdict', 'not_eligible');
     await page.goto('/scenarios/f1-cap-gap-travel/');
-    await expect(page.locator('.verdict').first()).toHaveAttribute('data-verdict', 'not_eligible');
+    await expect(page.locator('.verdict').first()).toHaveAttribute('data-verdict', 'check');
   });
 
   test('language switch goes to the same page', async ({ page }) => {

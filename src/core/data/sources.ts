@@ -33,8 +33,8 @@ export const SOURCES: Record<string, Source> = {
     publisher: 'eCFR, Office of the Federal Register',
     url: 'https://www.ecfr.gov/current/title-8/section-214.1#p-214.1(b)',
     verified: '2026-12-08',
-    note: 'eCFR shows a 2026 amendment that says CBP may admit, not shall admit. Parts of the 2026 student rule were vacated by a court on November 16, 2026, so the older wording may apply again.',
-    note_zh: 'eCFR 显示 2026 年有一次修订，把 CBP “shall admit”（应当准许入境）改成了 “may admit”（可以准许入境）。2026 年学生规则的部分内容已于 2026 年 11 月 16 日被法院撤销，所以旧的措辞可能重新适用。',
+    note: "The 2026 fixed-admission final rule, 91 FR 44976, was vacated in full by the U.S. District Court for the District of Massachusetts on November 16, 2026, per the ICE SEVP notice. eCFR as of 2026-12-04 still prints the amended text, including 'may admit'. The pre-2026 wording may apply again.",
+    note_zh: '根据 ICE SEVP 的通知，2026 年固定期限入境的最终规则 91 FR 44976 已于 2026 年 11 月 16 日被马萨诸塞州联邦地区法院整体撤销。截至 2026-12-04，eCFR 仍然显示修订后的文本，包括 “may admit”（可以准许入境）。2026 年之前的措辞可能重新适用。',
   },
   ina_101b5: {
     id: 'ina_101b5',
@@ -51,8 +51,8 @@ export const SOURCES: Record<string, Source> = {
     publisher: 'U.S. Customs and Border Protection',
     url: 'https://www.cbp.gov/sites/default/files/assets/documents/2023-Nov/Carrier%20Information%20Guide%20ENGLISH.pdf',
     verified: '2026-12-08',
-    note: 'November 2023 edition. Part I E lists adjacent islands, with Cuba excluded where a rule says so. Part I G says students must be away 30 days or fewer. Its excluded nationalities, Iran, Sudan and Syria, are out of date.',
-    note_zh: '2023 年 11 月版。第 I E 部分列出了邻近岛屿，规则有规定时古巴除外。第 I G 部分说学生离开美国不能超过 30 天。它列出的被排除国籍是伊朗、苏丹和叙利亚，这部分已经过时。',
+    note: 'October 2023 edition, posted November 2023. Part I E lists adjacent islands, with Cuba excluded where a rule says so. Part I G says students must be away 30 days or fewer. Its excluded nationalities, Iran, Sudan and Syria, are out of date.',
+    note_zh: '2023 年 10 月版，2023 年 11 月发布。第 I E 部分列出了邻近岛屿，规则有规定时古巴除外。第 I G 部分说学生离开美国不能超过 30 天。它列出的被排除国籍是伊朗、苏丹和叙利亚，这部分已经过时。',
   },
   ice_sevp_travel: {
     id: 'ice_sevp_travel',
@@ -62,7 +62,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.ice.gov/sevis/travel',
     verified: '2026-12-08',
     note: 'Page says Updated: 07/08/2025.',
-    note_zh: '页面显示更新日期为 07/08/2025。',
+    note_zh: '页面显示更新日期为 2025 年 7 月 8 日，页面原文是美式月/日/年的 07/08/2025。',
   },
   fam_403_9: {
     id: 'fam_403_9',
@@ -84,6 +84,16 @@ export const SOURCES: Record<string, Source> = {
     note: 'Official page. It does not allow automated reading, so we link it without quoting it.',
     note_zh: '官方页面。它不允许自动读取，所以我们只放链接，不引用内容。',
   },
+  state_sst: {
+    id: 'state_sst',
+    short: 'State Dept. SST list',
+    title: 'State Sponsors of Terrorism',
+    publisher: 'U.S. Department of State, Bureau of Counterterrorism',
+    url: 'https://www.state.gov/state-sponsors-of-terrorism/',
+    verified: '2026-12-08',
+    note: 'Lists Cuba, designated January 12, 2021; North Korea, designated November 20, 2017; and Iran, designated January 19, 1984.',
+    note_zh: '列出古巴，2021 年 1 月 12 日被认定；朝鲜，2017 年 11 月 20 日被认定；伊朗，1984 年 1 月 19 日被认定。',
+  },
   fr_syria_rescission: {
     id: 'fr_syria_rescission',
     short: 'Syria SST rescission, Federal Register',
@@ -104,7 +114,7 @@ export const SOURCES: Record<string, Source> = {
   },
   fr_cuba_sst: {
     id: 'fr_cuba_sst',
-    short: 'Cuba SST designation, Federal Register',
+    short: "Coast Guard notice citing Cuba's SST designation",
     title: 'Imposition of Conditions of Entry for Vessels Arriving to the United States From the Republic of Cuba',
     publisher: 'Federal Register, U.S. Coast Guard, Mar. 19, 2025',
     url: 'https://www.federalregister.gov/documents/2025/03/19/2025-04597/imposition-of-conditions-of-entry-for-vessels-arriving-to-the-united-states-from-the-republic-of-cuba',
@@ -114,7 +124,7 @@ export const SOURCES: Record<string, Source> = {
   },
   fr_dprk_sst: {
     id: 'fr_dprk_sst',
-    short: 'North Korea SST designation, Federal Register',
+    short: "Coast Guard notice citing North Korea's SST designation",
     title: "Imposition of Conditions of Entry for Vessels Arriving to the United States From the Democratic People's Republic of Korea",
     publisher: 'Federal Register, U.S. Coast Guard, Aug. 19, 2025',
     url: 'https://www.federalregister.gov/documents/2025/08/19/2025-15754/imposition-of-conditions-of-entry-for-vessels-arriving-to-the-united-states-from-the-democratic-peoples-republic-of-kor',
@@ -139,8 +149,8 @@ export const SOURCES: Record<string, Source> = {
     publisher: 'Federal Register, 90 FR 59717',
     url: 'https://www.federalregister.gov/documents/2025/12/19/2025-23570/restricting-and-limiting-the-entry-of-foreign-nationals-to-protect-the-security-of-the-united-states',
     verified: '2026-12-08',
-    note: 'Effective January 1, 2026. The latest entry proclamation we found in the Federal Register as of 2026-12-08.',
-    note_zh: '2026 年 1 月 1 日生效。这是我们截至 2026-12-08 在 Federal Register 里找到的最新一份入境公告。',
+    note: 'Effective January 1, 2026. The latest nationality-based entry proclamation in the Federal Register as of 2026-12-08.',
+    note_zh: '2026 年 1 月 1 日生效。截至 2026-12-08，这是 Federal Register 里最新一份按国籍限制入境的公告。',
   },
   cbp_evus: {
     id: 'cbp_evus',
@@ -222,7 +232,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-1b-specialty-occupations/extension-of-post-completion-optional-practical-training-opt-and-f-1-status-for-eligible-students',
     verified: '2026-12-08',
     note: 'Page says Last Reviewed/Updated: 01/17/2025.',
-    note_zh: '页面显示最后审阅或更新日期为 01/17/2025。',
+    note_zh: '页面显示最后审阅或更新日期为 2025 年 1 月 17 日。',
   },
   cfr8_235_1: {
     id: 'cfr8_235_1',

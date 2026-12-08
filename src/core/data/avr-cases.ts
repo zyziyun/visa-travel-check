@@ -124,7 +124,7 @@ export const CASES: AvrCase[] = [
     input: { tripDays: 30 },
     verdict: 'check',
     reasons: ['trip_exactly_30'],
-    basis: 'CFR says "not exceeding 30 days"; ICE SEVP FAQ says "fewer than thirty days". Sources conflict.',
+    basis: 'CFR says "not exceeding 30 days"; ICE SEVP FAQ, F-1 section, says "less than thirty days". Sources conflict.',
   },
   {
     name: 'F-1, Mexico 29 days',
@@ -178,9 +178,16 @@ export const CASES: AvrCase[] = [
   {
     name: 'F-1, SEVIS record terminated',
     input: { sevisActive: 'no' },
-    verdict: 'not_eligible',
+    verdict: 'check',
     reasons: ['sevis_terminated'],
-    basis: 'ICE SEVP travel FAQ lists a terminated SEVIS record as disqualifying',
+    basis: 'ICE SEVP travel FAQ, F-1 section, only advises not to travel with an expired visa and a terminated record; the M-1 section is the one that rules it out',
+  },
+  {
+    name: 'M-1, SEVIS record terminated, Mexico',
+    input: { status: 'M-1', sevisActive: 'no' },
+    verdict: 'not_eligible',
+    reasons: ['sevis_terminated_m'],
+    basis: 'ICE SEVP travel FAQ, M-1 section, lists a terminated SEVIS record as ruling out automatic revalidation',
   },
   {
     name: 'F-1, passport expired',
@@ -208,21 +215,21 @@ export const CASES: AvrCase[] = [
     input: { nationality: 'IR', destination: 'canada' },
     verdict: 'not_eligible',
     reasons: ['nationality_sst'],
-    basis: '22 CFR 41.112(d)(3); Proclamation 10949 states Iran is a state sponsor of terrorism',
+    basis: '22 CFR 41.112(d)(3); State Department SST list names Iran, designated January 19, 1984',
   },
   {
     name: 'Cuban H-1B, Mexico',
     input: { nationality: 'CU', status: 'H-1B' },
     verdict: 'not_eligible',
     reasons: ['nationality_sst'],
-    basis: '22 CFR 41.112(d)(3); 2025 Federal Register notice on Cuba designation',
+    basis: '22 CFR 41.112(d)(3); State Department SST list names Cuba, designated January 12, 2021',
   },
   {
     name: 'North Korean national',
     input: { nationality: 'KP' },
     verdict: 'not_eligible',
     reasons: ['nationality_sst'],
-    basis: '22 CFR 41.112(d)(3); 2025 Federal Register notice on DPRK designation',
+    basis: '22 CFR 41.112(d)(3); State Department SST list names North Korea, designated November 20, 2017',
   },
   {
     name: 'Syrian F-1 student, Mexico',
@@ -297,16 +304,23 @@ export const CASES: AvrCase[] = [
   {
     name: 'Earlier visa application stuck in 221(g)',
     input: { priorApplication: 'yes' },
-    verdict: 'not_eligible',
+    verdict: 'check',
     reasons: ['prior_application'],
-    basis: 'ICE SEVP travel FAQ: applied for a new visa and DoS has not issued it, or denied it',
+    basis: 'Only the ICE SEVP FAQ M-1 section lists a pending or refused application; 22 CFR 41.112(d)(2)(vii) only bars applying while abroad',
+  },
+  {
+    name: 'M-1, earlier visa application stuck in 221(g)',
+    input: { status: 'M-1', priorApplication: 'yes' },
+    verdict: 'not_eligible',
+    reasons: ['prior_application_m'],
+    basis: 'ICE SEVP travel FAQ, M-1 section: applied for a new visa and DoS has not issued it, or denied it',
   },
   {
     name: 'F-1 with H-1B change of status pending (cap-gap), expired F-1 visa, Mexico',
     input: { pendingPetition: 'cos' },
-    verdict: 'not_eligible',
+    verdict: 'check',
     reasons: ['pending_cos'],
-    basis: 'USCIS cap-gap page: travel while the change of status is pending abandons it',
+    basis: 'USCIS cap-gap page: travel while the change of status is pending abandons the change of status; 22 CFR 41.112(d) does not bar re-entry in the current status',
   },
   {
     name: 'F-1 student going to Guam',
@@ -332,9 +346,9 @@ export const CASES: AvrCase[] = [
   {
     name: 'Chinese F-1, passport valid on return but less than six months left',
     input: { passportValid: 'short' },
-    verdict: 'not_eligible',
+    verdict: 'check',
     reasons: ['passport_short'],
-    basis: '8 CFR 214.1(a)(3)(i); mainland China is not on the 9 FAM 403.9-3(B)(2)(f) list',
+    basis: '8 CFR 214.1(a)(3)(i) asks for six months, but 22 CFR 41.112(d)(2)(v) and 8 CFR 214.1(b)(1)(iii) only ask for a valid passport; mainland China is not on the 9 FAM 403.9-3(B)(2)(f) list',
   },
   {
     name: 'Indian H-1B, passport valid on return but less than six months left, Canada',
@@ -355,7 +369,14 @@ export const CASES: AvrCase[] = [
     input: { onOpt: 'yes', optEad: 'no' },
     verdict: 'not_eligible',
     reasons: ['opt_no_ead'],
-    basis: 'ICE SEVP travel FAQ: expected to have your EAD in hand to re-enter',
+    basis: 'ICE SEVP travel FAQ: if USCIS has approved your OPT, expected to have your EAD in hand to re-enter',
+  },
+  {
+    name: 'F-1 with the OPT application still pending, Mexico',
+    input: { onOpt: 'yes', optEad: 'pending' },
+    verdict: 'check',
+    reasons: ['opt_pending'],
+    basis: 'ICE SEVP travel FAQ treats travel while OPT is pending separately from approved OPT, and warns it is risky',
   },
   {
     name: 'F-1 on OPT with EAD, Mexico',
@@ -437,9 +458,9 @@ export const CASES: AvrCase[] = [
   {
     name: 'Bangladeshi F-1, less than six months left: not on the FAM list',
     input: { nationality: 'BD', passportValid: 'short' },
-    verdict: 'not_eligible',
+    verdict: 'check',
     reasons: ['passport_short'],
-    basis: 'Bangladesh is on the old ICE list but not on 9 FAM 403.9-3(B)(2)(f)',
+    basis: 'Bangladesh is on the old ICE list but not on 9 FAM 403.9-3(B)(2)(f); 22 CFR 41.112(d)(2)(v) only asks for a valid passport',
   },
   {
     name: 'Unexpired visa, unsure if revoked, Japan trip',
@@ -458,9 +479,9 @@ export const CASES: AvrCase[] = [
   {
     name: 'J-1 with a terminated SEVIS record, Canada',
     input: { status: 'J-1', destination: 'canada', sevisActive: 'no' },
-    verdict: 'not_eligible',
+    verdict: 'check',
     reasons: ['sevis_terminated_j'],
-    basis: '8 CFR 214.1(b) needs a valid DS-2019; a terminated record ends it',
+    basis: '8 CFR 214.1(b)(2) needs a current DS-2019; neither CFR section mentions SEVIS, so the sponsor must confirm',
   },
   {
     name: 'Iranian F-1 with a valid visa, Japan trip',

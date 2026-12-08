@@ -30,8 +30,8 @@ export interface AvrInput {
   status: Status;
   /** F-1 only: on post-completion OPT or STEM OPT. */
   onOpt: YesNo;
-  /** OPT only: EAD card in hand and valid on the return date. */
-  optEad: YesNo;
+  /** OPT only: EAD card in hand and valid on the return date; `no` means OPT is approved but the card is not in hand; `pending` means the OPT application is still pending. */
+  optEad: YesNo | 'pending';
   /** The newest U.S. visa stamp you hold, in any passport. */
   visaStamp: 'expired' | 'unexpired' | 'none';
   /** Unexpired visas only: entries left on it. */
@@ -145,10 +145,10 @@ function generalChecks(input: AvrInput, add: (r: Reason) => void) {
     } else {
       add({
         id: 'passport_short',
-        effect: 'fail',
-        en: 'Your passport must be valid for six months beyond your period of stay. Your country is not on the State Department list of countries that get six extra months, and mainland China is not on it either. Renew the passport before this trip.',
-        zh: '护照有效期需要比停留期多出六个月。你的国家不在国务院“护照额外加六个月”的名单上，中国大陆护照也不在。出行前先换护照。',
-        sources: ['cfr8_214_1a3', FAM],
+        effect: 'check',
+        en: 'Your passport has less than six months left, and your country is not on the State Department list of countries that get six extra months. Mainland China is not on it either. The general rule, 8 CFR 214.1(a)(3)(i), asks for a passport valid six months beyond your stay, and the SEVP FAQ asks for six months after the date you re-enter. The automatic revalidation rules themselves only ask for a valid passport. CBP will not admit you past the printed expiry date. Renewing before the trip is the safe choice.',
+        zh: '你的护照有效期不足六个月，而你的国家不在国务院“护照额外加六个月”的名单上，中国大陆护照也不在。一般规定 8 CFR 214.1(a)(3)(i) 要求护照比停留期多出六个月有效期，SEVP FAQ 要求护照在你重新入境之后还有六个月有效期。自动重新生效的条文本身只要求护照有效。CBP 给的停留期不会超过护照上印的到期日。出行前换好护照最稳妥。',
+        sources: ['cfr8_214_1a3', CFR, CFR8, ICE, FAM],
       });
     }
   }
@@ -170,17 +170,25 @@ function generalChecks(input: AvrInput, add: (r: Reason) => void) {
       if (has(STUDENT_J, s)) {
         add({
           id: 'sevis_terminated_j',
+          effect: 'check',
+          en: 'A terminated SEVIS record usually means the program sponsor has ended your DS-2019, and automatic revalidation needs a current DS-2019. Ask your sponsor before you travel.',
+          zh: 'SEVIS 记录被 terminated，通常意味着项目担保方已经终止了你的 DS-2019，而自动重新生效需要有效的 DS-2019。出行前先问项目担保方。',
+          sources: [CFR, CFR8],
+        });
+      } else if (has(STUDENT_M, s)) {
+        add({
+          id: 'sevis_terminated_m',
           effect: 'fail',
-          en: 'A terminated SEVIS record means your DS-2019 is no longer valid, and automatic revalidation needs a valid DS-2019 and maintained status. Do not travel until your program sponsor has sorted out the record.',
-          zh: 'SEVIS 记录被 terminated 意味着你的 DS-2019 已经失效，而自动重新生效要求 DS-2019 有效并且一直保持身份。在项目担保方处理好记录之前不要出境。',
-          sources: [CFR, CFR8, ICE],
+          en: 'The M-1 section of the SEVP FAQ says a terminated SEVIS record rules out automatic revalidation. Do not travel until the record is active again.',
+          zh: 'SEVP FAQ 的 M-1 部分说明，SEVIS 记录被 terminated 时不能使用自动重新生效。在记录恢复 active 之前不要出境。',
+          sources: [ICE],
         });
       } else {
         add({
           id: 'sevis_terminated',
-          effect: 'fail',
-          en: 'A terminated SEVIS record rules out automatic revalidation. SEVP strongly advises you not to travel until the record is active again.',
-          zh: 'SEVIS 记录被 terminated 时不能使用自动重新生效。SEVP 强烈建议在记录恢复 active 之前不要出境。',
+          effect: 'check',
+          en: 'Your SEVIS record is terminated. SEVP advises F students who have an expired visa and a terminated record not to travel. Ask your DSO about the record before you travel.',
+          zh: '你的 SEVIS 记录被 terminated。SEVP 建议签证已过期、SEVIS 记录又被 terminated 的 F 学生不要出境。出行前先找 DSO 问清楚记录的情况。',
           sources: [ICE],
         });
       }
@@ -199,8 +207,16 @@ function generalChecks(input: AvrInput, add: (r: Reason) => void) {
     add({
       id: 'opt_no_ead',
       effect: 'fail',
-      en: 'On OPT you are expected to have your EAD card in hand to re-enter. Wait until the card arrives and is valid for your return date.',
-      zh: 'OPT 期间回美国需要随身带 EAD 卡。等卡寄到、并且在回程那天有效之后再出行。',
+      en: 'SEVP says that if USCIS has approved your OPT, you will be expected to have your EAD in hand to re-enter. Wait until the card arrives and is valid for your return date.',
+      zh: 'SEVP 说明，如果 USCIS 已经批准你的 OPT，回美国时需要随身带 EAD 卡。等卡寄到、并且在回程那天有效之后再出行。',
+      sources: [ICE],
+    });
+  } else if (s === 'F-1' && input.onOpt === 'yes' && input.optEad === 'pending') {
+    add({
+      id: 'opt_pending',
+      effect: 'check',
+      en: 'SEVP warns that travel while your OPT application is pending is risky. If it is approved while you are away, you will need the EAD to return, and USCIS only mails it to your U.S. address.',
+      zh: 'SEVP 提醒，OPT 申请还在审理时出境有风险。如果在你出境期间获批，回美国就需要 EAD 卡，而 USCIS 只会把卡寄到你在美国的地址。',
       sources: [ICE],
     });
   }
@@ -212,8 +228,8 @@ function generalChecks(input: AvrInput, add: (r: Reason) => void) {
     add({
       id: 'nationality_proclamation',
       effect: 'check',
-      en: 'Your passport country is covered by a 2025 presidential proclamation that suspends or limits entry. It applies to people outside the U.S. on the effective date who did not hold a valid visa then, and it does not spell out how it treats a short trip on an expired visa. Unverified, talk to an immigration attorney before you leave the U.S.',
-      zh: '你的护照国籍属于 2025 年总统公告暂停或限制入境的范围。公告适用于生效日当天在美国境外、且当时没有有效签证的人，没有写明它如何对待持过期签证的短途往返。无法核实，离开美国前请先咨询移民律师。',
+      en: 'Your passport country is covered by a 2025 presidential proclamation that suspends or limits entry. It applies to people who were outside the U.S. on the effective date and did not hold a valid visa then. The effective date is June 9, 2025 for countries first listed in Proclamation 10949 and January 1, 2026 for those added by Proclamation 10998. It does not spell out how it treats a short trip on an expired visa. Unverified, talk to an immigration attorney before you leave the U.S.',
+      zh: '你的护照国籍属于 2025 年总统公告暂停或限制入境的范围。公告适用于生效日当天在美国境外、且当时没有有效签证的人。第 10949 号公告首批列入的国家，生效日是 2025 年 6 月 9 日；第 10998 号公告新增的国家，生效日是 2026 年 1 月 1 日。公告没有写明它如何对待持过期签证的短途往返。无法核实，离开美国前请先咨询移民律师。',
       sources: ['proc_10998', 'proc_10949'],
     });
   }
@@ -222,10 +238,10 @@ function generalChecks(input: AvrInput, add: (r: Reason) => void) {
   if (input.pendingPetition === 'cos') {
     add({
       id: 'pending_cos',
-      effect: 'fail',
-      en: 'You have a change of status pending, for example F-1 to H-1B during cap-gap. USCIS says that if you travel while it is pending, the change of status is considered abandoned. Travel only after it is approved, or plan to get the new visa abroad.',
-      zh: '你有转换身份申请在审理中，例如 cap-gap 期间 F-1 转 H-1B。USCIS 说明，审理期间出境，转换身份申请会被视为放弃。等批准之后再出行，或者准备在境外办新签证。',
-      sources: ['uscis_capgap', CFR],
+      effect: 'check',
+      en: 'You have a change of status pending, for example F-1 to H-1B during cap-gap. USCIS treats the change of status as abandoned if you travel while it is pending. You may still be able to re-enter in your current status, but you would then need a visa from abroad to take up the new status, such as H-1B. Travel only after approval unless you accept that.',
+      zh: '你有转换身份申请在审理中，例如 cap-gap 期间 F-1 转 H-1B。USCIS 规定，审理期间出境，转换身份申请会被视为放弃。你也许仍能以现在的身份回美国，但之后要换成新身份，比如 H-1B，就得在境外办签证。除非你能接受这一点，否则等批准之后再出行。',
+      sources: ['uscis_capgap'],
     });
   } else if (input.pendingPetition === 'eos') {
     if (has(STUDENT_FJ, s)) {
@@ -262,12 +278,12 @@ function generalChecks(input: AvrInput, add: (r: Reason) => void) {
       id: hl ? 'i485_hl' : 'i485_other',
       effect: 'check',
       en: dep
-        ? 'A pending green card application is not abandoned by travel only if the principal keeps H-1B or L-1 status with the same employer, you return to resume your H-4 or L-2 status, and you hold a valid H-4 or L-2 visa if one is required. An expired visa used under automatic revalidation may not meet that last condition, so do not count on it. Talk to your attorney, or travel on advance parole.'
+        ? 'A pending green card application is not abandoned by travel only if the principal is maintaining H-1B or L-1 status, you remain eligible for and return to your H-4 or L-2 status, and you hold a valid H-4 or L-2 visa if one is required. An expired visa used under automatic revalidation may not meet that last condition, so do not count on it. Talk to your attorney, or travel on advance parole.'
         : hl
         ? 'A pending green card application is not abandoned by travel only if you stay employed by the same H or L employer, return to resume that status, and hold a valid H or L visa if one is required. An expired visa used under automatic revalidation may not meet that last condition, so do not count on it. Talk to your attorney, or travel on advance parole.'
         : 'Leaving the U.S. while your green card application is pending abandons it unless you have advance parole. Do not travel without talking to your attorney.',
       zh: dep
-        ? '只有同时满足这几条，出境才不会让绿卡申请被视为放弃：主申请人仍在同一雇主下保持 H-1B 或 L-1 身份，你回来继续 H-4 或 L-2 身份，并且在需要签证时持有有效的 H-4 或 L-2 签证。用过期签证走自动重新生效不一定满足最后一条，不要指望它。请和律师确认，或者用回美证出行。'
+        ? '只有同时满足这几条，出境才不会让绿卡申请被视为放弃：主申请人仍保持 H-1B 或 L-1 身份，你仍符合并回来继续 H-4 或 L-2 身份，并且在需要签证时持有有效的 H-4 或 L-2 签证。用过期签证走自动重新生效不一定满足最后一条，不要指望它。请和律师确认，或者用回美证出行。'
         : hl
         ? '只有同时满足这几条，出境才不会让绿卡申请被视为放弃：仍然受雇于同一个 H 或 L 雇主，回来继续这个身份，并且在需要签证时持有有效的 H 或 L 签证。用过期签证走自动重新生效不一定满足最后一条，不要指望它。请和律师确认，或者用回美证出行。'
         : '绿卡申请审理期间出境，如果没有回美证，申请会被视为放弃。和律师谈过之前不要出行。',
@@ -353,7 +369,7 @@ export function evaluate(input: AvrInput): AvrResult {
       id: 'valid_visa',
       effect: 'info',
       en: 'Your visa is still valid and matches your status, so you do not need automatic revalidation. You re-enter on that visa under the normal rules, and you are not limited to Canada, Mexico or the islands.',
-      zh: '你的签证仍然有效，并且和你现在的身份一致，所以不需要自动重新生效。你用这张签证按正常规则入境，目的地也不限于加拿大、墨西哥或加勒比岛屿。',
+      zh: '你的签证仍然有效，并且和你现在的身份一致，所以不需要自动重新生效。你用这张签证按正常规则入境，目的地也不限于加拿大、墨西哥或邻近岛屿。',
       sources: [CFR],
     });
     if (s === 'B-1/B-2' && input.nationality === 'CN') {
@@ -401,8 +417,8 @@ export function evaluate(input: AvrInput): AvrResult {
     add({
       id: 'visa_revoked',
       effect: 'fail',
-      en: 'Your visa was revoked or cancelled, for example because of an earlier overstay. Once a visa is revoked it is no longer valid for travel to the U.S., and automatic revalidation only extends an expired visa. Do not rely on it.',
-      zh: '你的签证已经被撤销或注销，例如因为以前逾期滞留。签证被撤销后就不能再用于赴美，而自动重新生效只能延长过期的签证。不要依赖它。',
+      en: 'Your visa was revoked or cancelled, for example because of an earlier overstay. Once a visa is revoked it is no longer valid for travel to the U.S. Automatic revalidation only extends a visa that is still otherwise usable. It cannot bring back a revoked one. Do not rely on it.',
+      zh: '你的签证已经被撤销或注销，例如因为以前逾期滞留。签证被撤销后就不能再用于赴美。自动重新生效只能延长本身仍然可用的签证，不能让被撤销的签证恢复效力。不要依赖它。',
       sources: ['cfr22_41_122', CFR],
     });
   } else if (input.visaRevoked === 'unsure') {
@@ -424,16 +440,16 @@ export function evaluate(input: AvrInput): AvrResult {
     add({
       id: 'nationality_sst',
       effect: 'fail',
-      en: 'Nationals of countries designated as state sponsors of terrorism cannot use automatic revalidation, even when traveling on another country’s passport. The Secretary of State makes these designations and the State Department reports on them each year in its Country Reports on Terrorism. As of the last check, the list is Cuba, Iran and North Korea.',
-      zh: '被美国列为支持恐怖主义国家的公民不能使用自动重新生效，即使用另一国护照出行也一样。这个名单由国务卿认定，国务院每年在《恐怖主义国别报告》里更新。截至最近一次核实，名单是古巴、伊朗和朝鲜。',
-      sources: [CFR, src],
+      en: 'The rule excludes nationals of countries the State Department identifies as supporting terrorism in its annual terrorism report to Congress, now titled Country Reports on Terrorism. This applies even when you travel on another country’s passport. As of the last check, the State Department lists Cuba, Iran and North Korea as state sponsors of terrorism.',
+      zh: '规定排除的是国务院在每年提交国会的恐怖主义报告里认定为支持恐怖主义的国家的公民，这份报告现在叫《恐怖主义国别报告》。即使用另一国护照出行也一样。截至最近一次核实，国务院列出的支持恐怖主义国家是古巴、伊朗和朝鲜。',
+      sources: [CFR, 'state_sst', src],
     });
   } else if (conflict) {
     add({
       id: 'nationality_conflict',
       effect: 'check',
-      en: 'Official sources conflict for your nationality. The regulation excludes nationals of state sponsors of terrorism, and the designation for Sudan was rescinded in 2020 and for Syria in 2026. But the ICE student FAQ and the CBP carrier guide still list them as excluded. Unverified, check with CBP or an attorney before you travel.',
-      zh: '针对你的国籍，官方来源互相矛盾。规定排除的是“支持恐怖主义国家”的公民，苏丹已在 2020 年、叙利亚已在 2026 年被移出该名单，但 ICE 学生 FAQ 和 CBP 承运人指南仍然把它们列为排除对象。无法核实，出行前请向 CBP 或律师确认。',
+      en: 'Official sources conflict for your nationality. The rule excludes nationals of countries the State Department identifies as supporting terrorism in its annual terrorism report to Congress. The state sponsor designation for Sudan was rescinded in 2020 and for Syria in 2026. But the ICE student FAQ and the CBP carrier guide still list them as excluded. Unverified, check with CBP or an attorney before you travel.',
+      zh: '针对你的国籍，官方来源互相矛盾。规定排除的是国务院在每年提交国会的恐怖主义报告里认定为支持恐怖主义的国家的公民。苏丹的支持恐怖主义国家认定已在 2020 年撤销，叙利亚的在 2026 年撤销，但 ICE 学生 FAQ 和 CBP 承运人指南仍然把它们列为排除对象。无法核实，出行前请向 CBP 或律师确认。',
       sources: [CFR, conflict === 'SD' ? 'fr_sudan_rescission' : 'fr_syria_rescission', ICE, CBP],
     });
   }
@@ -451,8 +467,8 @@ export function evaluate(input: AvrInput): AvrResult {
     add({
       id: 'dest_other',
       effect: 'fail',
-      en: 'Automatic revalidation only covers trips to Canada, Mexico and, for F and J students and their dependents, the adjacent Caribbean islands. Any other destination needs a valid visa to return.',
-      zh: '自动重新生效只覆盖加拿大、墨西哥，以及 F、J 学生和家属可以去的邻近加勒比岛屿。去其他地方，回美国需要有效签证。',
+      en: 'Automatic revalidation only covers trips to Canada, Mexico and, for F and J students and their dependents, the adjacent islands other than Cuba. Those are the Caribbean islands, Bermuda, and St. Pierre and Miquelon. Any other destination needs a valid visa to return.',
+      zh: '自动重新生效只覆盖加拿大、墨西哥，以及 F、J 学生和家属可以去的邻近岛屿，古巴除外。邻近岛屿指加勒比海岛屿、百慕大，以及圣皮埃尔和密克隆。去其他地方，回美国需要有效签证。',
       sources: [CFR],
     });
   } else if (kind === 'island') {
@@ -468,9 +484,9 @@ export function evaluate(input: AvrInput): AvrResult {
       add({
         id: 'dest_island_m',
         effect: 'fail',
-        en: 'For M students the regulation only covers Canada and Mexico. A trip to the islands does not qualify.',
-        zh: '对 M 类学生，法规只覆盖加拿大和墨西哥。去加勒比岛屿不符合条件。',
-        sources: [CFR8, CFR],
+        en: 'For M students the regulation, 8 CFR 214.1(b)(3)(ii), covers Canada and Mexico only. A trip to the islands does not qualify. The SEVP FAQ is inconsistent on this, but the regulation is clear.',
+        zh: '对 M 类学生，法规 8 CFR 214.1(b)(3)(ii) 只覆盖加拿大和墨西哥。去邻近岛屿不符合条件。SEVP FAQ 在这一点上前后说法不一致，但法规写得很清楚。',
+        sources: [CFR8, CFR, ICE],
       });
     } else {
       add({
@@ -509,7 +525,7 @@ export function evaluate(input: AvrInput): AvrResult {
     });
   }
 
-  // Length: "not exceeding 30 days" (CFR) vs "fewer than thirty days" (ICE FAQ).
+  // Length: "not exceeding 30 days" (CFR) vs "less than thirty days" (ICE FAQ, F-1 section).
   if (!(input.tripDays > 0)) {
     add({ id: 'trip_days_missing', effect: 'check', en: 'Enter how many days you will be outside the U.S.', zh: '请填写你在美国境外的天数。', sources: [CFR] });
   } else if (input.tripDays > 30) {
@@ -524,7 +540,7 @@ export function evaluate(input: AvrInput): AvrResult {
     add({
       id: 'trip_exactly_30',
       effect: 'check',
-      en: 'Exactly 30 days is a gray zone. The regulation and the CBP carrier guide say 30 days or fewer, but the ICE student FAQ says "fewer than thirty days". Plan to come back a day earlier.',
+      en: 'Exactly 30 days is a gray zone. The regulation and the CBP carrier guide say 30 days or fewer, but the ICE student FAQ says "less than thirty days". Plan to come back a day earlier.',
       zh: '刚好 30 天属于灰色地带。法规和 CBP 承运人指南写的是“不超过 30 天”，但 ICE 学生 FAQ 写的是“少于 30 天”。建议提前一天回来。',
       sources: [CFR, ICE, CBP],
     });
@@ -553,11 +569,16 @@ export function evaluate(input: AvrInput): AvrResult {
     });
   }
   if (input.priorApplication === 'yes') {
+    const m = has(STUDENT_M, s);
     add({
-      id: 'prior_application',
-      effect: 'fail',
-      en: 'SEVP lists two cases that rule out automatic revalidation: you applied for a new visa and it has not been issued yet, for example it is stuck in 221(g) administrative processing, or you applied and were refused.',
-      zh: 'SEVP 列出了两种不能使用自动重新生效的情况：申请了新签证但还没签发，例如卡在 221(g) 行政审查；或者申请后被拒签。',
+      id: m ? 'prior_application_m' : 'prior_application',
+      effect: m ? 'fail' : 'check',
+      en: m
+        ? 'The M-1 section of the SEVP FAQ lists two cases that rule out automatic revalidation: you applied for a new visa and it has not been issued yet, for example it is stuck in 221(g) administrative processing, or you applied and were refused.'
+        : 'The SEVP FAQ lists a pending or refused visa application, for example one stuck in 221(g) administrative processing, as ruling out automatic revalidation for M students. The regulation itself only bars applying for a new visa while abroad. Unverified for your status, check with your DSO, CBP or an attorney before you travel.',
+      zh: m
+        ? 'SEVP FAQ 的 M-1 部分列出了两种不能使用自动重新生效的情况：申请了新签证但还没签发，例如卡在 221(g) 行政审查；或者申请后被拒签。'
+        : 'SEVP FAQ 把签证申请还在审理中或被拒签，例如卡在 221(g) 行政审查，列为 M 类学生不能使用自动重新生效的情况。法规本身只禁止在境外期间申请新签证。对你的身份无法核实，出行前请向 DSO、CBP 或律师确认。',
       sources: [ICE, CFR],
     });
   }
@@ -597,8 +618,8 @@ export function evaluate(input: AvrInput): AvrResult {
     add({
       id: 'ds_rule_vacated',
       effect: 'info',
-      en: 'A federal court vacated the 2026 rule that replaced D/S with fixed I-94 dates on November 16, 2026. For now, students are admitted for D/S as before. This could change on appeal, so check your I-94 online after you return and ask your DSO if it shows a fixed date.',
-      zh: '2026 年那条用固定日期取代 D/S 的新规，已在 2026 年 11 月 16 日被联邦法院撤销。目前学生仍按 D/S 入境。上诉后可能还会变，所以回美国后上网查一下 I-94，如果上面是固定日期就问 DSO。',
+      en: 'A federal court vacated the 2026 rule that replaced D/S with fixed I-94 dates on November 16, 2026. The ICE notice does not say how CBP is endorsing I-94s now. Check your I-94 online after you return and ask your DSO if it shows a fixed date.',
+      zh: '2026 年那条用固定日期取代 D/S 的新规，已在 2026 年 11 月 16 日被联邦法院撤销。ICE 的通知没有说明 CBP 现在怎么签注 I-94。回美国后上网查一下 I-94，如果上面是固定日期就问 DSO。',
       sources: [VACATUR],
     });
   }

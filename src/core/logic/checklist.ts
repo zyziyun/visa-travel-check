@@ -12,9 +12,9 @@ export function checklist(input: AvrInput): ChecklistItem[] {
   const items: ChecklistItem[] = [
     {
       id: 'passport',
-      en: 'A passport valid for at least six months past your stay, unless your country is on the exception list. If your old visa is in an expired passport, bring both passports.',
-      zh: '有效期比停留期多出至少六个月的护照，除非你的国家在国务院的六个月名单上，中国大陆不在。如果旧签证在过期护照里，两本护照都带上。',
-      sources: ['cfr8_214_1a3', 'fam_403_9'],
+      en: 'A valid passport. The general rule asks for six months of validity past your stay unless your country is on the State Department exception list, and CBP will not admit you past the printed expiry date, so renew first if it has less than six months left. If your old visa is in an expired passport, bring both passports.',
+      zh: '有效的护照。一般规定要求护照比停留期多出六个月有效期，除非你的国家在国务院的六个月名单上，中国大陆不在；CBP 给的停留期也不会超过护照上印的到期日，所以剩余有效期不足六个月的话，最好先换护照。如果旧签证在过期护照里，两本护照都带上。',
+      sources: ['cfr22_41_112d', 'cfr8_214_1a3', 'fam_403_9'],
     },
     {
       id: 'i94',
@@ -39,8 +39,8 @@ export function checklist(input: AvrInput): ChecklistItem[] {
     if (['H-1B', 'L-1', 'O-1', 'E'].includes(s)) {
       items.push({
         id: 'employer_letter',
-        en: 'A recent letter from your employer confirming your job, and recent pay stubs. These show you are resuming your status.',
-        zh: '雇主近期开的在职证明和最近的工资单，用来证明你回来后继续这个身份。',
+        en: 'A recent letter from your employer confirming your job, and recent pay stubs. No rule requires these, but they help show you are resuming your status.',
+        zh: '雇主近期开的在职证明和最近的工资单。规定没有要求这些材料，但它们有助于证明你回来后继续这个身份。',
         sources: ['cfr22_41_112d'],
       });
     }

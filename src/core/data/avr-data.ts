@@ -68,7 +68,7 @@ export const OTHER_DESTINATION: Place = { id: 'other', en: 'Somewhere else (for 
 /**
  * State Sponsors of Terrorism as of 2026-12-08: Cuba, Iran, North Korea.
  * 22 CFR 41.112(d)(3) excludes their nationals from AVR.
- * Sources: fr_cuba_sst, proc_10949 (Iran), fr_dprk_sst.
+ * Sources: state_sst, then fr_cuba_sst, proc_10949 (Iran), fr_dprk_sst.
  */
 export const SST_NATIONALITIES = ['CU', 'IR', 'KP'] as const;
 
