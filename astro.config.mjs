@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 const lastmod = readFileSync(new URL('./src/config/site.ts', import.meta.url), 'utf8').match(/lastReviewed: '([\d-]+)'/)?.[1];
 
 export default defineConfig({
-  site: 'https://visa-travel-check.vercel.app',
+  site: 'https://visa-travel-check.pages.dev',
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [

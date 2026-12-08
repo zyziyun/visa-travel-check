@@ -5,7 +5,7 @@ import { COUNTRIES } from '../core/data/countries';
 import { SOURCES } from '../core/data/sources';
 
 const commit = (() => {
-  if (process.env.VERCEL_GIT_COMMIT_SHA) return process.env.VERCEL_GIT_COMMIT_SHA.slice(0, 7);
+  if (process.env.CF_PAGES_COMMIT_SHA) return process.env.CF_PAGES_COMMIT_SHA.slice(0, 7);
   if (process.env.GITHUB_SHA) return process.env.GITHUB_SHA.slice(0, 7);
   try { return execSync('git rev-parse --short HEAD').toString().trim(); } catch { return 'unknown'; }
 })();

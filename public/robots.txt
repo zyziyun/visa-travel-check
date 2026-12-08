@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://visa-travel-check.vercel.app/sitemap-index.xml
+Sitemap: https://visa-travel-check.pages.dev/sitemap-index.xml

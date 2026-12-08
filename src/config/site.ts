@@ -5,7 +5,7 @@
 export const SITE = {
   name: 'Visa Travel Check',
   nameZh: '美签出行自查',
-  url: 'https://visa-travel-check.vercel.app',
+  url: 'https://visa-travel-check.pages.dev',
   author: 'Wendy',
   // Date shown in the footer as the last full review of all rules and rows.
   lastReviewed: '2026-12-08',
