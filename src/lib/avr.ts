@@ -88,7 +88,8 @@ const STUDENT_F: Status[] = ['F-1', 'F-2'];
 const STUDENT_J: Status[] = ['J-1', 'J-2'];
 const STUDENT_FJ: Status[] = [...STUDENT_F, ...STUDENT_J];
 const STUDENT_M: Status[] = ['M-1', 'M-2'];
-const STUDENT_ANY: Status[] = [...STUDENT_FJ, ...STUDENT_M];
+/** Every student or exchange status. The checker shows the I-20 / DS-2019 and SEVIS questions for these. */
+export const STUDENT_ANY: Status[] = [...STUDENT_FJ, ...STUDENT_M];
 /** Visa classes covered by the partial suspensions in Proclamations 10949 and 10998. */
 const PARTIAL_BAN_CLASSES: Status[] = ['B-1/B-2', ...STUDENT_ANY];
 
@@ -629,3 +630,6 @@ export const DEFAULT_INPUT: AvrInput = {
   maintainedStatus: 'yes',
   needsWaiver: 'no',
 };
+
+/** Form field names, in the order they appear in a shared link. */
+export const FIELDS = Object.keys(DEFAULT_INPUT) as (keyof AvrInput)[];

@@ -1,0 +1,20 @@
+---
+// One radio question in the checker. `checked` is only for answers that are facts of the
+// trip type this tool is for; anything about the user's documents starts unanswered.
+interface Props {
+  name: string;
+  legend: string;
+  opts: [string, string][];
+  missing: string;
+  help?: string;
+  checked?: string;
+  attrs?: Record<string, string>;
+}
+const { name, legend, opts, missing, help, checked, attrs = {} } = Astro.props;
+---
+<fieldset data-q={name} {...attrs}>
+  <legend>{legend}</legend>
+  {help && <p class="help">{help}</p>}
+  <div class="choices">{opts.map(([v, l]) => <label><input type="radio" name={name} value={v} checked={v === checked} />{l}</label>)}</div>
+  <p class="field-error q-missing" hidden>{missing}</p>
+</fieldset>

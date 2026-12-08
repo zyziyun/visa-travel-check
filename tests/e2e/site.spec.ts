@@ -1,26 +1,64 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+import { DEFAULT_INPUT } from '../../src/lib/avr';
+
+/** Answers every question still open with the usual answer, then submits. The form never assumes these itself. */
+async function submit(page: Page, label = 'See my result') {
+  await page.evaluate((defaults) => {
+    document.querySelectorAll<HTMLFieldSetElement>('fieldset[data-q]').forEach((fs) => {
+      if (fs.hidden) return;
+      const name = fs.dataset.q!;
+      if (fs.querySelector(`input[name="${name}"]:checked`)) return;
+      const r = fs.querySelector<HTMLInputElement>(`input[name="${name}"][value="${(defaults as Record<string, string>)[name]}"]`);
+      if (r) r.checked = true;
+    });
+  }, DEFAULT_INPUT as unknown as Record<string, string>);
+  await page.getByRole('button', { name: label }).click();
+}
 
 test.describe('checker', () => {
   test('default answers: Chinese F-1 to Mexico is eligible to return but warned about entering Mexico', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByRole('note').first()).toContainText('Not legal advice');
-    await page.getByRole('button', { name: 'See my result' }).click();
+    await submit(page);
     const verdict = page.locator('#avr-verdict');
     await expect(verdict).toHaveAttribute('data-verdict', 'eligible');
     await expect(verdict.locator('h2')).toContainText('you need a visa for Mexico first');
     await expect(page.locator('[data-entry="needs_visa"]')).toBeVisible();
     await expect(page.locator('#avr-checklist li').first()).toBeVisible();
-    // Every reason shows a source with a verified date.
-    const cites = page.locator('#avr-reasons .cite');
+    // Every reason shows a source, and the result says once when the sources were read.
+    const cites = page.locator('#avr-reasons .cite a');
     expect(await cites.count()).toBeGreaterThan(0);
-    await expect(cites.first()).toContainText('Verified 2026-');
+    await expect(cites.first()).toHaveAttribute('title', /Verified 2026-/);
+    await expect(page.locator('#avr-verified')).toContainText('2026-');
+  });
+
+  test('unanswered questions block the result instead of being assumed', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'See my result' }).click();
+    await expect(page.locator('#avr-missing')).toBeVisible();
+    await expect(page.locator('#avr-output')).toBeHidden();
+    await expect(page.locator('fieldset.is-missing').first()).toBeVisible();
+    await expect(page.locator('[data-quick] .quick-note').first()).toContainText('unanswered');
+  });
+
+  test('a non-Chinese passport is told the destination half is not covered', async ({ page }) => {
+    await page.goto('/');
+    await page.selectOption('#nationality', 'IN');
+    await submit(page);
+    await expect(page.locator('[data-entry="other-passport"]')).toContainText('Chinese passports');
+  });
+
+  test('a needs-visa result links the official page as the next step', async ({ page }) => {
+    await page.goto('/');
+    await submit(page);
+    await expect(page.locator('.next-step a')).toHaveAttribute('href', /^https:\/\//);
   });
 
   test('H-1B to the Bahamas is not eligible', async ({ page }) => {
     await page.goto('/');
     await page.selectOption('#status', 'H-1B');
     await page.selectOption('#destination', 'bahamas');
-    await page.getByRole('button', { name: 'See my result' }).click();
+    await submit(page);
     await expect(page.locator('#avr-verdict')).toHaveAttribute('data-verdict', 'not_eligible');
     await expect(page.locator('[data-reason="dest_island_other"]')).toBeVisible();
   });
@@ -39,10 +77,10 @@ test.describe('checker', () => {
   test('31 days fails, exactly 30 is a check', async ({ page }) => {
     await page.goto('/');
     await page.fill('#tripDays', '31');
-    await page.getByRole('button', { name: 'See my result' }).click();
+    await submit(page);
     await expect(page.locator('#avr-verdict')).toHaveAttribute('data-verdict', 'not_eligible');
     await page.fill('#tripDays', '30');
-    await page.getByRole('button', { name: 'See my result' }).click();
+    await submit(page);
     await expect(page.locator('#avr-verdict')).toHaveAttribute('data-verdict', 'check');
   });
 
@@ -50,7 +88,7 @@ test.describe('checker', () => {
     await page.goto('/');
     await page.locator('#nationality').selectOption('IR');
     await page.locator('#destination').selectOption('canada');
-    await page.getByRole('button', { name: 'See my result' }).click();
+    await submit(page);
     const shared = page.url();
     await page.goto('/');
     await page.goto(shared);
@@ -71,7 +109,7 @@ test.describe('checker', () => {
     await page.goto('/');
     for (const v of ['', '0', '-3', '2.5', '400']) {
       await page.locator('#tripDays').fill(v);
-      await page.getByRole('button', { name: 'See my result' }).click();
+      await submit(page);
       await expect(page.locator('#days-error')).toBeVisible();
       await expect(page.locator('#avr-output')).toBeHidden();
     }
@@ -80,7 +118,7 @@ test.describe('checker', () => {
   test('a shown result updates when an answer changes', async ({ page }) => {
     await page.goto('/');
     await page.locator('#nationality').selectOption('IN');
-    await page.getByRole('button', { name: 'See my result' }).click();
+    await submit(page);
     await expect(page.locator('#avr-verdict')).toHaveAttribute('data-verdict', 'eligible');
     await page.locator('#destination').selectOption('other');
     await expect(page.locator('#avr-verdict')).toHaveAttribute('data-verdict', 'not_eligible');
@@ -89,20 +127,20 @@ test.describe('checker', () => {
 
   test('the result is on screen after submit', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'See my result' }).click();
+    await submit(page);
     await expect(page.locator('#avr-verdict h2')).toBeInViewport();
   });
 
   test('a Chinese passport with an expired visa going to Mexico is not shown green', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'See my result' }).click();
+    await submit(page);
     await expect(page.locator('#avr-verdict')).toHaveClass(/v-check/);
     await expect(page.locator('[data-entry="needs_visa"]')).toBeVisible();
   });
 
   test('start over clears the result and the hash', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'See my result' }).click();
+    await submit(page);
     await page.getByRole('button', { name: 'Start over' }).click();
     await expect(page.locator('#avr-output')).toBeHidden();
     await expect(page.locator('#avr-empty')).toBeVisible();
@@ -113,7 +151,7 @@ test.describe('checker', () => {
     await page.goto('/zh/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
     await expect(page.getByRole('note').first()).toContainText('不构成法律意见');
-    await page.getByRole('button', { name: '查看结果' }).click();
+    await submit(page, '查看结果');
     await expect(page.locator('#avr-verdict h2')).toHaveText('回美国大概率没问题，但去墨西哥要先办签证');
   });
 });
@@ -193,7 +231,7 @@ test('change log page, RSS feed and follow box under the verdict', async ({ requ
   await page.goto('/zh/changes/');
   await expect(page.locator('ol.changes > li')).toHaveCount(6);
   await page.goto('/');
-  await page.getByRole('button', { name: 'See my result' }).click();
+  await submit(page);
   await expect(page.locator('#avr-output .follow a[href="/changes.xml"]')).toBeVisible();
 });
 
@@ -213,7 +251,7 @@ test('the zh home island list has no English stay text', async ({ page }) => {
 
 test('opening a full share link shows the result on screen', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'See my result' }).click();
+  await submit(page);
   const shared = page.url();
   await page.goto('about:blank');
   await page.goto(shared);
