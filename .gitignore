@@ -29,3 +29,4 @@ playwright-report/
 # raw HTML snapshots are large; text extracts are kept
 research/*.html
 research/*.pdf
+.vercel
