@@ -1,0 +1,138 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('checker', () => {
+  test('default answers: Chinese F-1 to Mexico is eligible to return but warned about entering Mexico', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('note').first()).toContainText('Not legal advice');
+    await page.getByRole('button', { name: 'See my result' }).click();
+    const verdict = page.locator('#avr-verdict');
+    await expect(verdict).toHaveAttribute('data-verdict', 'eligible');
+    await expect(verdict.locator('[data-trip-warning="needs_visa"]')).toBeVisible();
+    await expect(page.locator('[data-entry="needs_visa"]')).toBeVisible();
+    await expect(page.locator('#avr-checklist li').first()).toBeVisible();
+    // Every reason shows a source with a verified date.
+    const cites = page.locator('#avr-reasons .cite');
+    expect(await cites.count()).toBeGreaterThan(0);
+    await expect(cites.first()).toContainText('Verified 2026-');
+  });
+
+  test('H-1B to the Bahamas is not eligible', async ({ page }) => {
+    await page.goto('/');
+    await page.selectOption('#status', 'H-1B');
+    await page.selectOption('#destination', 'bahamas');
+    await page.getByRole('button', { name: 'See my result' }).click();
+    await expect(page.locator('#avr-verdict')).toHaveAttribute('data-verdict', 'not_eligible');
+    await expect(page.locator('[data-reason="dest_island_other"]')).toBeVisible();
+  });
+
+  test('student-only questions hide for H-1B and the OPT EAD question appears on OPT', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('fieldset[data-student]').first()).toBeVisible();
+    await page.selectOption('#status', 'H-1B');
+    await expect(page.locator('fieldset[data-student]').first()).toBeHidden();
+    await page.selectOption('#status', 'F-1');
+    await expect(page.locator('fieldset[data-show-opt]')).toBeHidden();
+    await page.locator('input[name="onOpt"][value="yes"]').check();
+    await expect(page.locator('fieldset[data-show-opt]')).toBeVisible();
+  });
+
+  test('31 days fails, exactly 30 is a check', async ({ page }) => {
+    await page.goto('/');
+    await page.fill('#tripDays', '31');
+    await page.getByRole('button', { name: 'See my result' }).click();
+    await expect(page.locator('#avr-verdict')).toHaveAttribute('data-verdict', 'not_eligible');
+    await page.fill('#tripDays', '30');
+    await page.getByRole('button', { name: 'See my result' }).click();
+    await expect(page.locator('#avr-verdict')).toHaveAttribute('data-verdict', 'check');
+  });
+
+  test('share link in the hash restores the answers and result', async ({ page }) => {
+    await page.goto('/#nationality=IR&status=F-1&visaStamp=expired&destination=canada&tripDays=4');
+    await expect(page.locator('#avr-verdict')).toHaveAttribute('data-verdict', 'not_eligible');
+    await expect(page.locator('#nationality')).toHaveValue('IR');
+    await expect(page.locator('[data-reason="nationality_sst"]')).toBeVisible();
+  });
+
+  test('start over clears the result and the hash', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'See my result' }).click();
+    await page.getByRole('button', { name: 'Start over' }).click();
+    await expect(page.locator('#avr-output')).toBeHidden();
+    await expect(page.locator('#avr-empty')).toBeVisible();
+    expect(new URL(page.url()).hash).toBe('');
+  });
+
+  test('Chinese page works end to end', async ({ page }) => {
+    await page.goto('/zh/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+    await expect(page.getByRole('note').first()).toContainText('不构成法律意见');
+    await page.getByRole('button', { name: '查看结果' }).click();
+    await expect(page.locator('#avr-verdict h2')).toHaveText('大概率可以使用自动重新生效');
+  });
+});
+
+test.describe('country table and pages', () => {
+  test('every row has a source link and a verified date', async ({ page }) => {
+    await page.goto('/countries/');
+    const rows = page.locator('#ctable tbody tr');
+    const n = await rows.count();
+    expect(n).toBeGreaterThanOrEqual(40);
+    for (let i = 0; i < n; i++) {
+      const last = rows.nth(i).locator('td').last();
+      await expect(last.locator('a')).toHaveAttribute('href', /^https:\/\//);
+      await expect(last).toContainText(/Verified \d{4}-\d{2}-\d{2}/);
+    }
+  });
+
+  test('filters narrow the table and show an empty state', async ({ page }) => {
+    await page.goto('/countries/');
+    await page.fill('#q', 'argentina');
+    await expect(page.locator('#ctable tbody tr:visible')).toHaveCount(1);
+    await page.fill('#q', 'zzzz');
+    await expect(page.locator('#noresult')).toBeVisible();
+  });
+
+  test('unverified rows say so', async ({ page }) => {
+    await page.goto('/countries/guatemala/');
+    await expect(page.locator('main')).toContainText('Unverified, check embassy');
+  });
+
+  test('country and scenario pages exist in both languages with hreflang', async ({ page }) => {
+    for (const path of ['/countries/mexico/', '/zh/countries/mexico/', '/scenarios/h1b-expired-visa-bahamas/', '/zh/scenarios/f1-expired-visa-bahamas/']) {
+      const res = await page.goto(path);
+      expect(res?.status(), path).toBe(200);
+      await expect(page.locator('link[hreflang="zh-CN"]')).toHaveCount(1);
+      await expect(page.locator('h1')).not.toBeEmpty();
+    }
+  });
+
+  test('scenario page verdict matches the engine', async ({ page }) => {
+    await page.goto('/scenarios/h1b-expired-visa-bahamas/');
+    await expect(page.locator('.verdict').first()).toHaveAttribute('data-verdict', 'not_eligible');
+    await page.goto('/scenarios/f1-cap-gap-travel/');
+    await expect(page.locator('.verdict').first()).toHaveAttribute('data-verdict', 'not_eligible');
+  });
+
+  test('language switch goes to the same page', async ({ page }) => {
+    await page.goto('/countries/peru/');
+    await page.getByRole('link', { name: '中文' }).click();
+    await expect(page).toHaveURL(/\/zh\/countries\/peru\/$/);
+  });
+});
+
+test('no placeholder ad or affiliate markup in the production build', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.ad-slot')).toHaveCount(0);
+  await expect(page.locator('ins.adsbygoogle')).toHaveCount(0);
+  const html = await page.content();
+  expect(html).not.toContain('XXXX');
+});
+
+test('robots, sitemap and 404', async ({ request, page }) => {
+  expect((await request.get('/robots.txt')).status()).toBe(200);
+  const sm = await request.get('/sitemap-0.xml');
+  expect(sm.status()).toBe(200);
+  expect(await sm.text()).toContain('/zh/countries/mexico/');
+  const res = await page.goto('/no-such-page/');
+  expect(res?.status()).toBe(404);
+});
