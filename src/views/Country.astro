@@ -42,8 +42,8 @@ const jsonLd = [
     <p>{zh ? c.conditions_zh : c.conditions_en}</p>
     <dl class="facts">
       <dt>{zh ? '地区' : 'Region'}</dt><dd>{zh ? REGION_ZH[c.region] ?? c.region : c.region}</dd>
-      {c.status === 'unlocks' && <><dt>{zh ? '认哪些美签' : 'Which U.S. visas'}</dt><dd>{c.us_visa_types}</dd></>}
-      <dt>{zh ? '最长停留' : 'Max stay'}</dt><dd>{c.max_stay ?? (zh ? '来源未说明' : 'Not stated in the source')}</dd>
+      {c.status === 'unlocks' && <><dt>{zh ? '认哪些美签' : 'Which U.S. visas'}</dt><dd>{zh ? c.us_visa_types_zh ?? c.us_visa_types : c.us_visa_types}</dd></>}
+      <dt>{zh ? '最长停留' : 'Max stay'}</dt><dd>{(zh ? c.max_stay_zh : c.max_stay) ?? (zh ? '来源未说明' : 'Not stated in the source')}</dd>
       {c.authorization && <><dt>{zh ? '需要提前办理' : 'Pre-arrival step'}</dt><dd><a href={c.authorization.url} rel="noopener" target="_blank">{c.authorization.name}</a>{c.authorization.fee ? `. ${zh ? '费用' : 'Fee'}: ${c.authorization.fee}` : ''}</dd></>}
       <dt>{zh ? '持有效美签' : 'With a valid U.S. visa'}</dt><dd>{zh ? ENTRY_TEXT[withValid].zh : ENTRY_TEXT[withValid].en}</dd>
       <dt>{zh ? '美签已过期' : 'With an expired U.S. visa'}</dt><dd>{zh ? ENTRY_TEXT[withExpired].zh : ENTRY_TEXT[withExpired].en}</dd>

@@ -977,5 +977,24 @@
     "verified_date": "2026-12-08",
     "notes": "Transit route: the itinerary must actually connect to or from the US (not a round trip China to Korea to China). Max 3 days in the stopover country before entering Korea. No Korean entry denial in the past 3 years, no illegal-stay record, no fine over 5 million KRW. The visa must be a sticker whose validity can be confirmed, which rules out expired visas. China is not on the 23-country exclusion list. The Korean Consulate in Chengdu (Chinese FAQ) confirms the rule for Chinese citizens with a through ticket. Jeju (Korean Consulate in Mumbai, June 2024): B-2 up to 30 days, direct flight or ferry only, must remain in Jeju; a 2022 notice says PRC ordinary passport holders need permission from the Jeju Immigration Office to move to the mainland. Korea's separate visa-free program for Chinese tour groups was not researched.",
     "nameZh": "韩国"
+  },
+  {
+    "country": "Japan",
+    "slug": "japan",
+    "region": "Asia",
+    "status": "not_unlocked",
+    "us_visa_types": "None.",
+    "conditions_en": "Japan's visa exemption list covers 74 countries and regions. Hong Kong, Macao and Taiwan are on it; mainland China is not, and the list has no route for holders of a US visa. A PRC passport holder needs a Japanese visa whether or not they hold a US visa.",
+    "conditions_zh": "日本的免签名单共 74 个国家和地区，中国香港、中国澳门、中国台湾在名单上，中国大陆不在，名单也没有持美签免签的途径。中国大陆护照持有人无论有没有美签，都需要办日本签证。",
+    "max_stay": null,
+    "authorization": null,
+    "expired_us_visa_ok": null,
+    "source_url": "https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html",
+    "source_name": "Ministry of Foreign Affairs of Japan, Exemption of Visa (Short-Term Stay)",
+    "source_quote": "Japan has reciprocal visa exemption arrangements with 74 countries and regions listed in the table below.",
+    "second_source_url": null,
+    "verified_date": "2026-12-08",
+    "notes": "Page dated September 1, 2025. The table lists Hong Kong (SAR passport or BNO with right of residence), Macao (SAR passport) and Taiwan (passport with personal ID number). The People's Republic of China is not listed, and nothing on the page mentions third-country visas.",
+    "nameZh": "日本"
   }
 ]

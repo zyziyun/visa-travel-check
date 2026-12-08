@@ -1,4 +1,5 @@
 import raw from './countries.json';
+import zhTerms from './countries_zh.json';
 
 export type CountryStatus = 'unlocks' | 'visa_free_anyway' | 'not_unlocked' | 'unverified';
 
@@ -22,6 +23,8 @@ export interface Country {
   notes: string;
   /** Date the rule itself lapses, if the source gives one. */
   expires?: string;
+  max_stay_zh?: string | null;
+  us_visa_types_zh?: string | null;
 }
 
 // A rule past its stated end date is shown as unverified on the next build,
@@ -37,7 +40,14 @@ const lapse = (c: Country): Country =>
       }
     : c;
 
-export const COUNTRIES: Country[] = (raw as Country[]).map(lapse).sort((a, b) => a.country.localeCompare(b.country));
+const ZH = zhTerms as { max_stay: Record<string, string>; us_visa_types: Record<string, string> };
+const withZh = (c: Country): Country => ({
+  ...c,
+  max_stay_zh: c.max_stay ? ZH.max_stay[c.max_stay] ?? null : null,
+  us_visa_types_zh: c.us_visa_types ? ZH.us_visa_types[c.us_visa_types] ?? null : null,
+});
+
+export const COUNTRIES: Country[] = (raw as Country[]).map(withZh).map(lapse).sort((a, b) => a.country.localeCompare(b.country));
 
 export const REGION_ZH: Record<string, string> = {
   Americas: '美洲',
