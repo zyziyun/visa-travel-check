@@ -23,6 +23,7 @@ const zh: CountryCopy = {
   avrIsland: (name: string) => `${name}在 CBP 的邻近岛屿名单上。只有 F、J 学生和 F-2、J-2 家属可以在 30 天以内往返时使用自动重新生效。H-1B、H-4、M 类等身份不行。`,
   avrOutside: (name: string) => `${name}不在自动重新生效的范围内。从这里回美国需要有效美签。`,
   related: '相关情况',
+  gloss: '英文意思',
 };
 
 export default zh;

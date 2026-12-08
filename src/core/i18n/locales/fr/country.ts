@@ -23,6 +23,7 @@ const fr: CountryCopy = {
   avrIsland: (name: string) => `${name} : destination inscrite sur la liste des îles adjacentes de la CBP. Seuls les étudiants F et J et les personnes à leur charge F-2 ou J-2 peuvent utiliser la revalidation automatique après un séjour de 30 jours ou moins. Les statuts H-1B, H-4 et M en sont exclus.`,
   avrOutside: (name: string) => `${name} : destination hors du champ de la revalidation automatique. Il vous faut un visa américain valide pour en revenir.`,
   related: 'Situations liées',
+  gloss: 'Traduction',
 };
 
 export default fr;

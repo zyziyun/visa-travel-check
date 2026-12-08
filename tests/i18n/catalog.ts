@@ -7,6 +7,7 @@ import { LAPSE_EN, REGION_ZH } from '../../src/core/data/countries';
 import { CHANGES } from '../../src/core/data/changes';
 import { ADJACENT_ISLANDS, CONTIGUOUS, CUBA, OTHER_DESTINATION, US_TERRITORIES } from '../../src/core/data/avr-data';
 import raw from '../../src/core/data/countries.json';
+import { SOURCES } from '../../src/core/data/sources';
 
 const literals = (block: string) => [...block.matchAll(/'((?:[^'\\]|\\.)*)'/g)].map((m) => m[1].replace(/\\'/g, "'"));
 
@@ -28,10 +29,11 @@ const strings = (v: unknown, out: string[] = []): string[] => {
 export function catalog() {
   const places = [...CONTIGUOUS, ...ADJACENT_ISLANDS, CUBA, OTHER_DESTINATION, ...US_TERRITORIES].map((p) => p.en);
   const engine = [...enFields('src/core/logic/avr.ts'), ...enFields('src/core/logic/checklist.ts'), ...enFields('src/core/logic/destination.ts'), ...places];
-  const rows = raw as { country: string; conditions_en: string; max_stay: string | null; us_visa_types: string | null; max_stay_note?: string; authorization: { name: string; fee: string | null } | null }[];
+  const rows = raw as { country: string; conditions_en: string; max_stay: string | null; us_visa_types: string | null; max_stay_note?: string; authorization: { name: string; fee: string | null } | null; source_name: string; source_quote: string | null }[];
   const site = [
     ...SCENARIOS.flatMap((s) => strings(s.en)),
-    ...rows.flatMap((c) => [c.country, c.conditions_en, c.max_stay, c.us_visa_types, c.max_stay_note, c.authorization?.name, c.authorization?.fee]),
+    ...rows.flatMap((c) => [c.country, c.conditions_en, c.max_stay, c.us_visa_types, c.max_stay_note, c.authorization?.name, c.authorization?.fee, c.source_name, c.source_quote?.match(/\(Gloss: ([\s\S]*)\)\s*$/)?.[1]]),
+    ...Object.values(SOURCES).map((x) => x.note),
     LAPSE_EN,
     ...Object.keys(REGION_ZH),
     ...CHANGES.map((c) => c.en),

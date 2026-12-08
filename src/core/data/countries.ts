@@ -20,7 +20,7 @@ export interface Country {
   expired_us_visa_ok: boolean | null;
   source_url: string;
   source_name: string;
-  source_quote: string;
+  source_quote: string | null;
   second_source_url: string | null;
   verified_date: string;
   notes: string;

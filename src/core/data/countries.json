@@ -337,7 +337,7 @@
     "authorization": null,
     "expired_us_visa_ok": null,
     "source_url": "https://www.minex.gob.gt/din/3020-disposiciones-especiales-de-cambio-de-categoria-de-visado",
-    "source_name": "Ministerio de Relaciones Exteriores de Guatemala (MINEX), not readable today",
+    "source_name": "Ministerio de Relaciones Exteriores de Guatemala (MINEX)",
     "source_name_zh": "危地马拉外交部",
     "source_quote": null,
     "second_source_url": "https://igm.gob.gt/wp-content/uploads/2022/04/MANUAL-CA4-Unificado-2.pdf",
@@ -1125,7 +1125,7 @@
     "second_source_url": "https://www.gov.ai/document/immigration/Visa%20Requirements%20for%20Anguilla%20Revised%20August%202018.pdf",
     "verified_date": "2026-12-08",
     "notes": "The exemption is stated by the Anguilla Tourist Board, a government statutory body, not by the immigration department; the official eVisa portal (evisa.gov.ai) returned 403. The gov.ai PDF 'Visa Requirements for Anguilla, revised July 2018' lists 'People's Republic of China (unless they hold a passport issued by Hong Kong ... or Macao ...)' as visa-required. No max stay on the official page (secondary sources say up to 3 months). expired_us_visa_ok is false because the page says all documents must be valid.",
-    "max_stay_note": "Set by the officer at entry; the official pages that could be read give no fixed limit."
+    "max_stay_note": "Set by the officer at entry. The official pages give no fixed limit."
   },
   {
     "country": "French Antilles (Guadeloupe, Martinique, Saint-Barthélemy, Saint-Martin)",

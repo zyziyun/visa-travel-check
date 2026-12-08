@@ -12,7 +12,7 @@ import { SITE } from '../config/site';
 import { t, href, locale, type Lang } from '../core/i18n/ui';
 import { checkerCopy } from '../core/i18n/checker';
 import { countryCopy } from '../core/i18n/pages/country';
-import { authorization, conditions, countryName, stayOrNote, regionName, sourceName, visaTypes } from '../core/i18n/localize';
+import { authorization, quote, conditions, countryName, stayOrNote, regionName, sourceName, visaTypes } from '../core/i18n/localize';
 interface Props { lang: Lang; c: Country }
 const { lang, c } = Astro.props;
 const s = t(lang);
@@ -25,6 +25,7 @@ const withExpired = destinationEntry(c, 'expired');
 const nm = { en: c.country, zh: c.nameZh };
 const entry = (e: typeof withValid) => inLang(lang, entryText(e, nm), trFor(lang));
 const srcName = sourceName(c, lang);
+const q = quote(c, lang);
 const stay = stayOrNote(c, lang) ?? P.stayNotStated;
 const auth = authorization(c, lang);
 const CK = checkerCopy(lang);
@@ -51,7 +52,8 @@ const jsonLd = [
       <p class="summary">{conditions(c, lang)}</p>
       <h2>{s.source}</h2>
       <p><a href={c.source_url} rel="noopener" target="_blank">{srcName}</a> · {s.verified} {c.verified_date}</p>
-      <blockquote lang={/[áéíóúñ]/i.test(c.source_quote) ? 'es' : undefined}>{c.source_quote}</blockquote>
+      {q.text && <blockquote lang={/[áéíóúñ]/i.test(q.text) ? 'es' : /[\u4e00-\u9fff]/.test(q.text) ? 'zh-CN' : undefined}>{q.text}</blockquote>}
+      {q.gloss && <p class="small muted">{P.gloss}{locale(lang).colon}{q.gloss}</p>}
       {c.second_source_url && <p class="small">{P.secondSource}: <a href={c.second_source_url} rel="noopener" target="_blank">{new URL(c.second_source_url).hostname}</a></p>}
       <p class="small muted">{P.howChecked}<a href={`${SITE.repo}/blob/master/src/core/data/countries.json`} rel="noopener" target="_blank">countries.json</a></p>
     </div>

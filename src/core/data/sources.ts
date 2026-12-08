@@ -11,6 +11,8 @@ export interface Source {
   url: string;
   verified: string | null;
   note?: string;
+  /** Chinese version of the note. French and Spanish come from content/<lang>/site.json. */
+  note_zh?: string;
 }
 
 export const SOURCES: Record<string, Source> = {
@@ -22,6 +24,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.ecfr.gov/current/title-22/section-41.112#p-41.112(d)',
     verified: '2026-12-08',
     note: 'Current text, last amended 86 FR 55693, Oct. 7, 2021.',
+    note_zh: '现行文本，最后一次修订为 86 FR 55693，2021 年 10 月 7 日。',
   },
   cfr8_214_1b: {
     id: 'cfr8_214_1b',
@@ -31,6 +34,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.ecfr.gov/current/title-8/section-214.1#p-214.1(b)',
     verified: '2026-12-08',
     note: 'eCFR shows a 2026 amendment that says CBP may admit, not shall admit. Parts of the 2026 student rule were vacated by a court on November 16, 2026, so the older wording may apply again.',
+    note_zh: 'eCFR 显示 2026 年有一次修订，把 CBP “shall admit”（应当准许入境）改成了 “may admit”（可以准许入境）。2026 年学生规则的部分内容已于 2026 年 11 月 16 日被法院撤销，所以旧的措辞可能重新适用。',
   },
   ina_101b5: {
     id: 'ina_101b5',
@@ -48,6 +52,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.cbp.gov/sites/default/files/assets/documents/2023-Nov/Carrier%20Information%20Guide%20ENGLISH.pdf',
     verified: '2026-12-08',
     note: 'November 2023 edition. Part I E lists adjacent islands, with Cuba excluded where a rule says so. Part I G says students must be away 30 days or fewer. Its excluded nationalities, Iran, Sudan and Syria, are out of date.',
+    note_zh: '2023 年 11 月版。第 I E 部分列出了邻近岛屿，规则有规定时古巴除外。第 I G 部分说学生离开美国不能超过 30 天。它列出的被排除国籍是伊朗、苏丹和叙利亚，这部分已经过时。',
   },
   ice_sevp_travel: {
     id: 'ice_sevp_travel',
@@ -57,6 +62,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.ice.gov/sevis/travel',
     verified: '2026-12-08',
     note: 'Page says Updated: 07/08/2025.',
+    note_zh: '页面显示更新日期为 07/08/2025。',
   },
   fam_403_9: {
     id: 'fam_403_9',
@@ -66,6 +72,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://fam.state.gov/fam/09FAM/09FAM040309.html',
     verified: '2026-12-08',
     note: 'Section dated CT:VISA-2143, 03-26-2025. Mainland China is not listed; Hong Kong, Macau and Taiwan are.',
+    note_zh: '这一节的日期是 CT:VISA-2143，03-26-2025。中国大陆不在名单里，中国香港、中国澳门和中国台湾在名单里。',
   },
   state_avr: {
     id: 'state_avr',
@@ -74,7 +81,8 @@ export const SOURCES: Record<string, Source> = {
     publisher: 'U.S. Department of State, travel.state.gov',
     url: 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-expiration-date/auto-revalidate.html',
     verified: null,
-    note: 'Official page. A bot check blocked automated reading on 2026-12-08, so we link it without quoting it.',
+    note: 'Official page. It does not allow automated reading, so we link it without quoting it.',
+    note_zh: '官方页面。它不允许自动读取，所以我们只放链接，不引用内容。',
   },
   fr_syria_rescission: {
     id: 'fr_syria_rescission',
@@ -84,6 +92,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.federalregister.gov/documents/2026/08/31/2026-17653/rescission-of-the-state-sponsor-of-terrorism-determination-regarding-syria',
     verified: '2026-12-08',
     note: 'Effective August 24, 2026.',
+    note_zh: '2026 年 8 月 24 日生效。',
   },
   fr_sudan_rescission: {
     id: 'fr_sudan_rescission',
@@ -101,6 +110,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.federalregister.gov/documents/2025/03/19/2025-04597/imposition-of-conditions-of-entry-for-vessels-arriving-to-the-united-states-from-the-republic-of-cuba',
     verified: '2026-12-08',
     note: "Refers to the Department of State's designation of Cuba as a State Sponsor of Terrorism.",
+    note_zh: '指美国国务院把古巴认定为支持恐怖主义的国家。',
   },
   fr_dprk_sst: {
     id: 'fr_dprk_sst',
@@ -110,6 +120,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.federalregister.gov/documents/2025/08/19/2025-15754/imposition-of-conditions-of-entry-for-vessels-arriving-to-the-united-states-from-the-democratic-peoples-republic-of-kor',
     verified: '2026-12-08',
     note: "Refers to the Department of State's designation of North Korea as a State Sponsor of Terrorism.",
+    note_zh: '指美国国务院把朝鲜认定为支持恐怖主义的国家。',
   },
   proc_10949: {
     id: 'proc_10949',
@@ -119,6 +130,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.federalregister.gov/documents/2025/06/10/2025-10669/restricting-the-entry-of-foreign-nationals-to-protect-the-united-states-from-foreign-terrorists-and-other-national-security',
     verified: '2026-12-08',
     note: 'States that Iran and Cuba are state sponsors of terrorism.',
+    note_zh: '写明伊朗和古巴是支持恐怖主义的国家。',
   },
   proc_10998: {
     id: 'proc_10998',
@@ -128,6 +140,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.federalregister.gov/documents/2025/12/19/2025-23570/restricting-and-limiting-the-entry-of-foreign-nationals-to-protect-the-security-of-the-united-states',
     verified: '2026-12-08',
     note: 'Effective January 1, 2026. The latest entry proclamation we found in the Federal Register as of 2026-12-08.',
+    note_zh: '2026 年 1 月 1 日生效。这是我们截至 2026-12-08 在 Federal Register 里找到的最新一份入境公告。',
   },
   cbp_evus: {
     id: 'cbp_evus',
@@ -145,6 +158,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.ice.gov/sevis/travel',
     verified: '2026-12-08',
     note: 'The notice at the top of the page says that on November 16, 2026 the U.S. District Court for the District of Massachusetts vacated 91 FR 44976, and that SEVP broadcast messages 2608-01 and 2608-02 are enjoined and should not be relied on.',
+    note_zh: '页面顶部的通知说，2026 年 11 月 16 日马萨诸塞州联邦地区法院撤销了 91 FR 44976，SEVP 的广播消息 2608-01 和 2608-02 被禁令禁止执行，不应再依赖。',
   },
   fr_fixed_admission: {
     id: 'fr_fixed_admission',
@@ -154,6 +168,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.federalregister.gov/documents/2026/07/17/2026-14439/establishing-a-fixed-time-period-of-admission-and-an-extension-of-stay-procedure-for-nonimmigrant',
     verified: '2026-12-08',
     note: 'Took effect September 15, 2026, then vacated by a federal court on November 16, 2026, per the ICE SEVP travel page. Kept here for history; do not rely on it.',
+    note_zh: '2026 年 9 月 15 日生效，之后在 2026 年 11 月 16 日被联邦法院撤销，来源是 ICE SEVP 旅行页面。保留在这里只是留作历史记录，请不要依赖。',
   },
   cfr8_214_1m: {
     id: 'cfr8_214_1m',
@@ -163,6 +178,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.ecfr.gov/current/title-8/section-214.1#p-214.1(m)',
     verified: '2026-12-08',
     note: 'Added by the 2026 fixed-admission rule, which a federal court vacated on November 16, 2026. eCFR may still show the text.',
+    note_zh: '由 2026 年固定期限入境规则新增，该规则已在 2026 年 11 月 16 日被联邦法院撤销。eCFR 上可能还显示这段文字。',
   },
   cfr8_214_1c8: {
     id: 'cfr8_214_1c8',
@@ -172,6 +188,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.ecfr.gov/current/title-8/section-214.1#p-214.1(c)(8)',
     verified: '2026-12-08',
     note: 'Added by the 2026 fixed-admission rule, which a federal court vacated on November 16, 2026. eCFR may still show the text.',
+    note_zh: '由 2026 年固定期限入境规则新增，该规则已在 2026 年 11 月 16 日被联邦法院撤销。eCFR 上可能还显示这段文字。',
   },
   cfr8_214_1a3: {
     id: 'cfr8_214_1a3',
@@ -205,6 +222,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.uscis.gov/working-in-the-united-states/temporary-workers/h-1b-specialty-occupations/extension-of-post-completion-optional-practical-training-opt-and-f-1-status-for-eligible-students',
     verified: '2026-12-08',
     note: 'Page says Last Reviewed/Updated: 01/17/2025.',
+    note_zh: '页面显示最后审阅或更新日期为 01/17/2025。',
   },
   cfr8_235_1: {
     id: 'cfr8_235_1',
@@ -214,6 +232,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.ecfr.gov/current/title-8/section-235.1',
     verified: '2026-12-08',
     note: 'Paragraph (f)(1): each applicant must present the required documents and establish to the satisfaction of the inspecting officer that they are entitled to enter.',
+    note_zh: '第 (f)(1) 段：每位申请人都必须出示所需文件，并让检查官员确信自己有权入境。',
   },
   cfr8_235_4: {
     id: 'cfr8_235_4',
@@ -223,6 +242,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.ecfr.gov/current/title-8/section-235.4',
     verified: '2026-12-08',
     note: 'Withdrawal is discretionary and gives no right to withdraw. It is generally allowed only for someone who intends to and can depart immediately, and the person usually stays in carrier or DHS custody until departure.',
+    note_zh: '撤回申请由官员酌情决定，申请人没有撤回的权利。一般只允许打算并且能够立刻离境的人撤回，而且这个人通常要待在承运人或 DHS 的看管下，直到离境。',
   },
   cfr8_235_3b: {
     id: 'cfr8_235_3b',
@@ -240,6 +260,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.govinfo.gov/content/pkg/USCODE-2023-title8/html/USCODE-2023-title8-chap12-subchapII-partII-sec1182.htm',
     verified: '2026-12-08',
     note: 'Someone ordered removed under section 1225(b)(1) is inadmissible for 5 years from the removal, longer for a second removal.',
+    note_zh: '根据第 1225(b)(1) 条被遣返的人，自遣返之日起 5 年内不得入境，第二次被遣返的话期限更长。',
   },
   cfr8_214_2h9iv: {
     id: 'cfr8_214_2h9iv',
@@ -249,6 +270,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.ecfr.gov/current/title-8/section-214.2#p-214.2(h)(9)(iv)',
     verified: '2026-12-08',
     note: 'H-4 dependents are admitted for the same period as the principal H worker.',
+    note_zh: 'H-4 家属的获准停留期限与主申请人 H 类工作者相同。',
   },
   ircc_entry_country: {
     id: 'ircc_entry_country',
@@ -258,6 +280,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html',
     verified: '2026-12-08',
     note: 'Lists "China, People\'s Republic of" under travellers who need a visa. Page details show 2026-12-07.',
+    note_zh: '在需要签证的旅客名单里列出了 “China, People\'s Republic of”。页面详情显示日期为 2026-12-07。',
   },
   ircc_eta_x: {
     id: 'ircc_eta_x',
@@ -267,6 +290,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility/eta-x.html',
     verified: '2026-12-08',
     note: 'Lists 17 eligible countries. China is not one of them. Page details show 2026-12-02.',
+    note_zh: '列出了 17 个符合条件的国家，中国不在其中。页面详情显示日期为 2026-12-02。',
   },
   mx_consulate_yuma: {
     id: 'mx_consulate_yuma',
@@ -276,6 +300,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://consulmex.sre.gob.mx/yuma/index.php/comunicados/64-visas-espanol',
     verified: '2026-12-08',
     note: 'A valid U.S. visa removes the need for a Mexican visa; passport and U.S. visa must stay valid for the whole stay; with an expired U.S. visa you apply for a Mexican visa; I-797A, advance parole, I-20 and DS-2019 are not accepted.',
+    note_zh: '持有效的美国签证就不需要墨西哥签证；护照和美国签证在整个停留期间都必须有效；美国签证过期的话要申请墨西哥签证；I-797A、advance parole、I-20 和 DS-2019 不被接受。',
   },
   prc_tijuana_mexico: {
     id: 'prc_tijuana_mexico',
@@ -285,6 +310,7 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://tijuana.china-consulate.gov.cn/fwzc/zxtz/202407/t20240713_11453317.htm',
     verified: '2026-12-08',
     note: 'Dated 2024-07-13. The U.S. visa must allow multiple entries or at least two valid entries.',
+    note_zh: '日期为 2024-07-13。美国签证必须允许多次入境，或者至少有两次有效入境。',
   },
 };
 

@@ -1,4 +1,5 @@
 ---
+import { sourceNote } from '../core/i18n/localize';
 import Base from '../layouts/Base.astro';
 import SourceCite from '../components/SourceCite.astro';
 import { SOURCES } from '../core/data/sources';
@@ -37,7 +38,7 @@ const nm = (c: string) => (c === 'PS' ? P.palestine : rn.of(c) ?? c);
   <h2>{P.allSources}</h2>
   <ul>
     {Object.values(SOURCES).map((x) => (
-      <li><a href={x.url} rel="noopener" target="_blank">{x.title}</a>. {x.publisher}. {x.verified ? `${s.verified} ${x.verified}.` : `${s.notVerified}.`} {x.note && <span class="muted small">{x.note}</span>}</li>
+      <li><a href={x.url} rel="noopener" target="_blank">{x.title}</a>. {x.publisher}. {x.verified ? `${s.verified} ${x.verified}.` : `${s.notVerified}.`} {x.note && <span class="muted small">{sourceNote(x, lang)}</span>}</li>
     ))}
   </ul>
 </Base>

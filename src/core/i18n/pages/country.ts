@@ -27,6 +27,7 @@ const en = {
   avrIsland: (name: string) => `${name} is on the CBP list of adjacent islands. Only F and J students and their F-2 or J-2 dependents can use automatic revalidation after 30 days or less there. H-1B, H-4 and M status cannot.`,
   avrOutside: (name: string) => `${name} is outside automatic revalidation. You need a valid U.S. visa to return from here.`,
   related: 'Related situations',
+  gloss: 'In English',
 };
 
 export type CountryCopy = typeof en;

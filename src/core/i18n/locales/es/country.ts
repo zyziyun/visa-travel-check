@@ -23,6 +23,7 @@ const es: CountryCopy = {
   avrIsland: (name: string) => `${name} está en la lista de islas adyacentes de CBP. Solo los estudiantes F y J y sus dependientes F-2 o J-2 pueden usar la revalidación automática después de 30 días o menos allí. Quienes tienen estatus H-1B, H-4 o M no pueden usarla.`,
   avrOutside: (name: string) => `${name} queda fuera de la revalidación automática. Para regresar desde allí necesita una visa de EE. UU. vigente.`,
   related: 'Situaciones relacionadas',
+  gloss: 'Traducción',
 };
 
 export default es;
