@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import SourceCite from '../components/SourceCite.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Affiliate from '../components/Affiliate.astro';
+import { type Scenario, scenarioCase } from '../data/scenarios';
+import { withDefaults } from '../data/avr-cases';
+import { evaluate } from '../lib/avr';
+import { checklist } from '../lib/checklist';
+import { getCountry } from '../data/countries';
+import { destinationEntry, ENTRY_TEXT } from '../lib/destination';
+import { SITE } from '../config/site';
+import { t, href, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; sc: Scenario }
+const { lang, sc } = Astro.props;
+const s = t(lang);
+const zh = lang === 'zh';
+const kase = scenarioCase(sc);
+const input = withDefaults(kase);
+const r = evaluate(input);
+const order = { fail: 0, check: 1, info: 2, ok: 3 } as const;
+const reasons = r.reasons.slice().sort((a, b) => order[a.effect] - order[b.effect]);
+const items = r.verdict === 'eligible' || r.verdict === 'check' ? checklist(input) : [];
+const country = sc.country ? getCountry(sc.country) : undefined;
+const entry = country ? destinationEntry(country, input.visaStamp) : undefined;
+const shareHash = new URLSearchParams(Object.entries(input).map(([k, v]) => [k, String(v)])).toString();
+const L = sc[lang];
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: L.title, acceptedAnswer: { '@type': 'Answer', text: `${s.verdict[r.verdict]}. ${L.intro}` } }] },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: s.nav.scenarios, item: new URL(href(lang, '/scenarios/'), SITE.url).toString() },
+    { '@type': 'ListItem', position: 2, name: L.h1, item: new URL(href(lang, `/scenarios/${sc.slug}/`), SITE.url).toString() },
+  ] },
+];
+---
+<Base lang={lang} title={L.title} description={`${s.verdict[r.verdict]}. ${L.intro}`.slice(0, 158)} path={`/scenarios/${sc.slug}/`} jsonLd={jsonLd}>
+  <p class="breadcrumbs"><a href={href(lang, '/scenarios/')}>{s.nav.scenarios}</a> / {L.h1}</p>
+  <h1>{L.h1}</h1>
+  <p class="lede">{L.intro}</p>
+  <div class={`verdict v-${r.verdict}`} data-verdict={r.verdict}>
+    <h2>{s.verdict[r.verdict]}</h2>
+    <p class="small">{zh ? '假设：其他条件都满足（I-94 有效、护照有效、一直保持身份、没有申请新签证）。' : 'Assumes everything else is in order: valid I-94, valid passport, status maintained, no new visa application.'}</p>
+  </div>
+  <ul class="reasons">
+    {reasons.map((x) => (
+      <li class={x.effect}><span class={`tag ${x.effect}`}>{s.effect[x.effect]}</span>{zh ? x.zh : x.en}<SourceCite ids={x.sources} lang={lang} /></li>
+    ))}
+  </ul>
+  {country && entry && input.nationality === 'CN' && (
+    <>
+      <h2>{zh ? `去程：中国护照能进${country.nameZh}吗？` : `Getting in: ${country.country} with a Chinese passport`}</h2>
+      <p><span class={`pill s-${country.status}`}>{s.countryStatus[country.status]}</span> <strong>{zh ? ENTRY_TEXT[entry].zh : ENTRY_TEXT[entry].en}</strong></p>
+      <p class="small">{zh ? country.conditions_zh : country.conditions_en} <a href={href(lang, `/countries/${country.slug}/`)}>{zh ? '来源和细节' : 'Source and details'}</a> <span class="muted">({s.verified} {country.verified_date})</span></p>
+    </>
+  )}
+  {items.length > 0 && (
+    <>
+      <h2>{zh ? '要带的材料' : 'Documents to carry'}</h2>
+      <ul>{items.map((i) => <li>{zh ? i.zh : i.en}<SourceCite ids={i.sources} lang={lang} /></li>)}</ul>
+    </>
+  )}
+  <p><a class="btn" href={`${href(lang, '/')}#${shareHash}`}>{zh ? '改成我自己的情况再算一次' : 'Change the answers to match my case'}</a></p>
+  <p class="small muted">{zh ? '这是根据官方规定的自查结果，不是法律意见，也不保证入境。' : 'This is a self-check against the official rules, not legal advice and not a promise of admission.'}</p>
+  <AdSlot slot="inArticle" />
+  <Affiliate lang={lang} />
+</Base>

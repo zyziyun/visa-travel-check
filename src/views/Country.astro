@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Affiliate from '../components/Affiliate.astro';
+import { type Country, REGION_ZH } from '../data/countries';
+import { ADJACENT_ISLANDS, CONTIGUOUS } from '../data/avr-data';
+import { destinationEntry, ENTRY_TEXT } from '../lib/destination';
+import { SCENARIOS } from '../data/scenarios';
+import { SITE } from '../config/site';
+import { t, href, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; c: Country }
+const { lang, c } = Astro.props;
+const s = t(lang);
+const zh = lang === 'zh';
+const name = zh ? c.nameZh : c.country;
+const isContiguous = CONTIGUOUS.some((p) => p.id === c.slug);
+const isIsland = ADJACENT_ISLANDS.some((p) => p.countryPage === c.slug);
+const withValid = destinationEntry(c, 'unexpired');
+const withExpired = destinationEntry(c, 'expired');
+const related = SCENARIOS.filter((x) => x.country === c.slug);
+const title = zh ? `中国护照持美签去${name}需要签证吗？（${c.verified_date} 核实）` : `${name} entry for Chinese passport holders with a U.S. visa (verified ${c.verified_date})`;
+const description = zh
+  ? `${name}：${s.countryStatus[c.status]}。${c.conditions_zh.slice(0, 90)}`
+  : `${name}: ${s.countryStatus[c.status]}. ${c.conditions_en.slice(0, 120)}`;
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: s.nav.countries, item: new URL(href(lang, '/countries/'), SITE.url).toString() },
+    { '@type': 'ListItem', position: 2, name, item: new URL(href(lang, `/countries/${c.slug}/`), SITE.url).toString() },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: title, dateModified: c.verified_date, inLanguage: zh ? 'zh-CN' : 'en', citation: c.source_url },
+];
+---
+<Base lang={lang} title={title} description={description} path={`/countries/${c.slug}/`} jsonLd={jsonLd}>
+  <p class="breadcrumbs"><a href={href(lang, '/countries/')}>{s.nav.countries}</a> / {name}</p>
+  <h1>{zh ? `中国护照持美签去${name}` : `${name}: entry with a Chinese passport and a U.S. visa`}</h1>
+  <p><span class={`pill s-${c.status}`}>{s.countryStatus[c.status]}</span> <span class="small muted">{s.verified} <time datetime={c.verified_date}>{c.verified_date}</time></span></p>
+  {c.expires && (
+    <div class="verdict v-check" role="note"><p><strong>{zh ? `这条规定写明在 ${c.expires} 到期。` : `This rule is set to lapse on ${c.expires}.`}</strong> {zh ? '之后的行程请先向使馆确认是否续期。' : 'For travel after that date, check with the embassy whether it was renewed.'}</p></div>
+  )}
+  <div class="card">
+    <p>{zh ? c.conditions_zh : c.conditions_en}</p>
+    <dl class="facts">
+      <dt>{zh ? '地区' : 'Region'}</dt><dd>{zh ? REGION_ZH[c.region] ?? c.region : c.region}</dd>
+      {c.status === 'unlocks' && <><dt>{zh ? '认哪些美签' : 'Which U.S. visas'}</dt><dd>{c.us_visa_types}</dd></>}
+      <dt>{zh ? '最长停留' : 'Max stay'}</dt><dd>{c.max_stay ?? (zh ? '来源未说明' : 'Not stated in the source')}</dd>
+      {c.authorization && <><dt>{zh ? '需要提前办理' : 'Pre-arrival step'}</dt><dd><a href={c.authorization.url} rel="noopener" target="_blank">{c.authorization.name}</a>{c.authorization.fee ? `. ${zh ? '费用' : 'Fee'}: ${c.authorization.fee}` : ''}</dd></>}
+      <dt>{zh ? '持有效美签' : 'With a valid U.S. visa'}</dt><dd>{zh ? ENTRY_TEXT[withValid].zh : ENTRY_TEXT[withValid].en}</dd>
+      <dt>{zh ? '美签已过期' : 'With an expired U.S. visa'}</dt><dd>{zh ? ENTRY_TEXT[withExpired].zh : ENTRY_TEXT[withExpired].en}</dd>
+    </dl>
+  </div>
+
+  <h2>{s.source}</h2>
+  <p><a href={c.source_url} rel="noopener" target="_blank">{c.source_name}</a> · {s.verified} {c.verified_date}</p>
+  <blockquote lang={/[áéíóúñ]/i.test(c.source_quote) ? 'es' : undefined}>{c.source_quote}</blockquote>
+  {c.second_source_url && <p class="small">{zh ? '第二来源' : 'Second source'}: <a href={c.second_source_url} rel="noopener" target="_blank">{new URL(c.second_source_url).hostname}</a></p>}
+  {c.notes && (<><h3>{zh ? '核实备注（英文）' : 'Verification notes'}</h3><p class="small">{c.notes}</p></>)}
+
+  <h2>{zh ? '回美国：自动重新生效' : 'Coming back to the U.S.: automatic revalidation'}</h2>
+  <p>
+    {isContiguous
+      ? zh ? `${name}属于与美国接壤的地区。大多数非移民身份在 30 天以内短途往返，可以用过期美签回美国，前提是满足全部条件。` : `${name} is contiguous territory. Most nonimmigrants can come back on an expired visa after 30 days or less there, if every condition is met.`
+      : isIsland
+        ? zh ? `${name}在 CBP 的邻近岛屿名单上。只有 F、J 学生和 F-2、J-2 家属可以在 30 天以内往返时使用自动重新生效。H-1B、H-4、M 类等身份不行。` : `${name} is on the CBP list of adjacent islands. Only F and J students and their F-2 or J-2 dependents can use automatic revalidation after 30 days or less there. H-1B, H-4 and M status cannot.`
+        : zh ? `${name}不在自动重新生效的范围内。从这里回美国需要有效美签。` : `${name} is outside automatic revalidation. You need a valid U.S. visa to return from here.`}
+  </p>
+  <p><a class="btn" href={href(lang, '/')}>{zh ? '用自查工具算一下我的情况' : 'Check my own situation'}</a></p>
+  {related.length > 0 && (
+    <>
+      <h3>{zh ? '相关情况' : 'Related situations'}</h3>
+      <ul>{related.map((x) => <li><a href={href(lang, `/scenarios/${x.slug}/`)}>{x[lang].h1}</a></li>)}</ul>
+    </>
+  )}
+  <AdSlot slot="inArticle" />
+  <Affiliate lang={lang} />
+</Base>

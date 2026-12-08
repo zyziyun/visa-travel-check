@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { COUNTRIES, REGION_ZH } from '../data/countries';
+import { SITE } from '../config/site';
+import { t, href, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const zh = lang === 'zh';
+const regions = [...new Set(COUNTRIES.map((c) => c.region))];
+const counts = { unlocks: 0, visa_free_anyway: 0, not_unlocked: 0, unverified: 0 } as Record<string, number>;
+for (const c of COUNTRIES) counts[c.status]++;
+const expiredLabel = (v: boolean | null) => (v === true ? (zh ? '可以' : 'Yes') : v === false ? (zh ? '不可以' : 'No') : (zh ? '来源未说明' : 'Source silent'));
+const title = zh ? '有美签可以免签去哪些国家？中国护照逐国核实表' : 'Countries a valid U.S. visa unlocks for Chinese passport holders';
+const description = zh
+  ? `中国护照持有效美签可以免签或简化入境的国家，共 ${COUNTRIES.length} 个，每一行都附目的地政府官方来源和核实日期，来源冲突的标为无法核实。`
+  : `${COUNTRIES.length} destinations checked for PRC passport holders with a U.S. visa. Every row links to the destination government's own page and shows the date we verified it.`;
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Dataset', name: title, description,
+  url: new URL(href(lang, '/countries/'), SITE.url).toString(), dateModified: SITE.lastReviewed, inLanguage: zh ? 'zh-CN' : 'en',
+  creator: { '@type': 'Person', name: SITE.author }, isAccessibleForFree: true,
+};
+---
+<Base lang={lang} title={title} description={description} path="/countries/" jsonLd={jsonLd}>
+  <h1>{zh ? '中国护照有美签，能去哪些国家？' : 'Where a U.S. visa gets a Chinese passport in'}</h1>
+  <p class="lede">
+    {zh
+      ? '每一行都来自目的地政府、它的使领馆或中国外交部的官方页面，并写明核实日期。官方来源互相矛盾或打不开的，我们标成“无法核实，请向使馆确认”，不猜。很多国家只认未过期、多次入境的美签。'
+      : 'Every row comes from the destination government, its embassy, or China’s foreign ministry, with the date we read it. Where official sources conflict or could not be read, the row says “unverified, check embassy” instead of guessing. Many countries only accept an unexpired, multiple-entry U.S. visa.'}
+  </p>
+  <p class="small">
+    <span class="pill s-unlocks">{s.countryStatus.unlocks}: {counts.unlocks}</span>{' '}
+    <span class="pill s-visa_free_anyway">{s.countryStatus.visa_free_anyway}: {counts.visa_free_anyway}</span>{' '}
+    <span class="pill s-not_unlocked">{s.countryStatus.not_unlocked}: {counts.not_unlocked}</span>{' '}
+    <span class="pill s-unverified">{s.countryStatus.unverified}: {counts.unverified}</span>
+  </p>
+  <div class="filters" role="search">
+    <input type="search" id="q" placeholder={zh ? '搜索国家' : 'Search a country'} aria-label={zh ? '搜索国家' : 'Search a country'} />
+    <select id="region" aria-label={zh ? '地区' : 'Region'}>
+      <option value="">{zh ? '全部地区' : 'All regions'}</option>
+      {regions.map((r) => <option value={r}>{zh ? REGION_ZH[r] ?? r : r}</option>)}
+    </select>
+    <select id="status" aria-label={zh ? '状态' : 'Status'}>
+      <option value="">{zh ? '全部状态' : 'All statuses'}</option>
+      {Object.entries(s.countryStatus).map(([k, v]) => <option value={k}>{v}</option>)}
+    </select>
+  </div>
+  <div class="table-wrap">
+    <table id="ctable">
+      <thead>
+        <tr>
+          <th scope="col">{zh ? '国家/地区' : 'Destination'}</th>
+          <th scope="col">{zh ? '状态' : 'Status'}</th>
+          <th scope="col">{zh ? '认哪些美签' : 'Which U.S. visas'}</th>
+          <th scope="col">{zh ? '过期美签可用' : 'Expired visa OK'}</th>
+          <th scope="col">{zh ? '最长停留' : 'Max stay'}</th>
+          <th scope="col">{zh ? '来源与核实日期' : 'Source, verified'}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {COUNTRIES.map((c) => (
+          <tr data-region={c.region} data-status={c.status} data-name={`${c.country} ${c.nameZh}`.toLowerCase()}>
+            <td><a href={href(lang, `/countries/${c.slug}/`)}>{zh ? c.nameZh : c.country}</a></td>
+            <td><span class={`pill s-${c.status}`}>{s.countryStatus[c.status]}</span></td>
+            <td class="small">{c.status === 'unlocks' ? c.us_visa_types : '·'}</td>
+            <td class="small">{c.status === 'unlocks' ? expiredLabel(c.expired_us_visa_ok) : '·'}</td>
+            <td class="small">{c.max_stay ?? (zh ? '来源未说明' : 'Not stated')}</td>
+            <td class="small"><a href={c.source_url} rel="noopener" target="_blank">{c.source_name}</a><br /><span class="muted">{s.verified} {c.verified_date}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="empty" id="noresult" hidden>{zh ? '没有符合条件的国家。' : 'No destination matches.'}</p>
+  <p class="small muted">{zh ? '“认哪些美签”一栏保留来源的英文原意，详细中文说明在每个国家页面。' : 'Open a destination for the full conditions, the quote from the source and notes.'}</p>
+  <AdSlot slot="sidebar" />
+  <script>
+    const q = document.getElementById('q') as HTMLInputElement;
+    const region = document.getElementById('region') as HTMLSelectElement;
+    const status = document.getElementById('status') as HTMLSelectElement;
+    const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#ctable tbody tr'));
+    const none = document.getElementById('noresult')!;
+    function apply() {
+      const term = q.value.trim().toLowerCase();
+      let shown = 0;
+      for (const r of rows) {
+        const ok = (!term || r.dataset.name!.includes(term)) && (!region.value || r.dataset.region === region.value) && (!status.value || r.dataset.status === status.value);
+        r.hidden = !ok;
+        if (ok) shown++;
+      }
+      none.hidden = shown > 0;
+    }
+    [q, region, status].forEach((el) => el.addEventListener('input', apply));
+  </script>
+</Base>

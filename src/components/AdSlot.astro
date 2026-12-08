@@ -1,0 +1,16 @@
+---
+import { ADS, isPlaceholder } from '../config/site';
+interface Props { slot: keyof typeof ADS.slots }
+const { slot } = Astro.props;
+const id = ADS.slots[slot];
+const live = ADS.enabled && !isPlaceholder(ADS.client) && !isPlaceholder(id);
+---
+{live ? (
+  <div class="ad-live">
+    <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS.client}`} crossorigin="anonymous"></script>
+    <ins class="adsbygoogle" style="display:block" data-ad-client={ADS.client} data-ad-slot={id} data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+) : import.meta.env.DEV ? (
+  <div class="ad-slot" aria-hidden="true">Ad slot: {slot} (set ADS in src/config/site.ts)</div>
+) : null}

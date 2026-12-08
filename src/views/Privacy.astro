@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+---
+<Base lang={lang} title={zh ? '隐私' : 'Privacy'} description={zh ? '你的答案只在浏览器里计算，不会上传。' : 'Your answers are computed in your browser and never uploaded.'} path="/privacy/">
+  <h1>{zh ? '隐私' : 'Privacy'}</h1>
+  {zh ? (
+    <>
+      <p>自查工具完全在你的浏览器里运行。你填的国籍、身份和行程不会发送到任何服务器，我们也没有账号系统和数据库。</p>
+      <p>分享链接会把答案放在网址的 # 后面。浏览器不会把 # 后面的内容发给服务器，但你把链接发给谁，谁就能看到这些答案。</p>
+      <p>本站托管在 Vercel，Vercel 会像所有网站托管一样记录基础访问日志。如果以后接入隐私友好的统计或广告，会在这里写明。</p>
+    </>
+  ) : (
+    <>
+      <p>The checker runs entirely in your browser. Your nationality, status and trip details are never sent to a server. There are no accounts and no database.</p>
+      <p>The share link keeps your answers after the # in the URL. Browsers do not send that part to servers, but anyone you send the link to can read the answers.</p>
+      <p>The site is hosted on Vercel, which keeps basic access logs like any host. If analytics or ads are added later, this page will say so.</p>
+    </>
+  )}
+</Base>

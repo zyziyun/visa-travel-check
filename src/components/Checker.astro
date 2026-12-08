@@ -1,0 +1,390 @@
+---
+import { ADJACENT_ISLANDS, CONTIGUOUS, CUBA, NATIONALITY_CODES, OTHER_DESTINATION, US_TERRITORIES } from '../data/avr-data';
+import { STATUSES } from '../lib/avr';
+import { COUNTRIES } from '../data/countries';
+import { SOURCES } from '../data/sources';
+import { t, href, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const zh = lang === 'zh';
+
+const regionNames = new Intl.DisplayNames([zh ? 'zh-Hans' : 'en'], { type: 'region' });
+const ZH_OVERRIDE: Record<string, string> = { TW: '中国台湾', HK: '中国香港', MO: '中国澳门' };
+const natName = (code: string) => (zh && ZH_OVERRIDE[code] ? ZH_OVERRIDE[code] : code === 'PS' ? (zh ? '巴勒斯坦权力机构证件' : 'Palestinian Authority documents') : code === 'XK' ? (zh ? '科索沃' : 'Kosovo') : regionNames.of(code) ?? code);
+const TOP = ['CN', 'IN', 'KR', 'TW', 'HK'];
+const nationalities = [
+  ...TOP.map((c) => ({ code: c, name: natName(c) })),
+  ...NATIONALITY_CODES.filter((c) => !TOP.includes(c))
+    .map((c) => ({ code: c, name: natName(c) }))
+    .sort((a, b) => a.name.localeCompare(b.name, zh ? 'zh-Hans-CN' : 'en')),
+];
+const statusLabel: Record<string, string> = zh
+  ? { 'F-1': 'F-1 学生（含 OPT / STEM OPT）', 'F-2': 'F-2 家属', 'J-1': 'J-1 交流访问者', 'J-2': 'J-2 家属', 'M-1': 'M-1 职业学生', 'M-2': 'M-2 家属', 'H-1B': 'H-1B', 'H-4': 'H-4', 'L-1': 'L-1', 'L-2': 'L-2', 'O-1': 'O-1', E: 'E-1 / E-2 / E-3', 'B-1/B-2': 'B-1 / B-2 访客', other: '其他' }
+  : { 'F-1': 'F-1 student (including OPT and STEM OPT)', 'F-2': 'F-2 dependent', 'J-1': 'J-1 exchange visitor', 'J-2': 'J-2 dependent', 'M-1': 'M-1 vocational student', 'M-2': 'M-2 dependent', 'H-1B': 'H-1B', 'H-4': 'H-4', 'L-1': 'L-1', 'L-2': 'L-2', 'O-1': 'O-1', E: 'E-1 / E-2 / E-3', 'B-1/B-2': 'B-1 / B-2 visitor', other: 'Something else' };
+
+// Compact destination entry data for Chinese passport holders.
+const destEntry: Record<string, unknown> = {};
+const pageFor: Record<string, string> = { canada: 'canada', mexico: 'mexico' };
+for (const i of ADJACENT_ISLANDS) if (i.countryPage) pageFor[i.id] = i.countryPage;
+for (const [dest, slug] of Object.entries(pageFor)) {
+  const c = COUNTRIES.find((x) => x.slug === slug);
+  if (c) destEntry[dest] = { slug, name: zh ? c.nameZh : c.country, status: c.status, expiredOk: c.expired_us_visa_ok, text: zh ? c.conditions_zh : c.conditions_en, verified: c.verified_date };
+}
+const clientData = {
+  lang,
+  ui: { verdict: s.verdict, effect: s.effect, sources: s.sources, verified: s.verified, notVerified: s.notVerified, countryStatus: s.countryStatus },
+  sources: Object.fromEntries(Object.values(SOURCES).map((x) => [x.id, { title: x.title, url: x.url, verified: x.verified }])),
+  destEntry,
+  countryBase: href(lang, '/countries/'),
+};
+
+const yn = (name: string, opts: [string, string][], checked?: string) => (
+  { name, opts, checked }
+);
+const L = zh
+  ? {
+      ead: '你手上有 EAD 卡，并且回程那天仍然有效吗？',
+      entries: '这张有效签证还能用几次？', entriesOpts: [['multiple', '多次入境（M）'], ['single_unused', '单次，还没用过'], ['single_used', '单次，已经用过']],
+      s1: '1. 你的身份', s2: '2. 你的签证', s3: '3. 这趟行程', s4: '4. 你的文件',
+      nat: '你用哪国护照出行？', nat2: '你还有其他国籍吗？', nat2None: '没有', status: '你现在的身份（以 I-94 或 I-20 / DS-2019 为准）', opt: '你现在是 OPT 或 STEM OPT 吗？',
+      stamp: '你最新的美国签证（任何一本护照里的）', stampOpts: [['expired', '已过期'], ['unexpired', '仍有效'], ['none', '从来没有美签']],
+      match: '这张签证的类别和你现在的身份一样吗？', matchHelp: '例如签证是 F-1，现在已经转成 H-1B，就选“不一样”。',
+      matchOpts: [['yes', '一样'], ['no', '不一样，我在美国境内转过身份']],
+      revoked: '这张签证被撤销或注销过吗？', revokedOpts: [['no', '没有'], ['yes', '被撤销过'], ['unsure', '不确定']],
+      dest: '去哪里？', destGroups: { contiguous: '与美国接壤', island: '邻近岛屿（CBP 名单）', other: '其他' },
+      other: '同一趟行程还会去其他国家吗？', otherOpts: [['no', '不会'], ['transit', '只在第三国转机'], ['yes', '会']],
+      days: '在美国境外一共几天？', daysHelp: '按离开美国到回到美国计算。',
+      i94: '你的 I-94 在回美国那天仍然有效吗？', i94Help: '学生如果 I-94 写的是 D/S，只要 I-20 或 DS-2019 有效就选“是”。',
+      form: '你的 I-20 或 DS-2019 有效并且有旅行签字吗？', sevis: '你的 SEVIS 记录是 active 吗？', sevisOpts: [['yes', '是'], ['no', '被 terminated 了'], ['unsure', '不确定']],
+      newVisa: '这趟会在境外申请新的美国签证吗？',
+      prior: '上次入境美国以后，你申请过美国签证吗？现在还在审理（比如 221(g)）或者被拒了？', priorHelp: '已经签发并拿到手的不算。',
+      pending: '你有在 USCIS 审理中的申请吗？', pendingOpts: [['no', '没有'], ['cos', '转换身份，例如 cap-gap 期间 F-1 转 H-1B'], ['eos', '延期申请'], ['unsure', '不确定']],
+      gc: '你有在审理中的绿卡申请（I-485）吗？',
+      passportQ: '回美国那天，你的护照还有多久到期？', passportOpts: [['six_months', '六个月以上'], ['short', '有效，但不到六个月'], ['no', '已经过期']], passport: '回美国那天护照仍然有效吗？', maintained: '你一直保持身份，并且回来后继续这个身份吗？',
+      waiver: '你是否需要 INA 212(d)(3) 不可入境豁免？', waiverHelp: '大多数人不需要。如果你曾因被捕、逾期滞留等原因被要求申请豁免，选“是”或“不确定”。', waiverOpts: [['no', '不需要'], ['yes', '需要'], ['unsure', '不确定']],
+      yes: '是', no: '否', submit: '查看结果', reset: '重新开始', copy: '复制结果链接', copied: '链接已复制',
+      emptyTitle: '填完左边的问题，结果会显示在这里', emptyBody: '我们不保存你的任何答案，全部在你的浏览器里计算。',
+      checklistTitle: '要带的材料', destTitle: '目的地会让你入境吗？', destNote: '自动重新生效只管你回美国。去程能不能入境，要看目的地自己的规定。',
+      readMore: '查看完整说明和来源', print: '打印',
+    }
+  : {
+      ead: 'Do you have your EAD card in hand, valid on your return date?',
+      entries: 'How many entries are left on that valid visa?', entriesOpts: [['multiple', 'Multiple (M)'], ['single_unused', 'Single, not used yet'], ['single_used', 'Single, already used']],
+      s1: '1. About you', s2: '2. Your visa', s3: '3. The trip', s4: '4. Your documents',
+      nat: 'Which passport will you travel on?', nat2: 'Do you hold any other citizenship?', nat2None: 'No other citizenship', status: 'Your current status, as shown on your I-94 or I-20 / DS-2019', opt: 'Are you on OPT or STEM OPT right now?',
+      stamp: 'Your newest U.S. visa stamp, in any passport', stampOpts: [['expired', 'Expired'], ['unexpired', 'Still valid'], ['none', 'I never had one']],
+      match: 'Is that visa in the same category as your current status?', matchHelp: 'Example: the visa says F-1 but you are now in H-1B status. Choose "No".',
+      matchOpts: [['yes', 'Yes, same'], ['no', 'No, I changed status in the U.S.']],
+      revoked: 'Was the visa ever revoked or cancelled?', revokedOpts: [['no', 'No'], ['yes', 'Yes'], ['unsure', 'Not sure']],
+      dest: 'Where are you going?', destGroups: { contiguous: 'Next to the U.S.', island: 'Adjacent islands (CBP list)', other: 'Other' },
+      other: 'Will this trip include any other country?', otherOpts: [['no', 'No'], ['transit', 'Only a connecting flight'], ['yes', 'Yes']],
+      days: 'How many days will you be outside the U.S. in total?', daysHelp: 'Count from the day you leave to the day you come back.',
+      i94: 'Will your I-94 still be valid on the day you return?', i94Help: 'Students whose I-94 says D/S: choose Yes if your I-20 or DS-2019 is current.',
+      form: 'Is your I-20 or DS-2019 current and signed for travel?', sevis: 'Is your SEVIS record active?', sevisOpts: [['yes', 'Yes'], ['no', 'No, terminated'], ['unsure', 'Not sure']],
+      newVisa: 'Will you apply for a new U.S. visa during this trip?',
+      prior: 'Since your last U.S. entry, did you apply for a U.S. visa that is still pending (for example 221(g)) or was refused?', priorHelp: 'A visa that was issued and is in your hands does not count.',
+      pending: 'Is anything pending for you with USCIS?', pendingOpts: [['no', 'No'], ['cos', 'A change of status, for example F-1 to H-1B in cap-gap'], ['eos', 'An extension of stay'], ['unsure', 'Not sure']],
+      gc: 'Do you have a green card application (I-485) pending?',
+      passportQ: 'On the day you return, how long until your passport expires?', passportOpts: [['six_months', 'More than six months'], ['short', 'Valid, but under six months'], ['no', 'Already expired']], passport: 'Will your passport be valid on the day you return?', maintained: 'Have you kept your status, and will you resume it?',
+      waiver: 'Do you need an INA 212(d)(3) waiver of inadmissibility?', waiverHelp: 'Most people do not. If you were ever told you needed one, for example after an arrest or an overstay, choose Yes or Not sure.', waiverOpts: [['no', 'No'], ['yes', 'Yes'], ['unsure', 'Not sure']],
+      yes: 'Yes', no: 'No', submit: 'See my result', reset: 'Start over', copy: 'Copy link to this result', copied: 'Link copied',
+      emptyTitle: 'Answer the questions and your result shows up here', emptyBody: 'Nothing you enter leaves your browser. We store no answers.',
+      checklistTitle: 'Documents to carry', destTitle: 'Will the destination let you in?', destNote: 'Automatic revalidation only covers your return to the U.S. Getting into the destination depends on its own rules.',
+      readMore: 'Full explanation and sources', print: 'Print',
+    };
+const YN: [string, string][] = [['yes', L.yes], ['no', L.no]];
+---
+<div class="grid-2 checker-wrap">
+  <form class="checker card" id="avr-form" novalidate>
+    <p class="step-title">{L.s1}</p>
+    <fieldset>
+      <label class="q" for="nationality">{L.nat}</label>
+      <select id="nationality" name="nationality">
+        {nationalities.map((n) => <option value={n.code} selected={n.code === 'CN'}>{n.name}</option>)}
+      </select>
+    </fieldset>
+    <fieldset>
+      <label class="q" for="secondNationality">{L.nat2}</label>
+      <select id="secondNationality" name="secondNationality">
+        <option value="" selected>{L.nat2None}</option>
+        {nationalities.map((n) => <option value={n.code}>{n.name}</option>)}
+      </select>
+    </fieldset>
+    <fieldset>
+      <label class="q" for="status">{L.status}</label>
+      <select id="status" name="status">
+        {STATUSES.map((st) => <option value={st} selected={st === 'F-1'}>{statusLabel[st]}</option>)}
+      </select>
+    </fieldset>
+    <fieldset data-show="F-1">
+      <legend>{L.opt}</legend>
+      <div class="choices">{YN.map(([v, l]) => <label><input type="radio" name="onOpt" value={v} checked={v === 'no'} />{l}</label>)}</div>
+    </fieldset>
+    <fieldset data-show-opt>
+      <legend>{L.ead}</legend>
+      <div class="choices">{YN.map(([v, l]) => <label><input type="radio" name="optEad" value={v} checked={v === 'yes'} />{l}</label>)}</div>
+    </fieldset>
+
+    <p class="step-title">{L.s2}</p>
+    <fieldset>
+      <legend>{L.stamp}</legend>
+      <div class="choices">{L.stampOpts.map(([v, l]) => <label><input type="radio" name="visaStamp" value={v} checked={v === 'expired'} />{l}</label>)}</div>
+    </fieldset>
+    <fieldset data-show-unexpired>
+      <legend>{L.entries}</legend>
+      <div class="choices">{L.entriesOpts.map(([v, l]) => <label><input type="radio" name="visaEntries" value={v} checked={v === 'multiple'} />{l}</label>)}</div>
+    </fieldset>
+    <fieldset data-needs-visa>
+      <legend>{L.match}</legend>
+      <p class="help">{L.matchHelp}</p>
+      <div class="choices">{L.matchOpts.map(([v, l]) => <label><input type="radio" name="visaMatchesStatus" value={v} checked={v === 'yes'} />{l}</label>)}</div>
+    </fieldset>
+    <fieldset data-needs-visa>
+      <legend>{L.revoked}</legend>
+      <div class="choices">{L.revokedOpts.map(([v, l]) => <label><input type="radio" name="visaRevoked" value={v} checked={v === 'no'} />{l}</label>)}</div>
+    </fieldset>
+
+    <p class="step-title">{L.s3}</p>
+    <fieldset>
+      <label class="q" for="destination">{L.dest}</label>
+      <select id="destination" name="destination">
+        <optgroup label={L.destGroups.contiguous}>
+          {CONTIGUOUS.map((p) => <option value={p.id} selected={p.id === 'mexico'}>{zh ? p.zh : p.en}</option>)}
+        </optgroup>
+        <optgroup label={L.destGroups.island}>
+          {ADJACENT_ISLANDS.map((p) => <option value={p.id}>{zh ? p.zh : p.en}</option>)}
+        </optgroup>
+        <optgroup label={L.destGroups.other}>
+          <option value={CUBA.id}>{zh ? CUBA.zh : CUBA.en}</option>
+          {US_TERRITORIES.map((p) => <option value={p.id}>{zh ? `${p.zh}（美国领土）` : `${p.en} (U.S. territory)`}</option>)}
+          <option value={OTHER_DESTINATION.id}>{zh ? OTHER_DESTINATION.zh : OTHER_DESTINATION.en}</option>
+        </optgroup>
+      </select>
+    </fieldset>
+    <fieldset>
+      <legend>{L.other}</legend>
+      <div class="choices">{L.otherOpts.map(([v, l]) => <label><input type="radio" name="otherCountries" value={v} checked={v === 'no'} />{l}</label>)}</div>
+    </fieldset>
+    <fieldset>
+      <label class="q" for="tripDays">{L.days}</label>
+      <p class="help" id="days-help">{L.daysHelp}</p>
+      <input id="tripDays" name="tripDays" type="number" inputmode="numeric" min="1" max="365" value="5" aria-describedby="days-help" />
+    </fieldset>
+
+    <p class="step-title">{L.s4}</p>
+    <fieldset>
+      <legend>{L.i94}</legend>
+      <p class="help">{L.i94Help}</p>
+      <div class="choices">{YN.map(([v, l]) => <label><input type="radio" name="i94Valid" value={v} checked={v === 'yes'} />{l}</label>)}</div>
+    </fieldset>
+    <fieldset data-student>
+      <legend>{L.form}</legend>
+      <div class="choices">{YN.map(([v, l]) => <label><input type="radio" name="formValid" value={v} checked={v === 'yes'} />{l}</label>)}</div>
+    </fieldset>
+    <fieldset data-student>
+      <legend>{L.sevis}</legend>
+      <div class="choices">{L.sevisOpts.map(([v, l]) => <label><input type="radio" name="sevisActive" value={v} checked={v === 'yes'} />{l}</label>)}</div>
+    </fieldset>
+    <fieldset>
+      <legend>{L.newVisa}</legend>
+      <div class="choices">{YN.map(([v, l]) => <label><input type="radio" name="applyingNewVisa" value={v} checked={v === 'no'} />{l}</label>)}</div>
+    </fieldset>
+    <fieldset>
+      <legend>{L.prior}</legend>
+      <p class="help">{L.priorHelp}</p>
+      <div class="choices">{YN.map(([v, l]) => <label><input type="radio" name="priorApplication" value={v} checked={v === 'no'} />{l}</label>)}</div>
+    </fieldset>
+    <fieldset>
+      <legend>{L.pending}</legend>
+      <div class="choices">{L.pendingOpts.map(([v, l]) => <label><input type="radio" name="pendingPetition" value={v} checked={v === 'no'} />{l}</label>)}</div>
+    </fieldset>
+    <fieldset>
+      <legend>{L.gc}</legend>
+      <div class="choices">{YN.map(([v, l]) => <label><input type="radio" name="greenCardPending" value={v} checked={v === 'no'} />{l}</label>)}</div>
+    </fieldset>
+    <fieldset>
+      <legend>{L.passportQ}</legend>
+      <div class="choices">{L.passportOpts.map(([v, l]) => <label><input type="radio" name="passportValid" value={v} checked={v === 'six_months'} />{l}</label>)}</div>
+    </fieldset>
+    <fieldset>
+      <legend>{L.maintained}</legend>
+      <div class="choices">{YN.map(([v, l]) => <label><input type="radio" name="maintainedStatus" value={v} checked={v === 'yes'} />{l}</label>)}</div>
+    </fieldset>
+    <fieldset>
+      <legend>{L.waiver}</legend>
+      <p class="help">{L.waiverHelp}</p>
+      <div class="choices">{L.waiverOpts.map(([v, l]) => <label><input type="radio" name="needsWaiver" value={v} checked={v === 'no'} />{l}</label>)}</div>
+    </fieldset>
+    <div class="actions">
+      <button class="btn" type="submit">{L.submit}</button>
+      <button class="btn secondary" type="reset">{L.reset}</button>
+    </div>
+  </form>
+
+  <section class="result" aria-live="polite" id="avr-result" tabindex="-1">
+    <div class="card empty" id="avr-empty">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9fb3c8" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h11"/><circle cx="19" cy="17" r="3"/></svg>
+      <strong>{L.emptyTitle}</strong>
+      <p class="small">{L.emptyBody}</p>
+    </div>
+    <div class="card" id="avr-output" hidden>
+      <div class="verdict" id="avr-verdict"><h2></h2></div>
+      <ul class="reasons" id="avr-reasons"></ul>
+      <div id="avr-dest" hidden>
+        <h3>{L.destTitle}</h3>
+        <p class="small muted">{L.destNote}</p>
+        <div id="avr-dest-body"></div>
+      </div>
+      <div id="avr-checklist-wrap" hidden>
+        <h3>{L.checklistTitle}</h3>
+        <ul id="avr-checklist"></ul>
+      </div>
+      <div class="actions">
+        <button class="btn secondary" type="button" id="avr-copy" data-done={L.copied}>{L.copy}</button>
+        <button class="btn secondary" type="button" onclick="window.print()">{L.print}</button>
+      </div>
+      <p class="small muted">{zh ? '这是根据官方规定的自查结果，不是法律意见，也不保证入境。出行前请和 DSO、雇主的移民律师确认。' : 'This is a self-check against the official rules, not legal advice and not a promise of admission. Confirm with your DSO or your employer’s immigration attorney before you travel.'}</p>
+      <p class="small"><a href={href(lang, '/rules/')}>{L.readMore}</a></p>
+    </div>
+  </section>
+</div>
+<script type="application/json" id="avr-data" set:html={JSON.stringify(clientData)} />
+
+<script>
+  import { evaluate, type AvrInput } from '../lib/avr';
+  import { checklist } from '../lib/checklist';
+  import { destinationEntry, ENTRY_TEXT } from '../lib/destination';
+
+  const data = JSON.parse(document.getElementById('avr-data')!.textContent!);
+  const zh = data.lang === 'zh';
+  const form = document.getElementById('avr-form') as HTMLFormElement;
+  const STUDENTS = ['F-1', 'F-2', 'J-1', 'J-2', 'M-1', 'M-2'];
+  const FIELDS = ['nationality', 'secondNationality', 'status', 'onOpt', 'optEad', 'visaStamp', 'visaEntries', 'visaMatchesStatus', 'visaRevoked', 'destination', 'otherCountries', 'tripDays', 'i94Valid', 'formValid', 'sevisActive', 'applyingNewVisa', 'priorApplication', 'pendingPetition', 'greenCardPending', 'passportValid', 'maintainedStatus', 'needsWaiver'];
+
+  const esc = (x: string) => x.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  function read(): AvrInput {
+    const fd = new FormData(form);
+    const o: Record<string, unknown> = {};
+    for (const f of FIELDS) o[f] = fd.get(f);
+    o.tripDays = Number(o.tripDays);
+    o.secondNationality = o.secondNationality ?? '';
+    return o as unknown as AvrInput;
+  }
+
+  function sync() {
+    const v = read();
+    form.querySelectorAll<HTMLElement>('[data-student]').forEach((el) => (el.hidden = !STUDENTS.includes(v.status)));
+    form.querySelectorAll<HTMLElement>('[data-show="F-1"]').forEach((el) => (el.hidden = v.status !== 'F-1'));
+    form.querySelectorAll<HTMLElement>('[data-needs-visa]').forEach((el) => (el.hidden = v.visaStamp === 'none'));
+    form.querySelectorAll<HTMLElement>('[data-show-unexpired]').forEach((el) => (el.hidden = v.visaStamp !== 'unexpired'));
+    form.querySelectorAll<HTMLElement>('[data-show-opt]').forEach((el) => (el.hidden = v.status !== 'F-1' || v.onOpt !== 'yes'));
+  }
+
+  function cite(ids: string[]) {
+    return ids
+      .map((id) => {
+        const s = data.sources[id];
+        const when = s.verified ? `${data.ui.verified} ${s.verified}` : data.ui.notVerified;
+        return `<a href="${s.url}" target="_blank" rel="noopener">${esc(s.title)}</a> (${when})`;
+      })
+      .join('; ');
+  }
+
+  function render(scroll: boolean) {
+    const input = read();
+    const r = evaluate(input);
+    document.getElementById('avr-empty')!.hidden = true;
+    const out = document.getElementById('avr-output')!;
+    out.hidden = false;
+    const vEl = document.getElementById('avr-verdict')!;
+    vEl.className = `verdict v-${r.verdict}`;
+    vEl.querySelector('h2')!.textContent = data.ui.verdict[r.verdict];
+    vEl.querySelectorAll('.trip-line').forEach((n) => n.remove());
+    vEl.dataset.verdict = r.verdict;
+    const order = { fail: 0, check: 1, info: 2, ok: 3 } as const;
+    const reasons = r.reasons.slice().sort((a, b) => order[a.effect] - order[b.effect]);
+    document.getElementById('avr-reasons')!.innerHTML = reasons
+      .map((x) => `<li class="${x.effect}" data-reason="${x.id}"><span class="tag ${x.effect}">${esc(data.ui.effect[x.effect])}</span>${esc(zh ? x.zh : x.en)}<div class="cite">${data.ui.sources}: ${cite(x.sources)}</div></li>`)
+      .join('');
+
+    const dest = data.destEntry[input.destination];
+    const destWrap = document.getElementById('avr-dest')!;
+    if (dest && input.nationality === 'CN') {
+      destWrap.hidden = false;
+      const entry = destinationEntry({ status: dest.status, expired_us_visa_ok: dest.expiredOk }, input.visaStamp);
+      const msg = ENTRY_TEXT[entry];
+      const tone = entry === 'needs_visa' ? 'fail' : entry === 'check' ? 'check' : 'ok';
+      if (entry === 'needs_visa' || entry === 'check') {
+        const line = document.createElement('p');
+        line.className = 'trip-line';
+        line.dataset.tripWarning = entry;
+        line.textContent = entry === 'needs_visa'
+          ? (zh ? `但是去程：以你美签现在的状态，进入${dest.name}大概率需要先办该国签证。见下方。` : `But getting there: with your U.S. visa in this state, you likely need a visa for ${dest.name} first. See below.`)
+          : (zh ? `去程：能否进入${dest.name}无法核实，请向使馆确认。见下方。` : `Getting there: entry to ${dest.name} is unverified, check the embassy. See below.`);
+        vEl.appendChild(line);
+      }
+      document.getElementById('avr-dest-body')!.innerHTML =
+        `<p data-entry="${entry}"><span class="tag ${tone}">${esc(data.ui.countryStatus[dest.status])}</span><strong>${esc(zh ? msg.zh : msg.en)}</strong></p><p class="small">${esc(dest.text)} <a href="${data.countryBase}${dest.slug}/">${esc(dest.name)}</a> <span class="muted">(${data.ui.verified} ${dest.verified})</span></p>`;
+    } else destWrap.hidden = true;
+
+    const listWrap = document.getElementById('avr-checklist-wrap')!;
+    if (r.verdict === 'eligible' || r.verdict === 'check') {
+      listWrap.hidden = false;
+      document.getElementById('avr-checklist')!.innerHTML = checklist(input)
+        .map((i) => `<li>${esc(zh ? i.zh : i.en)}<div class="cite">${cite(i.sources)}</div></li>`)
+        .join('');
+    } else listWrap.hidden = true;
+
+    const params = new URLSearchParams();
+    for (const f of FIELDS) params.set(f, String((input as unknown as Record<string, unknown>)[f] ?? ''));
+    history.replaceState(null, '', `#${params.toString()}`);
+    if (scroll && window.matchMedia('(max-width: 899px)').matches) {
+      document.getElementById('avr-result')!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.getElementById('avr-result')!.focus({ preventScroll: true });
+  }
+
+  function restore() {
+    if (location.hash.length < 2) return false;
+    const params = new URLSearchParams(location.hash.slice(1));
+    let any = false;
+    for (const f of FIELDS) {
+      const v = params.get(f);
+      if (v == null) continue;
+      const el = form.elements.namedItem(f);
+      if (el instanceof RadioNodeList) {
+        const radio = Array.from(el).find((r) => (r as HTMLInputElement).value === v) as HTMLInputElement | undefined;
+        if (radio) { radio.checked = true; any = true; }
+      } else if (el instanceof HTMLSelectElement || el instanceof HTMLInputElement) {
+        if (el instanceof HTMLSelectElement && !Array.from(el.options).some((o) => o.value === v)) continue;
+        el.value = v;
+        any = true;
+      }
+    }
+    return any;
+  }
+
+  form.addEventListener('change', sync);
+  form.addEventListener('submit', (e) => { e.preventDefault(); render(true); });
+  form.addEventListener('reset', () => {
+    setTimeout(() => {
+      sync();
+      document.getElementById('avr-output')!.hidden = true;
+      document.getElementById('avr-empty')!.hidden = false;
+      history.replaceState(null, '', location.pathname);
+    });
+  });
+  document.getElementById('avr-copy')!.addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    try {
+      await navigator.clipboard.writeText(location.href);
+      const old = btn.textContent;
+      btn.textContent = btn.dataset.done!;
+      setTimeout(() => (btn.textContent = old), 2000);
+    } catch { /* clipboard blocked; the URL bar still has the link */ }
+  });
+  if (restore()) { sync(); render(false); } else sync();
+</script>

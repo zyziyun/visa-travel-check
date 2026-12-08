@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import SourceCite from '../components/SourceCite.astro';
+import { SOURCES } from '../data/sources';
+import { ADJACENT_ISLANDS, SST_NATIONALITIES, PROCLAMATION_FULL, PROCLAMATION_PARTIAL } from '../data/avr-data';
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const zh = lang === 'zh';
+const rn = new Intl.DisplayNames([zh ? 'zh-Hans' : 'en'], { type: 'region' });
+const nm = (c: string) => (c === 'PS' ? (zh ? '巴勒斯坦权力机构证件' : 'Palestinian Authority documents') : rn.of(c) ?? c);
+const R = zh
+  ? [
+      ['签证本身', '过期的非移民签证可以被视为自动延长到你申请重新入境那天。如果你在美国境内转换过身份，旧签证无论是否过期，都可以被视为转换成新类别。', ['cfr22_41_112d']],
+      ['去哪里', '只能是加拿大、墨西哥。F、J 学生和家属还可以去邻近岛屿，古巴除外。M 类学生只能去加拿大和墨西哥。整段时间只能在这些地方。', ['cfr22_41_112d', 'cfr8_214_1b', 'ina_101b5', 'cbp_carrier_guide']],
+      ['多久', '不超过 30 天。ICE 学生 FAQ 写的是“少于 30 天”，所以刚好 30 天属于灰色地带。', ['cfr22_41_112d', 'ice_sevp_travel']],
+      ['I-94 和学生文件', 'I-94 显示未过期的停留期或延期；F 学生需要有效的 I-20，J 需要有效的 DS-2019；你必须在获准停留期内返回。2026 年 9 月 15 日起，新入境的 F、J 拿到的是固定日期而不是 D/S；之前以 D/S 入境并保持身份的人，D/S 持续到项目结束日期或 EAD 到期日，最晚 2030 年。自动重新生效本身没有被取消。', ['cfr22_41_112d', 'cfr8_214_1b', 'cfr8_214_1m', 'fr_fixed_admission']],
+      ['身份', '一直保持身份，并打算回来后继续这个身份。SEVIS 记录被 terminated 不行。', ['cfr22_41_112d', 'ice_sevp_travel']],
+      ['护照', '持有效护照，并且一般要比停留期多出六个月有效期。ICE 列出了只需在入境当天有效的国家，中国不在名单上。', ['cfr22_41_112d', 'cfr8_214_1a3', 'ice_sevp_travel']],
+      ['审理中的申请', '转换身份（包括 cap-gap 期间 F-1 转 H-1B）审理中出境，会被视为放弃。F、J 的延期申请在满足条件时不会被视为放弃。绿卡申请审理中出境，除 H、L 身份外，没有回美证会被视为放弃。', ['uscis_capgap', 'cfr8_214_1c8', 'cfr8_245_2a4']],
+      ['豁免', '不需要 INA 212(d)(3) 豁免。', ['cfr22_41_112d']],
+      ['新签证', '行程中没有申请新签证。SEVP 还说明，申请了还没签发或被拒签都不行。', ['cfr22_41_112d', 'ice_sevp_travel']],
+      ['国籍', '被列为支持恐怖主义国家的公民不适用。规定看的是国籍，不是护照，所以双重国籍也算。', ['cfr22_41_112d']],
+    ]
+  : [
+      ['The visa', 'An expired nonimmigrant visa can be treated as extended to the day you apply for readmission. If you changed status inside the U.S., the old visa, expired or not, can be treated as converted to the new classification.', ['cfr22_41_112d']],
+      ['Where', 'Canada and Mexico. F and J students and their dependents may also visit the adjacent islands other than Cuba. M students get Canada and Mexico only. The whole absence must be spent in these places.', ['cfr22_41_112d', 'cfr8_214_1b', 'ina_101b5', 'cbp_carrier_guide']],
+      ['How long', 'Not more than 30 days. The ICE student FAQ says “fewer than thirty days”, so exactly 30 is a gray zone.', ['cfr22_41_112d', 'ice_sevp_travel']],
+      ['I-94 and student forms', 'An I-94 showing an unexpired admission or extension. F students need a current I-20 and J a current DS-2019. You must return within your authorized stay. Since September 15, 2026, new F and J admissions get a fixed date instead of D/S. If you were admitted for D/S before then and kept your status, D/S lasts until your program end date or EAD expiry, and no later than 2030. Automatic revalidation itself was kept.', ['cfr22_41_112d', 'cfr8_214_1b', 'cfr8_214_1m', 'fr_fixed_admission']],
+      ['Status', 'You maintained your status and intend to resume it. A terminated SEVIS record rules it out.', ['cfr22_41_112d', 'ice_sevp_travel']],
+      ['Passport', 'A valid passport, generally with six months of validity beyond your stay. ICE lists the countries whose passports only need to be valid on the day of entry. China is not on that list.', ['cfr22_41_112d', 'cfr8_214_1a3', 'ice_sevp_travel']],
+      ['Pending applications', 'Leaving while a change of status is pending, including F-1 to H-1B in cap-gap, abandons it. An F or J extension of stay is not abandoned if you meet the conditions. A pending green card application is abandoned by travel without advance parole, except for H and L workers who return in status.', ['uscis_capgap', 'cfr8_214_1c8', 'cfr8_245_2a4']],
+      ['Waiver', 'You do not need an INA 212(d)(3) waiver.', ['cfr22_41_112d']],
+      ['New visa', 'You did not apply for a new visa on the trip. SEVP adds that a pending or refused application also rules it out.', ['cfr22_41_112d', 'ice_sevp_travel']],
+      ['Nationality', 'Nationals of state sponsors of terrorism are excluded. The rule looks at nationality, not the passport you carry, so a second citizenship counts.', ['cfr22_41_112d']],
+    ];
+---
+<Base lang={lang} title={zh ? '自动重新生效规则与官方来源' : 'Automatic revalidation rules and sources'} description={zh ? '22 CFR 41.112(d) 和 8 CFR 214.1(b) 的逐条中文说明、邻近岛屿名单、国籍排除名单，以及每条规则的官方来源和核实日期。' : 'Every condition of 22 CFR 41.112(d) and 8 CFR 214.1(b) in plain language, the adjacent-islands list, nationality exclusions, and the official source and verified date for each.'} path="/rules/">
+  <h1>{zh ? '规则与来源' : 'Rules and sources'}</h1>
+  <p class="lede">{zh ? '下面每一条都必须满足。我们只引用联邦法规、联邦公报和美国政府网站。' : 'Every condition below has to hold. We only cite federal regulations, the Federal Register and U.S. government sites.'}</p>
+  <ol>
+    {R.map(([h, body, ids]) => (<li><strong>{h}.</strong> {body}<SourceCite ids={ids as string[]} lang={lang} /></li>))}
+  </ol>
+
+  <h2>{zh ? '国籍排除，以及官方来源不一致的地方' : 'Nationality exclusions, and where official sources disagree'}</h2>
+  <p>{zh ? '截至最近一次核实，被列为支持恐怖主义国家的是：' : 'As of our last check, the countries designated as state sponsors of terrorism are:'} <strong>{SST_NATIONALITIES.map(nm).join(zh ? '、' : ', ')}</strong>.</p>
+  <SourceCite ids={['fr_cuba_sst', 'proc_10949', 'fr_dprk_sst']} lang={lang} />
+  <p>{zh ? '苏丹（2020 年移出）和叙利亚（2026 年 8 月 24 日移出）已经不在名单上，但 ICE 学生 FAQ 和 CBP 承运人指南还把它们列为排除对象。这两个国籍我们一律显示“无法核实”。' : 'Sudan (removed in 2020) and Syria (removed August 24, 2026) are off the list, but the ICE student FAQ and the CBP carrier guide still name them as excluded. For these two nationalities we always answer "unverified".'}</p>
+  <SourceCite ids={['fr_sudan_rescission', 'fr_syria_rescission', 'ice_sevp_travel', 'cbp_carrier_guide']} lang={lang} />
+  <p>{zh ? '2025 年两份总统公告限制以下国籍入境。公告只适用于生效日在美国境外、且当时没有有效签证的人，它和自动重新生效的关系没有写明，所以我们显示“无法核实”：' : 'Two 2025 presidential proclamations limit entry for these nationalities. They apply to people outside the U.S. on the effective date without a valid visa, and how they interact with automatic revalidation is not spelled out, so we answer "unverified":'}</p>
+  <p class="small"><strong>{zh ? '全面暂停：' : 'Full suspension: '}</strong>{PROCLAMATION_FULL.map(nm).join(zh ? '、' : ', ')}</p>
+  <p class="small"><strong>{zh ? '部分暂停（只涉及 B、F、M、J 签证）：' : 'Partial suspension (B, F, M and J visas only): '}</strong>{PROCLAMATION_PARTIAL.map(nm).join(zh ? '、' : ', ')}</p>
+  <SourceCite ids={['proc_10949', 'proc_10998']} lang={lang} />
+
+  <h2>{zh ? '邻近岛屿名单（CBP）' : 'Adjacent islands (CBP list)'}</h2>
+  <p class="small">{ADJACENT_ISLANDS.map((i) => (zh ? i.zh : i.en)).join(zh ? '、' : ', ')}</p>
+  <SourceCite ids={['cbp_carrier_guide', 'ina_101b5']} lang={lang} />
+
+  <h2>{zh ? '全部来源' : 'All sources'}</h2>
+  <ul>
+    {Object.values(SOURCES).map((x) => (
+      <li><a href={x.url} rel="noopener" target="_blank">{x.title}</a>. {x.publisher}. {x.verified ? `${s.verified} ${x.verified}.` : `${s.notVerified}.`} {x.note && <span class="muted small">{x.note}</span>}</li>
+    ))}
+  </ul>
+</Base>

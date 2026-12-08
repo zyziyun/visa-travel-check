@@ -1,0 +1,20 @@
+---
+import { getSource } from '../data/sources';
+import { t, type Lang } from '../i18n/ui';
+interface Props { ids: string[]; lang: Lang }
+const { ids, lang } = Astro.props;
+const s = t(lang);
+---
+<div class="cite">
+  {s.sources}:{' '}
+  {ids.map((id, i) => {
+    const src = getSource(id);
+    return (
+      <span>
+        {i > 0 && '; '}
+        <a href={src.url} rel="noopener" target="_blank">{src.title}</a>
+        {' '}({src.verified ? `${s.verified} ${src.verified}` : s.notVerified})
+      </span>
+    );
+  })}
+</div>
