@@ -37,7 +37,7 @@ const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) 
     <link rel="alternate" hreflang="x-default" href={enUrl} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#0f2a44" />
+    <meta name="theme-color" content="#162e51" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={s.siteName} />
     <meta property="og:title" content={fullTitle} />
@@ -68,12 +68,12 @@ const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) 
           <a href={href(lang, '/countries/')} aria-current={current('/countries/')}>{s.nav.countries}</a>
           <a href={href(lang, '/scenarios/')} aria-current={current('/scenarios/')}>{s.nav.scenarios}</a>
           <a href={href(lang, '/rules/')} aria-current={current('/rules/')}>{s.nav.rules}</a>
-          <a class="lang" href={otherHref} hreflang={other === 'zh' ? 'zh-CN' : 'en'} lang={other === 'zh' ? 'zh-CN' : 'en'}>{s.langSwitch}</a>
         </nav>
+        <a class="lang" href={otherHref} hreflang={other === 'zh' ? 'zh-CN' : 'en'} lang={other === 'zh' ? 'zh-CN' : 'en'}>{s.langSwitch}</a>
       </div>
     </header>
     <div class="disclaimer" role="note">
-      <div class="wrap"><strong>{s.disclaimerTitle}</strong> {s.disclaimer}</div>
+      <div class="wrap"><p class="disc-text"><strong>{s.disclaimerTitle}</strong> {s.disclaimer}</p></div>
     </div>
     <main id="main" class="wrap">
       <slot />
