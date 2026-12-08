@@ -2,6 +2,7 @@
 import FollowBox from '../components/FollowBox.astro';
 import Base from '../layouts/Base.astro';
 import SourceCite from '../components/SourceCite.astro';
+import VerifiedLine from '../components/VerifiedLine.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Affiliate from '../components/Affiliate.astro';
 import { type Scenario, scenarioCase } from '../data/scenarios';
@@ -23,14 +24,18 @@ const order = { fail: 0, check: 1, ok: 2, info: 3 } as const;
 const reasons = r.reasons.filter((x) => r.verdict !== 'not_eligible' || x.effect !== 'ok').sort((a, b) => order[a.effect] - order[b.effect]);
 const items = r.verdict === 'eligible' || r.verdict === 'check' ? checklist(input) : [];
 const country = sc.country ? getCountry(sc.country) : undefined;
-const entry = country ? destinationEntry(country, input.visaStamp) : undefined;
+const entry = country ? destinationEntry(country, input.visaStamp, input.visaEntries) : undefined;
 const nm = country ? { en: country.country, zh: country.nameZh } : { en: '', zh: '' };
 const pv = presentVerdict(r.verdict, input.nationality === 'CN' ? entry : undefined, nm);
 const headline = pv.en ? (zh ? pv.zh! : pv.en) : s.verdict[r.verdict];
 const shareHash = new URLSearchParams(Object.entries(input).map(([k, v]) => [k, String(v)])).toString();
 const L = sc[lang];
+const citedIds = [...new Set([...reasons, ...items, ...L.steps, ...L.faq].flatMap((x) => x.sources))];
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: L.title, acceptedAnswer: { '@type': 'Answer', text: `${headline}${zh ? '。' : '. '}${L.intro}` } }] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
+    { '@type': 'Question', name: L.title, acceptedAnswer: { '@type': 'Answer', text: `${headline}${zh ? '。' : '. '}${L.intro}` } },
+    ...L.faq.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a } })),
+  ] },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: s.nav.scenarios, item: new URL(href(lang, '/scenarios/'), SITE.url).toString() },
     { '@type': 'ListItem', position: 2, name: L.h1, item: new URL(href(lang, `/scenarios/${sc.slug}/`), SITE.url).toString() },
@@ -63,6 +68,21 @@ const jsonLd = [
       <ul>{items.map((i) => <li>{zh ? i.zh : i.en}<SourceCite ids={i.sources} lang={lang} short /></li>)}</ul>
     </>
   )}
+  <h2>{zh ? '具体怎么做' : 'What to do'}</h2>
+  <ol>
+    {L.steps.map((st) => (
+      <li>{st.text}{st.sources.length > 0 && <SourceCite ids={st.sources} lang={lang} short />}</li>
+    ))}
+  </ol>
+  <h2>{zh ? '常见问题' : 'Common questions'}</h2>
+  {L.faq.map((q) => (
+    <section>
+      <h3>{q.q}</h3>
+      <p>{q.a}</p>
+      <SourceCite ids={q.sources} lang={lang} short />
+    </section>
+  ))}
+  <VerifiedLine ids={citedIds} lang={lang} extra={country ? [country.verified_date] : []} />
   <p><a class="btn" href={`${href(lang, '/')}#${shareHash}`}>{zh ? '改成我自己的情况再算一次' : 'Change the answers to match my case'}</a></p>
   <p class="small muted">{zh ? '这是根据官方规定的自查结果，不是法律意见，也不保证入境。' : 'This is a self-check against the official rules, not legal advice and not a promise of admission.'}</p>
   <AdSlot slot="inArticle" />
