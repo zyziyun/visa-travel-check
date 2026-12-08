@@ -30,6 +30,7 @@ export interface Country {
   source_name_zh?: string;
   max_stay_note?: string | null;
   max_stay_zh?: string | null;
+  max_stay_note_zh?: string | null;
   us_visa_types_zh?: string | null;
 }
 
@@ -46,10 +47,11 @@ export const lapse = (c: Country, now: string = today): Country =>
       }
     : c;
 
-const ZH = zhTerms as { max_stay: Record<string, string>; us_visa_types: Record<string, string> };
+const ZH = zhTerms as { max_stay: Record<string, string>; us_visa_types: Record<string, string>; max_stay_note?: Record<string, string> };
 const withZh = (c: Country): Country => ({
   ...c,
   max_stay_zh: c.max_stay ? ZH.max_stay[c.max_stay] ?? null : null,
+  max_stay_note_zh: c.max_stay_note ? ZH.max_stay_note?.[c.max_stay_note] ?? null : null,
   us_visa_types_zh: c.us_visa_types ? ZH.us_visa_types[c.us_visa_types] ?? null : null,
 });
 
@@ -60,6 +62,7 @@ export const REGION_ZH: Record<string, string> = {
   Caribbean: '加勒比',
   Europe: '欧洲',
   'Middle East': '中东',
+  Africa: '非洲',
   Asia: '亚洲',
 };
 
