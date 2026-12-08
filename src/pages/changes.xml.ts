@@ -1,5 +1,5 @@
-import { CHANGES } from '../data/changes';
-import { SOURCES } from '../data/sources';
+import { CHANGES } from '../core/data/changes';
+import { SOURCES } from '../core/data/sources';
 import { SITE } from '../config/site';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

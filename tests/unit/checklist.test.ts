@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { checklist } from '../../src/lib/checklist';
-import { DEFAULT_INPUT, type AvrInput } from '../../src/lib/avr';
-import { SOURCES } from '../../src/data/sources';
+import { checklist } from '../../src/core/logic/checklist';
+import { DEFAULT_INPUT, type AvrInput } from '../../src/core/logic/avr';
+import { SOURCES } from '../../src/core/data/sources';
 
 const ids = (over: Partial<AvrInput>) => checklist({ ...DEFAULT_INPUT, ...over }).map((i) => i.id);
 

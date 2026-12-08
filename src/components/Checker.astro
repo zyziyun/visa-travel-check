@@ -1,12 +1,12 @@
 ---
 import FollowBox from './FollowBox.astro';
 import Question from './Question.astro';
-import { ADJACENT_ISLANDS, CONTIGUOUS, CUBA, NATIONALITY_CODES, OTHER_DESTINATION, US_TERRITORIES } from '../data/avr-data';
-import { STATUSES } from '../lib/avr';
-import { destEntryFor } from '../data/countries';
-import { SOURCES } from '../data/sources';
-import { t, href, pick, locale, type Lang } from '../i18n/ui';
-import { checkerCopy } from '../i18n/checker';
+import { ADJACENT_ISLANDS, CONTIGUOUS, CUBA, NATIONALITY_CODES, OTHER_DESTINATION, US_TERRITORIES } from '../core/data/avr-data';
+import { STATUSES } from '../core/logic/avr';
+import { destEntryFor } from '../core/data/countries';
+import { SOURCES } from '../core/data/sources';
+import { t, href, pick, locale, type Lang } from '../core/i18n/ui';
+import { checkerCopy } from '../core/i18n/checker';
 import type { CheckerData } from '../lib/checker-client';
 
 interface Props { lang: Lang }

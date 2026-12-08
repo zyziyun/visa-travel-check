@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { evaluate } from '../../src/lib/avr';
-import { SOURCES } from '../../src/data/sources';
-import { CASES, withDefaults } from '../../src/data/avr-cases';
+import { evaluate } from '../../src/core/logic/avr';
+import { SOURCES } from '../../src/core/data/sources';
+import { CASES, withDefaults } from '../../src/core/data/avr-cases';
 
 describe('AVR truth table', () => {
   it('has at least 25 sourced cases', () => {

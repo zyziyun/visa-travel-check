@@ -1,7 +1,7 @@
 // Truth table for the AVR engine. Each case names the rule text it rests on.
 // The same cases feed the scenario pages, so the site and the tests can never disagree.
 
-import { DEFAULT_INPUT, type AvrInput, type Verdict } from '../lib/avr';
+import { DEFAULT_INPUT, type AvrInput, type Verdict } from '../logic/avr';
 
 export interface AvrCase {
   name: string;

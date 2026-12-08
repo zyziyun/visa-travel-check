@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import SourceCite from '../components/SourceCite.astro';
-import { SOURCES } from '../data/sources';
-import { ADJACENT_ISLANDS, SST_NATIONALITIES, PROCLAMATION_FULL, PROCLAMATION_PARTIAL } from '../data/avr-data';
-import { t, locale, type Lang } from '../i18n/ui';
-import { rulesCopy } from '../i18n/pages/rules';
+import { SOURCES } from '../core/data/sources';
+import { ADJACENT_ISLANDS, SST_NATIONALITIES, PROCLAMATION_FULL, PROCLAMATION_PARTIAL } from '../core/data/avr-data';
+import { t, locale, type Lang } from '../core/i18n/ui';
+import { rulesCopy } from '../core/i18n/pages/rules';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);

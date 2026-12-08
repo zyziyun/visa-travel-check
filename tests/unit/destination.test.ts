@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { destinationEntry } from '../../src/lib/destination';
+import { destinationEntry } from '../../src/core/logic/destination';
 
 // Each row mirrors how a country row's status and expired flag are stored.
 describe('destination entry for Chinese passports', () => {

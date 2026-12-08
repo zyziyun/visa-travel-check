@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COUNTRIES } from '../../src/data/countries';
+import { COUNTRIES } from '../../src/core/data/countries';
 
 describe('country rows', () => {
   it('every row has a source and a verified date', () => {

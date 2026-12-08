@@ -1,8 +1,8 @@
 // Static health file for uptime monitors: proves the deploy is live and says which build it is.
 import { execSync } from 'node:child_process';
 import { SITE } from '../config/site';
-import { COUNTRIES } from '../data/countries';
-import { SOURCES } from '../data/sources';
+import { COUNTRIES } from '../core/data/countries';
+import { SOURCES } from '../core/data/sources';
 
 const commit = (() => {
   if (process.env.VERCEL_GIT_COMMIT_SHA) return process.env.VERCEL_GIT_COMMIT_SHA.slice(0, 7);

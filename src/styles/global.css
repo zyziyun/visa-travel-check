@@ -1,43 +1,6 @@
 /* Civic design: plain, high-contrast and official-looking, because users are checking legal rules.
    Picked blind from three candidates; see indie-launchpad/products/04-visa-travel/ui_v2/tradeoff.md. */
-:root {
-  /* Every colour comes from Radix Colors v3 (https://www.radix-ui.com/colors), light theme:
-     blue is the brand hue, slate the neutral, red, amber and green the states.
-     Text on a tinted background uses step 12, borders and icons use step 9 to 11. */
-  --slate-1: #fcfcfd; --slate-2: #f9f9fb; --slate-3: #f0f0f3; --slate-4: #e8e8ec; --slate-6: #d9d9e0; --slate-9: #8b8d98; --slate-11: #60646c; --slate-12: #1c2024;
-  --blue-3: #e6f4fe; --blue-7: #8ec8f6; --blue-9: #0090ff; --blue-11: #0d74ce; --blue-12: #113264;
-  --red-3: #feebec; --red-11: #ce2c31; --red-12: #641723;
-  --amber-3: #fff7c2; --amber-9: #ffc53d; --amber-11: #ab6400; --amber-12: #4f3422;
-  --green-3: #e6f6eb; --green-11: #218358; --green-12: #193b2d;
-
-  --ink: var(--slate-12);
-  --muted: var(--slate-11);
-  --line: var(--slate-6);
-  --line-strong: var(--slate-9);
-  --bg: #ffffff;
-  --soft: var(--slate-2);
-  --hover: var(--slate-3);
-  --card: #ffffff;
-  --navy: var(--blue-12);
-  --accent: var(--blue-11);
-  --accent-dark: var(--blue-12);
-  --gold: var(--amber-9);
-  --green: var(--green-12);
-  --green-line: var(--green-11);
-  --green-bg: var(--green-3);
-  --red: var(--red-11);
-  --red-text: var(--red-12);
-  --red-bg: var(--red-3);
-  --amber: var(--amber-12);
-  --amber-line: var(--amber-11);
-  --amber-bg: var(--amber-3);
-  --blue-bg: var(--blue-3);
-  --on-navy: var(--slate-4);
-  --on-navy-line: var(--blue-7);
-  --radius: 6px;
-  --font: 'Public Sans', 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
-  color-scheme: light;
-}
+/* Colour and font tokens come from src/core/tokens.ts, injected as :root variables by Base.astro. */
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; font-size: 17px; }
 @media (min-width: 1024px) { html { font-size: 18px; } }

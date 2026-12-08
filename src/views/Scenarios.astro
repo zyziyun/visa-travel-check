@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SCENARIOS, scenarioCase } from '../data/scenarios';
-import { withDefaults } from '../data/avr-cases';
-import { evaluate } from '../lib/avr';
-import { t, href, type Lang } from '../i18n/ui';
-import { infoCopy } from '../i18n/pages/info';
+import { SCENARIOS, scenarioCase } from '../core/data/scenarios';
+import { withDefaults } from '../core/data/avr-cases';
+import { evaluate } from '../core/logic/avr';
+import { t, href, type Lang } from '../core/i18n/ui';
+import { infoCopy } from '../core/i18n/pages/info';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);

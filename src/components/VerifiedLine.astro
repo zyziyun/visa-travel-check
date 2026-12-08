@@ -1,8 +1,8 @@
 ---
 // One line saying when the sources behind a block were last read. Pairs with SourceCite short.
-import { getSource } from '../data/sources';
-import type { Lang } from '../i18n/ui';
-import { citeCopy } from '../i18n/cite';
+import { getSource } from '../core/data/sources';
+import type { Lang } from '../core/i18n/ui';
+import { citeCopy } from '../core/i18n/cite';
 interface Props { ids: string[]; lang: Lang; extra?: string[] }
 const { ids, lang, extra = [] } = Astro.props;
 const dates = [...new Set([...ids.map((id) => getSource(id).verified).filter((d): d is string => !!d), ...extra])].sort();

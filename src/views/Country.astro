@@ -3,14 +3,14 @@ import FollowBox from '../components/FollowBox.astro';
 import Base from '../layouts/Base.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Affiliate from '../components/Affiliate.astro';
-import { type Country } from '../data/countries';
-import { ADJACENT_ISLANDS, CONTIGUOUS } from '../data/avr-data';
-import { destinationEntry, entryText } from '../lib/destination';
-import { SCENARIOS } from '../data/scenarios';
+import { type Country } from '../core/data/countries';
+import { ADJACENT_ISLANDS, CONTIGUOUS } from '../core/data/avr-data';
+import { destinationEntry, entryText } from '../core/logic/destination';
+import { SCENARIOS } from '../core/data/scenarios';
 import { SITE } from '../config/site';
-import { t, href, locale, type Lang } from '../i18n/ui';
-import { countryCopy } from '../i18n/pages/country';
-import { conditions, countryName, stayOrNote, regionName, sourceName, visaTypes } from '../i18n/localize';
+import { t, href, locale, type Lang } from '../core/i18n/ui';
+import { countryCopy } from '../core/i18n/pages/country';
+import { conditions, countryName, stayOrNote, regionName, sourceName, visaTypes } from '../core/i18n/localize';
 interface Props { lang: Lang; c: Country }
 const { lang, c } = Astro.props;
 const s = t(lang);
@@ -49,7 +49,7 @@ const jsonLd = [
       <p><a href={c.source_url} rel="noopener" target="_blank">{srcName}</a> · {s.verified} {c.verified_date}</p>
       <blockquote lang={/[áéíóúñ]/i.test(c.source_quote) ? 'es' : undefined}>{c.source_quote}</blockquote>
       {c.second_source_url && <p class="small">{P.secondSource}: <a href={c.second_source_url} rel="noopener" target="_blank">{new URL(c.second_source_url).hostname}</a></p>}
-      <p class="small muted">{P.howChecked}<a href={`${SITE.repo}/blob/master/src/data/countries.json`} rel="noopener" target="_blank">countries.json</a></p>
+      <p class="small muted">{P.howChecked}<a href={`${SITE.repo}/blob/master/src/core/data/countries.json`} rel="noopener" target="_blank">countries.json</a></p>
     </div>
     <aside class="card facts-panel" aria-label={P.keyFacts}>
       <dl class="facts">

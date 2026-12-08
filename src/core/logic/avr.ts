@@ -1,6 +1,6 @@
 // Automatic visa revalidation (AVR) decision engine.
 // Pure function, no DOM. Every reason carries the source ids that support it.
-// Legal basis: 22 CFR 41.112(d), 8 CFR 214.1. See src/data/sources.ts.
+// Legal basis: 22 CFR 41.112(d), 8 CFR 214.1. See src/core/data/sources.ts.
 
 import {
   ADJACENT_ISLANDS,

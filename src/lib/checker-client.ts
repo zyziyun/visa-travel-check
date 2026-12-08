@@ -1,22 +1,11 @@
 // Browser side of the revalidation checker. The engine, checklist and copy are the same
 // modules the static pages and tests use, so a result here matches a scenario page.
-import { evaluate, DEFAULT_INPUT, FIELDS, STUDENT_ANY, type AvrInput, type Verdict } from './avr';
-import { checklist } from './checklist';
-import { destinationEntry, entryText, entryTag, presentVerdict, type EntryResult } from './destination';
-import { checkerCopy } from '../i18n/checker';
-import type { Lang } from '../i18n/ui';
+import { evaluate, DEFAULT_INPUT, FIELDS, STUDENT_ANY, type AvrInput, type Verdict } from '../core/logic/avr';
+import { checklist } from '../core/logic/checklist';
+import { destinationEntry, entryText, entryTag, presentVerdict, liveStatus, type EntryResult, type DestEntry } from '../core/logic/destination';
+import { checkerCopy } from '../core/i18n/checker';
+import type { Lang } from '../core/i18n/ui';
 
-export interface DestEntry {
-  slug: string;
-  name: string;
-  status: 'unlocks' | 'visa_free_anyway' | 'not_unlocked' | 'unverified';
-  expiredOk: boolean | null;
-  expires?: string;
-  text: string;
-  verified: string;
-  sourceUrl: string;
-  sourceName: string;
-}
 
 export interface CheckerData {
   lang: Lang;
@@ -28,11 +17,6 @@ export interface CheckerData {
 }
 
 const esc = (x: string) => x.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-const today = () => new Date().toISOString().slice(0, 10);
-
-/** A rule past its own end date is treated as unverified in the browser too, even before the next build. */
-export const liveStatus = (d: Pick<DestEntry, 'status' | 'expires'>, now = today()) =>
-  d.expires && d.expires < now ? 'unverified' : d.status;
 
 export function initChecker(data: CheckerData) {
   const C = checkerCopy(data.lang);

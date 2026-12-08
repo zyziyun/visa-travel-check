@@ -14,9 +14,9 @@ const LAPSE_WARN_DAYS = 30;
 const today = new Date();
 const days = (a, b) => Math.round((b - a) / 86_400_000);
 
-const sourcesTs = readFileSync(new URL('src/data/sources.ts', root), 'utf8');
+const sourcesTs = readFileSync(new URL('src/core/data/sources.ts', root), 'utf8');
 const ruleSources = [...sourcesTs.matchAll(/id: '([^']+)'[\s\S]*?url: '([^']+)'[\s\S]*?verified: (?:'([^']+)'|null)/g)].map((m) => ({ id: m[1], url: m[2], verified: m[3] ?? null }));
-const countries = JSON.parse(readFileSync(new URL('src/data/countries.json', root), 'utf8'));
+const countries = JSON.parse(readFileSync(new URL('src/core/data/countries.json', root), 'utf8'));
 const targets = [
   ...ruleSources.map((s) => ({ key: `source:${s.id}`, url: s.url, verified: s.verified })),
   ...countries.map((c) => ({ key: `country:${c.slug}`, url: c.source_url, verified: c.verified_date })),

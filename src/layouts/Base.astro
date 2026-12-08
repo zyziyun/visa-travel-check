@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import { existsSync } from 'node:fs';
 import { SITE, ANALYTICS } from '../config/site';
-import { t, href, altPath, type Lang } from '../i18n/ui';
+import { cssVariables } from '../core/tokens';
+import { t, href, altPath, type Lang } from '../core/i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -33,6 +34,7 @@ const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) 
 <html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
   <head>
     <meta charset="utf-8" />
+    <style is:inline set:html={cssVariables()} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

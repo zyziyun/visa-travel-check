@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { lapse, COUNTRIES, type Country } from '../../src/data/countries';
-import { liveStatus } from '../../src/lib/checker-client';
+import { lapse, COUNTRIES, type Country } from '../../src/core/data/countries';
+import { liveStatus } from '../../src/core/logic/destination';
 
 const row = { ...COUNTRIES.find((c) => c.status === 'unlocks')!, expires: '2026-12-31' } as Country;
 

@@ -80,3 +80,23 @@ export function presentVerdict(
   }
   return { cls: verdict };
 }
+
+/** The compact entry data the checker needs, in one language. */
+export interface DestEntry {
+  slug: string;
+  name: string;
+  status: 'unlocks' | 'visa_free_anyway' | 'not_unlocked' | 'unverified';
+  expiredOk: boolean | null;
+  expires?: string;
+  text: string;
+  verified: string;
+  sourceUrl: string;
+  sourceName: string;
+}
+
+const today = () => new Date().toISOString().slice(0, 10);
+
+/** A rule past its own end date is treated as unverified in the browser too, even before the next build. */
+export const liveStatus = (d: Pick<DestEntry, 'status' | 'expires'>, now = today()) =>
+  d.expires && d.expires < now ? 'unverified' : d.status;
+

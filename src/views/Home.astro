@@ -3,12 +3,12 @@ import Base from '../layouts/Base.astro';
 import Checker from '../components/Checker.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Affiliate from '../components/Affiliate.astro';
-import { SCENARIOS } from '../data/scenarios';
-import { COUNTRIES } from '../data/countries';
+import { SCENARIOS } from '../core/data/scenarios';
+import { COUNTRIES } from '../core/data/countries';
 import { SITE } from '../config/site';
-import { t, href, locale, type Lang } from '../i18n/ui';
-import { homeCopy } from '../i18n/pages/home';
-import { countryName } from '../i18n/localize';
+import { t, href, locale, type Lang } from '../core/i18n/ui';
+import { homeCopy } from '../core/i18n/pages/home';
+import { countryName } from '../core/i18n/localize';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);

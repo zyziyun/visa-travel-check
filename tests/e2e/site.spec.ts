@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { DEFAULT_INPUT } from '../../src/lib/avr';
+import { DEFAULT_INPUT } from '../../src/core/logic/avr';
 
 /** Answers every question still open with the usual answer, then submits. The form never assumes these itself. */
 async function submit(page: Page, label = 'See my result') {

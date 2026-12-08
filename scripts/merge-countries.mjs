@@ -1,4 +1,4 @@
-// Merges the researched rows in research/countries_*.json into src/data/countries.json.
+// Merges the researched rows in research/countries_*.json into src/core/data/countries.json.
 // Rows are only copied, never edited here; corrections go in the research files.
 // With --check it only compares, so CI catches a hand edit to the generated file.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
@@ -19,12 +19,12 @@ for (const f of readdirSync(dir).filter((f) => /^countries_.*\.json$/.test(f)).s
     rows.push(r);
   }
 }
-const out = new URL('../src/data/countries.json', import.meta.url);
+const out = new URL('../src/core/data/countries.json', import.meta.url);
 const json = JSON.stringify(rows, null, 2) + '\n';
 // --check: fail when the committed countries.json is not what the research files produce.
 if (process.argv.includes('--check')) {
   if (readFileSync(out, 'utf8') !== json) {
-    console.error('src/data/countries.json is out of date. Run npm run data and commit it.');
+    console.error('src/core/data/countries.json is out of date. Run npm run data and commit it.');
     process.exit(1);
   }
   console.log(`countries.json is in sync, ${rows.length} rows`);

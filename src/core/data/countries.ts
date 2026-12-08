@@ -1,7 +1,7 @@
 import raw from './countries.json';
 import zhTerms from './countries_zh.json';
 import { ADJACENT_ISLANDS } from './avr-data';
-import type { DestEntry } from '../lib/checker-client';
+import type { DestEntry } from '../logic/destination';
 
 export type CountryStatus = 'unlocks' | 'visa_free_anyway' | 'not_unlocked' | 'unverified';
 

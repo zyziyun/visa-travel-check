@@ -2,8 +2,8 @@
 // Source links for one claim. The long form (rules and change log) prints each verified date.
 // The short form, used where many claims sit together, keeps the date in the link title and
 // the page prints it once with VerifiedLine, so the same date is not repeated on every line.
-import { getSource } from '../data/sources';
-import { t, type Lang } from '../i18n/ui';
+import { getSource } from '../core/data/sources';
+import { t, type Lang } from '../core/i18n/ui';
 interface Props { ids: string[]; lang: Lang; short?: boolean }
 const { ids, lang, short = false } = Astro.props;
 const s = t(lang);

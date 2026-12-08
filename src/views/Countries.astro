@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import AdSlot from '../components/AdSlot.astro';
-import { COUNTRIES } from '../data/countries';
+import { COUNTRIES } from '../core/data/countries';
 import { SITE } from '../config/site';
-import { t, href, locale, type Lang } from '../i18n/ui';
-import { countriesCopy } from '../i18n/pages/countries';
-import { countryName, stayOrNote, regionName, sourceName, visaTypes } from '../i18n/localize';
+import { t, href, locale, type Lang } from '../core/i18n/ui';
+import { countriesCopy } from '../core/i18n/pages/countries';
+import { countryName, stayOrNote, regionName, sourceName, visaTypes } from '../core/i18n/localize';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
@@ -85,8 +85,8 @@ const jsonLd = {
   <AdSlot slot="sidebar" />
   <script>
     import { markLapsed } from '../lib/lapse-client';
-    import { langFromTag } from '../i18n/ui';
-    import { showingCount } from '../i18n/pages/countries';
+    import { langFromTag } from '../core/i18n/ui';
+    import { showingCount } from '../core/i18n/pages/countries';
     markLapsed();
     const showing = showingCount[langFromTag(document.documentElement.lang)];
     const q = document.getElementById('q') as HTMLInputElement;

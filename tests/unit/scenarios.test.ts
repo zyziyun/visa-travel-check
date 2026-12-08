@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { SCENARIOS, scenarioCase } from '../../src/data/scenarios';
-import { SOURCES } from '../../src/data/sources';
-import { COUNTRIES } from '../../src/data/countries';
-import { withDefaults } from '../../src/data/avr-cases';
-import { evaluate } from '../../src/lib/avr';
+import { SCENARIOS, scenarioCase } from '../../src/core/data/scenarios';
+import { SOURCES } from '../../src/core/data/sources';
+import { COUNTRIES } from '../../src/core/data/countries';
+import { withDefaults } from '../../src/core/data/avr-cases';
+import { evaluate } from '../../src/core/logic/avr';
 
 const words = (xs: string[]) => xs.join(' ').split(/\s+/).filter(Boolean).length;
 const BANNED = /navigate|seamless|crucial|it's important to note|delve/i;
