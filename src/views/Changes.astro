@@ -3,18 +3,19 @@ import Base from '../layouts/Base.astro';
 import SourceCite from '../components/SourceCite.astro';
 import { CHANGES } from '../data/changes';
 import type { Lang } from '../i18n/ui';
+import { infoCopy } from '../i18n/pages/info';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const zh = lang === 'zh';
+const P = infoCopy(lang).changes;
 ---
-<Base lang={lang} title={zh ? '规则变更记录' : 'Rule change log'} description={zh ? '影响自动重新生效和美签免签国家的官方规则变化，每条附来源。' : 'Official rule changes that affect automatic revalidation and visa-free travel on a U.S. visa, each with its source.'} path="/changes/">
-  <h1>{zh ? '规则变更记录' : 'Rule change log'}</h1>
-  <p class="lede">{zh ? '只记官方来源里能查到的变化。用 RSS 订阅：' : 'Only changes we can see in an official source. Follow by RSS: '}<a href="/changes.xml">/changes.xml</a></p>
+<Base lang={lang} title={P.title} description={P.description} path="/changes/">
+  <h1>{P.h1}</h1>
+  <p class="lede">{P.lede}<a href="/changes.xml">/changes.xml</a></p>
   <ol class="changes">
     {CHANGES.map((c) => (
       <li class="card">
         <time datetime={c.date}><strong>{c.date}</strong></time>
-        <p>{zh ? c.zh : c.en}</p>
+        <p>{c[lang]}</p>
         <SourceCite ids={c.sources} lang={lang} />
       </li>
     ))}

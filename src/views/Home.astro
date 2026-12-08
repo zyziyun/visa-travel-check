@@ -6,60 +6,59 @@ import Affiliate from '../components/Affiliate.astro';
 import { SCENARIOS } from '../data/scenarios';
 import { COUNTRIES } from '../data/countries';
 import { SITE } from '../config/site';
-import { t, href, type Lang } from '../i18n/ui';
+import { t, href, locale, type Lang } from '../i18n/ui';
+import { homeCopy } from '../i18n/pages/home';
+import { countryName } from '../i18n/localize';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
-const zh = lang === 'zh';
+const P = homeCopy(lang);
+const L = locale(lang);
 const both = COUNTRIES.filter((c) => c.region === 'Caribbean' && c.status === 'visa_free_anyway');
-const title = zh ? '美签过期还能去墨西哥、加拿大、加勒比吗？自动重新生效自查' : 'Automatic Visa Revalidation Checker for F-1, J-1 and H-1B';
-const description = zh
-  ? '美签过期想去墨西哥、加拿大或巴哈马？回答几个问题，看 22 CFR 41.112(d) 自动重新生效是否适用，每条结论都附官方来源和核实日期。'
-  : 'Expired U.S. visa and a short trip to Mexico, Canada or the Caribbean? Answer a few questions and see whether automatic revalidation under 22 CFR 41.112(d) covers you, with an official source on every rule.';
+const title = P.title;
+const description = P.description;
 const today = new Date().toISOString().slice(0, 10);
 const watch = COUNTRIES.filter((c) => c.expires && c.expires >= today).sort((a, b) => a.expires!.localeCompare(b.expires!));
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'WebApplication', name: s.siteName, url: new URL(href(lang, '/'), SITE.url).toString(), applicationCategory: 'TravelApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, inLanguage: zh ? 'zh-CN' : 'en' },
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: s.siteName, url: new URL(href(lang, '/'), SITE.url).toString(), applicationCategory: 'TravelApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, inLanguage: L.schemaLang },
 ];
 ---
 <Base lang={lang} title={title} description={description} path="/" jsonLd={jsonLd}>
-  <h1>{zh ? '美签过期，这趟还能回来吗？' : 'Expired U.S. visa. Can you still make this trip?'}</h1>
+  <h1>{P.h1}</h1>
   <p class="lede">
-    {zh
-      ? '美签过期，想从加拿大、墨西哥或加勒比短途回美国？回答下面的问题，每条结论都标了官方出处。'
-      : 'Coming back from a short trip to Canada, Mexico or the Caribbean on an expired visa? Answer the questions below. Every answer points to the official rule it comes from.'}
+    {P.lede}
   </p>
   <Checker lang={lang} />
 
-  {zh && both.length > 0 && (
+  {P.islands && both.length > 0 && (
     <section>
-      <h2>中国护照美签过期，两头都走得通的岛</h2>
-      <p>下面这些加勒比国家和中国互免签证或单方面对中国免签，而且都在 CBP 的邻近岛屿名单上。F、J 学生美签过期时，去程不需要美签，回程可以用自动重新生效。具体停留天数以各国官方页面为准。</p>
+      <h2>{P.islands.title}</h2>
+      <p>{P.islands.body}</p>
       <ul class="cards">
         {both.map((c) => (
-          <li><a class="card" href={href(lang, `/countries/${c.slug}/`)}><strong>{c.nameZh}</strong><span class="small">{c.max_stay_zh ? `停留 ${c.max_stay_zh.replace(/。$/, '')}` : '停留期限见来源'}，核实于 {c.verified_date}</span></a></li>
+          <li><a class="card" href={href(lang, `/countries/${c.slug}/`)}><strong>{countryName(c, lang)}</strong><span class="small">{P.islands!.stay(c.max_stay_zh)}{P.islands!.verified}{c.verified_date}</span></a></li>
         ))}
       </ul>
     </section>
   )}
 
   <section class="watch">
-    <h2>{zh ? '近期可能变化的规定' : 'Rules that may change soon'}</h2>
+    <h2>{P.watchTitle}</h2>
     <ul>
       {watch.map((c) => (
-        <li><a href={href(lang, `/countries/${c.slug}/`)}>{zh ? c.nameZh : c.country}</a>{zh ? `：持美签入境的安排写明在 ${c.expires} 到期，之后出行先向使馆确认是否续期。` : `: the U.S. visa entry rule is set to lapse on ${c.expires}. Check with the embassy for travel after that.`}</li>
+        <li><a href={href(lang, `/countries/${c.slug}/`)}>{countryName(c, lang)}</a>{P.lapses(c.expires!)}</li>
       ))}
-      <li>{zh ? '学生 I-94 的 D/S：用固定日期取代 D/S 的 2026 年新规已在 11 月 16 日被联邦法院撤销，政府可能上诉。' : 'D/S on student I-94s: the 2026 rule that replaced D/S with fixed dates was vacated by a federal court on November 16, 2026. The government may appeal.'} <a href={href(lang, '/changes/')}>{zh ? '变更记录' : 'Change log'}</a></li>
+      <li>{P.dsNote} <a href={href(lang, '/changes/')}>{P.changeLog}</a></li>
     </ul>
   </section>
 
   <AdSlot slot="inArticle" />
-  <h2>{zh ? '常见情况' : 'Common situations'}</h2>
+  <h2>{P.situations}</h2>
   <ul class="cards">
     {SCENARIOS.slice(0, 9).map((sc) => (
-      <li><a class="card" href={href(lang, `/scenarios/${sc.slug}/`)}><strong>{sc[lang].h1}</strong><span class="small muted">{(zh ? sc[lang].intro.split('。')[0] + '。' : sc[lang].intro.split(/(?<=[a-z0-9]\.)\s+/)[0])}</span></a></li>
+      <li><a class="card" href={href(lang, `/scenarios/${sc.slug}/`)}><strong>{sc[lang].h1}</strong><span class="small muted">{L.firstSentence(sc[lang].intro)}</span></a></li>
     ))}
   </ul>
-  <p><a href={href(lang, '/scenarios/')}>{zh ? '查看全部情况' : 'See all situations'}</a></p>
+  <p><a href={href(lang, '/scenarios/')}>{P.allSituations}</a></p>
   <Affiliate lang={lang} />
 </Base>

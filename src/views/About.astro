@@ -3,42 +3,22 @@ import { PAYPAL, isPlaceholder } from '../config/site';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
 import type { Lang } from '../i18n/ui';
+import { infoCopy } from '../i18n/pages/info';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const zh = lang === 'zh';
+const P = infoCopy(lang).about;
 ---
-<Base lang={lang} title={zh ? '关于本站和核实方法' : 'About and how we verify'} description={zh ? '本站只用一手来源，每条规则和每个国家都写明核实日期，来源冲突时标为无法核实。' : 'Primary sources only, a verified date on every rule and row, and "unverified" wherever official sources conflict.'} path="/about/">
-  <h1>{zh ? '关于本站' : 'About this site'}</h1>
-  {zh ? (
-    <>
-      <p>我是 Wendy，一名在美国工作的中国工程师，自己走过 F-1、OPT、H-1B 和面签。身边很多朋友美签过期后想去墨西哥或加勒比，各个学校的说明页写法不一，网上的帖子又常常过时，所以做了这个自查工具。</p>
-      <h2>怎么核实</h2>
-      <ul>
-        <li>只用一手来源：联邦法规（eCFR）、联邦公报、cbp.gov、ice.gov、travel.state.gov，以及目的地政府、使领馆或中国外交部的页面。不用博客、媒体或中介。</li>
-        <li>每条规则、每个国家都写明核实日期，也就是我们实际打开并读过原文的那天。</li>
-        <li>官方来源互相矛盾、页面打不开或者没写清楚时，显示“无法核实，请向使馆确认”，不替你猜。</li>
-        <li>规则引擎有 40 多个测试用例，每个都写了依据；情况页面直接用这些用例生成。</li>
-      </ul>
-      <h2>它不是什么</h2>
-      <p>它不是法律意见，也不能保证你被放行。能否入境由 CBP 官员决定。出行前请和学校 DSO、雇主的移民律师或使馆确认。</p>
-      <p>发现错误？请在 <a href={`${SITE.repo}/issues`} rel="noopener">GitHub</a> 提 issue，附上官方来源链接。</p>
-    </>
-  ) : (
-    <>
-      <p>I am Wendy, a Chinese engineer working in the U.S. I have been through F-1, OPT, H-1B and a visa interview myself. Friends kept asking whether they could visit Mexico or the Caribbean on an expired visa, school pages all say it a little differently, and forum posts go stale. So I built this checker.</p>
-      <h2>How we verify</h2>
-      <ul>
-        <li>Primary sources only: the eCFR, the Federal Register, cbp.gov, ice.gov, travel.state.gov, and each destination's government, embassy, or China's foreign ministry. No blogs, media or agencies.</li>
-        <li>Every rule and every country row shows the date we actually opened and read the source.</li>
-        <li>Where official sources conflict, a page could not be read, or the text is silent, we say "unverified, check embassy" instead of guessing.</li>
-        <li>The rule engine has 40+ test cases, each with its legal basis. The situation pages are generated from those same cases.</li>
-      </ul>
-      <h2>What it is not</h2>
-      <p>It is not legal advice and it cannot promise admission. CBP officers decide at the border. Confirm with your DSO, your employer's immigration attorney, or the embassy before you travel.</p>
-      <p>Found a mistake? Open an issue on <a href={`${SITE.repo}/issues`} rel="noopener">GitHub</a> with the official source.</p>
-    </>
-  )}
+<Base lang={lang} title={P.title} description={P.description} path="/about/">
+  <h1>{P.h1}</h1>
+  <p>{P.intro}</p>
+  <h2>{P.verifyTitle}</h2>
+  <ul>
+    {P.verify.map((item) => <li>{item}</li>)}
+  </ul>
+  <h2>{P.notTitle}</h2>
+  <p>{P.not}</p>
+  <p>{P.mistake[0]}<a href={`${SITE.repo}/issues`} rel="noopener">GitHub</a>{P.mistake[1]}</p>
   {PAYPAL.enabled && !isPlaceholder(PAYPAL.url) && (
-    <p><a class="btn secondary" href={PAYPAL.url} rel="noopener" target="_blank">{zh ? '觉得有用，请我喝杯咖啡' : 'Found it useful? Buy me a coffee'}</a></p>
+    <p><a class="btn secondary" href={PAYPAL.url} rel="noopener" target="_blank">{P.coffee}</a></p>
   )}
 </Base>

@@ -12,11 +12,12 @@ import { checklist } from '../lib/checklist';
 import { getCountry } from '../data/countries';
 import { destinationEntry, entryText, entryTag, presentVerdict } from '../lib/destination';
 import { SITE } from '../config/site';
-import { t, href, type Lang } from '../i18n/ui';
+import { t, href, pick, locale, type Lang } from '../i18n/ui';
+import { scenarioCopy } from '../i18n/pages/scenario';
+import { conditions, countryName } from '../i18n/localize';
 interface Props { lang: Lang; sc: Scenario }
 const { lang, sc } = Astro.props;
 const s = t(lang);
-const zh = lang === 'zh';
 const kase = scenarioCase(sc);
 const input = withDefaults(kase);
 const r = evaluate(input);
@@ -27,13 +28,15 @@ const country = sc.country ? getCountry(sc.country) : undefined;
 const entry = country ? destinationEntry(country, input.visaStamp, input.visaEntries) : undefined;
 const nm = country ? { en: country.country, zh: country.nameZh } : { en: '', zh: '' };
 const pv = presentVerdict(r.verdict, input.nationality === 'CN' ? entry : undefined, nm);
-const headline = pv.en ? (zh ? pv.zh! : pv.en) : s.verdict[r.verdict];
+const headline = pv.en ? pick(lang, pv.en, pv.zh!) : s.verdict[r.verdict];
+const P = scenarioCopy(lang);
+const dot = locale(lang).period === '.' ? '. ' : '。';
 const shareHash = new URLSearchParams(Object.entries(input).map(([k, v]) => [k, String(v)])).toString();
 const L = sc[lang];
 const citedIds = [...new Set([...reasons, ...items, ...L.steps, ...L.faq].flatMap((x) => x.sources))];
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
-    { '@type': 'Question', name: L.title, acceptedAnswer: { '@type': 'Answer', text: `${headline}${zh ? '。' : '. '}${L.intro}` } },
+    { '@type': 'Question', name: L.title, acceptedAnswer: { '@type': 'Answer', text: `${headline}${dot}${L.intro}` } },
     ...L.faq.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a } })),
   ] },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -42,39 +45,39 @@ const jsonLd = [
   ] },
 ];
 ---
-<Base lang={lang} title={L.title} description={`${headline}${zh ? '。' : '. '}${L.intro}`.slice(0, 158)} path={`/scenarios/${sc.slug}/`} jsonLd={jsonLd}>
+<Base lang={lang} title={L.title} description={`${headline}${dot}${L.intro}`.slice(0, 158)} path={`/scenarios/${sc.slug}/`} jsonLd={jsonLd}>
   <p class="breadcrumbs"><a href={href(lang, '/scenarios/')}>{s.nav.scenarios}</a> / {L.h1}</p>
   <h1>{L.h1}</h1>
   <p class="lede">{L.intro}</p>
   <div class={`verdict v-${pv.cls}`} data-verdict={r.verdict}>
     <h2>{headline}</h2>
-    <p class="small">{zh ? '假设：其他条件都满足（I-94 有效、护照有效、一直保持身份、没有申请新签证）。' : 'Assumes everything else is in order: valid I-94, valid passport, status maintained, no new visa application.'}</p>
+    <p class="small">{P.assumes}</p>
   </div>
   <ul class="reasons">
     {reasons.map((x) => (
-      <li class={x.effect}><span class={`tag ${x.effect}`}>{s.effect[x.effect]}</span>{zh ? x.zh : x.en}<SourceCite ids={x.sources} lang={lang} short /></li>
+      <li class={x.effect}><span class={`tag ${x.effect}`}>{s.effect[x.effect]}</span>{pick(lang, x.en, x.zh)}<SourceCite ids={x.sources} lang={lang} short /></li>
     ))}
   </ul>
   {country && entry && input.nationality === 'CN' && (
     <>
-      <h2>{zh ? `去程：中国护照能进${country.nameZh}吗？` : `Getting in: ${country.country} with a Chinese passport`}</h2>
-      <p data-entry={entry}><span class={`tag ${entry === 'needs_visa' ? 'fail' : entry === 'check' ? 'check' : 'ok'}`}>{zh ? entryTag(entry, nm).zh : entryTag(entry, nm).en}</span> <strong>{zh ? entryText(entry, nm).zh : entryText(entry, nm).en}</strong></p>
-      <p class="small">{zh ? country.conditions_zh : country.conditions_en} <a href={href(lang, `/countries/${country.slug}/`)}>{zh ? '来源和细节' : 'Source and details'}</a> <span class="muted">({s.verified} {country.verified_date})</span></p>
+      <h2>{P.gettingIn(countryName(country, lang))}</h2>
+      <p data-entry={entry}><span class={`tag ${entry === 'needs_visa' ? 'fail' : entry === 'check' ? 'check' : 'ok'}`}>{pick(lang, entryTag(entry, nm).en, entryTag(entry, nm).zh)}</span> <strong>{pick(lang, entryText(entry, nm).en, entryText(entry, nm).zh)}</strong></p>
+      <p class="small">{conditions(country, lang)} <a href={href(lang, `/countries/${country.slug}/`)}>{P.details}</a></p>
     </>
   )}
   {items.length > 0 && (
     <>
-      <h2>{zh ? '要带的材料' : 'Documents to carry'}</h2>
-      <ul>{items.map((i) => <li>{zh ? i.zh : i.en}<SourceCite ids={i.sources} lang={lang} short /></li>)}</ul>
+      <h2>{P.documents}</h2>
+      <ul>{items.map((i) => <li>{pick(lang, i.en, i.zh)}<SourceCite ids={i.sources} lang={lang} short /></li>)}</ul>
     </>
   )}
-  <h2>{zh ? '具体怎么做' : 'What to do'}</h2>
+  <h2>{P.steps}</h2>
   <ol>
     {L.steps.map((st) => (
       <li>{st.text}{st.sources.length > 0 && <SourceCite ids={st.sources} lang={lang} short />}</li>
     ))}
   </ol>
-  <h2>{zh ? '常见问题' : 'Common questions'}</h2>
+  <h2>{P.faq}</h2>
   {L.faq.map((q) => (
     <section>
       <h3>{q.q}</h3>
@@ -83,8 +86,8 @@ const jsonLd = [
     </section>
   ))}
   <VerifiedLine ids={citedIds} lang={lang} extra={country ? [country.verified_date] : []} />
-  <p><a class="btn" href={`${href(lang, '/')}#${shareHash}`}>{zh ? '改成我自己的情况再算一次' : 'Change the answers to match my case'}</a></p>
-  <p class="small muted">{zh ? '这是根据官方规定的自查结果，不是法律意见，也不保证入境。' : 'This is a self-check against the official rules, not legal advice and not a promise of admission.'}</p>
+  <p><a class="btn" href={`${href(lang, '/')}#${shareHash}`}>{P.myCase}</a></p>
+  <p class="small muted">{P.footer}</p>
   <AdSlot slot="inArticle" />
   <Affiliate lang={lang} />
   <FollowBox lang={lang} />

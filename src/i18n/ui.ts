@@ -89,3 +89,31 @@ export const UI = {
 
 export type UIStrings = (typeof UI)['en'];
 export const t = (lang: Lang) => UI[lang] as unknown as UIStrings;
+
+/** Choose between the two language variants of a data field. */
+export const pick = <T>(lang: Lang, en: T, zh: T): T => (lang === 'zh' ? zh : en);
+
+/** Language tag of a document, back to a Lang. Used by client scripts. */
+export const langFromTag = (tag: string): Lang => (tag.startsWith('zh') ? 'zh' : 'en');
+
+/** Locale settings that are not copy: tags for Intl and schema.org, list punctuation. */
+const LOCALE = {
+  en: {
+    schemaLang: 'en',
+    intl: 'en',
+    collation: 'en',
+    listSep: ', ',
+    period: '.',
+    firstSentence: (text: string) => text.split(/(?<=[a-z0-9]\.)\s+/)[0],
+  },
+  zh: {
+    schemaLang: 'zh-CN',
+    intl: 'zh-Hans',
+    collation: 'zh-Hans-CN-u-co-pinyin',
+    listSep: '、',
+    period: '。',
+    firstSentence: (text: string) => text.split('。')[0] + '。',
+  },
+};
+export type Locale = (typeof LOCALE)['en'];
+export const locale = (lang: Lang): Locale => LOCALE[lang];

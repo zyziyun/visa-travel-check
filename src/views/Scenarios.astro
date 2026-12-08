@@ -4,15 +4,16 @@ import { SCENARIOS, scenarioCase } from '../data/scenarios';
 import { withDefaults } from '../data/avr-cases';
 import { evaluate } from '../lib/avr';
 import { t, href, type Lang } from '../i18n/ui';
+import { infoCopy } from '../i18n/pages/info';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
-const zh = lang === 'zh';
+const P = infoCopy(lang).scenarios;
 const rows = SCENARIOS.map((sc) => ({ sc, v: evaluate(withDefaults(scenarioCase(sc))).verdict }));
 ---
-<Base lang={lang} title={zh ? '美签过期出行的常见情况' : 'Common expired-visa trip situations'} description={zh ? 'F-1、J-1、H-1B、H-4、OPT 美签过期去墨西哥、加拿大、巴哈马等地的常见情况，逐条附官方来源。' : 'F-1, J-1, H-1B, H-4 and OPT trips on an expired visa to Mexico, Canada, the Bahamas and more, each answered from the official rules.'} path="/scenarios/">
-  <h1>{zh ? '常见情况' : 'Common situations'}</h1>
-  <p class="lede">{zh ? '每一页都用同一套规则引擎计算，和我们的测试用例一一对应。' : 'Each page runs the same rule engine as the checker, on a case from our test suite.'}</p>
+<Base lang={lang} title={P.title} description={P.description} path="/scenarios/">
+  <h1>{P.h1}</h1>
+  <p class="lede">{P.lede}</p>
   <ul class="cards">
     {rows.map(({ sc, v }) => (
       <li><a class="card" href={href(lang, `/scenarios/${sc.slug}/`)}><strong>{sc[lang].h1}</strong><span class={`tag ${v === 'eligible' ? 'ok' : v === 'not_eligible' ? 'fail' : v === 'check' ? 'check' : 'info'}`}>{s.verdictShort[v]}</span></a></li>
