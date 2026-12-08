@@ -1,0 +1,26 @@
+{
+  "name": "visa-travel-check",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "data": "node scripts/merge-countries.mjs",
+    "build": "node scripts/merge-countries.mjs && astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "test:e2e": "astro build && playwright test",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
