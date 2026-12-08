@@ -79,7 +79,7 @@ const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) 
           <a href={href(lang, '/rules/')} aria-current={current('/rules/')}>{s.nav.rules}</a>
         </nav>
         <details class="lang-menu">
-          <summary aria-label={s.langLabel}><span aria-hidden="true">🌐</span> {LANG_NAMES[lang]}</summary>
+          <summary aria-label={s.langLabel}><span aria-hidden="true">🌐</span> <span class="lang-full">{LANG_NAMES[lang]}</span><span class="lang-short" aria-hidden="true">{lang === 'zh' ? '中文' : lang.toUpperCase()}</span></summary>
           <ul>
             {LANGS.map((l) => (
               <li><a href={href(l, path)} hreflang={LANG_TAGS[l]} lang={LANG_TAGS[l]} data-lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAMES[l]}</a></li>

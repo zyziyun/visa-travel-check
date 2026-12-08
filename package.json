@@ -15,7 +15,8 @@
     "astro": "astro",
     "og": "node scripts/og.mjs",
     "verify": "node scripts/verify-sources.mjs",
-    "check:data": "node scripts/merge-countries.mjs --check"
+    "check:data": "node scripts/merge-countries.mjs --check",
+    "typecheck:core": "tsc -p tsconfig.core.json"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

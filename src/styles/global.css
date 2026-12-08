@@ -38,6 +38,8 @@ p, li { text-wrap: pretty; }
 .lang-menu li a:hover { background: var(--hover); }
 .lang-menu li a[aria-current] { font-weight: 700; color: var(--accent); }
 .site-header nav { margin-left: auto; }
+.lang-short { display: none; }
+@media (max-width: 480px) { .lang-full { display: none; } .lang-short { display: inline; } .lang-menu summary { padding: 0 12px; } }
 @media (max-width: 960px) {
   .header-row { padding-top: 6px; padding-bottom: 0; }
   .site-header nav { order: 3; width: 100%; flex-wrap: wrap; gap: 0 20px; }
@@ -121,6 +123,8 @@ main { padding-bottom: 56px; min-height: 60vh; }
 
 /* Result */
 .result { scroll-margin-top: 12px; }
+/* The verdict and each reason are boxes already, so the result column itself has no frame. */
+#avr-output.card { border: 0; padding: 0; background: transparent; box-shadow: none; }
 .verdict { border-radius: var(--radius); padding: 18px 20px 18px 22px; margin-bottom: 16px; border: 0; border-left: 8px solid; }
 .verdict h2 { margin: 0; font-size: clamp(1.3rem, 2.2vw, 1.55rem); color: inherit; display: flex; gap: 12px; align-items: flex-start; }
 .verdict h2::before { flex: none; display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; font-size: 0.85em; color: var(--on-accent); margin-top: 0.05em; }
@@ -173,7 +177,7 @@ tbody tr:hover { background: var(--soft); }
   #ctable tr[hidden] { display: none; }
   #ctable td { border: 0; padding: 4px 0; }
   #ctable td:first-child { font-size: 1.1rem; font-weight: 700; }
-  #ctable td[data-label]::before { content: attr(data-label) '：'; font-weight: 700; color: var(--muted); }
+  #ctable td[data-label]::before { content: attr(data-label); font-weight: 700; color: var(--muted); }
   .table-wrap { overflow-x: visible; }
   .filters select { flex: 1 1 45%; }
 }
@@ -233,7 +237,8 @@ main > ol, main > ul:not(.cards):not(.changes) { max-width: 60em; }
 /* Country table below 900px: name, status, expired-visa answer and stay only. The full row is one tap away. */
 @media (max-width: 900px) {
   #ctable td.col-wide { display: none; }
-  #ctable tr.group-row th { display: block; position: static; padding: 14px 14px 10px; font-size: 1.05rem; }
+  #ctable tr.group-row { padding: 0; }
+  #ctable tr.group-row th { display: block; position: static; padding: 14px 14px 10px; font-size: 1.05rem; border: 0; border-bottom: 1px solid var(--line); }
   #ctable td.cname a { display: flex; align-items: center; min-height: 48px; }
   #ctable tr { padding: 6px 14px 12px; }
 }

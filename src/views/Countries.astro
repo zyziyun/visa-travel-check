@@ -8,6 +8,7 @@ import { countriesCopy } from '../core/i18n/pages/countries';
 import { countryName, stayOrNote, regionName, sourceName, visaTypes } from '../core/i18n/localize';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const colon = locale(lang).colon;
 const s = t(lang);
 const P = countriesCopy(lang);
 const L = locale(lang);
@@ -71,10 +72,10 @@ const jsonLd = {
           <tr data-region={c.region} data-status={c.status} data-name={`${c.country} ${c.nameZh} ${countryName(c, lang)}`.toLowerCase()}>
             <td class="cname"><a href={href(lang, `/countries/${c.slug}/`)}>{countryName(c, lang)}</a></td>
             <td><span class={`pill s-${c.status}`} data-expires={c.expires} data-lapsed={s.countryStatus.unverified}>{s.countryStatus[c.status]}</span></td>
-            <td class="small col-wide" data-label={P.colVisas}>{c.status === 'unlocks' ? visaTypes(c, lang) : <span class="muted">{P.na}</span>}</td>
-            <td class="small" data-label={P.colExpired}>{c.status === 'unlocks' ? expiredLabel(c.expired_us_visa_ok) : <span class="muted">{P.na}</span>}</td>
-            <td class="small" data-label={P.colStay}>{stayOrNote(c, lang) ?? P.stayNotStated}</td>
-            <td class="small col-wide" data-label={P.source}><a href={c.source_url} rel="noopener" target="_blank">{sourceName(c, lang)}</a><br /><span class="muted">{s.verified} {c.verified_date}</span></td>
+            <td class="small col-wide" data-label={`${P.colVisas}${colon}`}>{c.status === 'unlocks' ? visaTypes(c, lang) : <span class="muted">{P.na}</span>}</td>
+            <td class="small" data-label={`${P.colExpired}${colon}`}>{c.status === 'unlocks' ? expiredLabel(c.expired_us_visa_ok) : <span class="muted">{P.na}</span>}</td>
+            <td class="small" data-label={`${P.colStay}${colon}`}>{stayOrNote(c, lang) ?? P.stayNotStated}</td>
+            <td class="small col-wide" data-label={`${P.source}${colon}`}><a href={c.source_url} rel="noopener" target="_blank">{sourceName(c, lang)}</a><br /><span class="muted">{s.verified} {c.verified_date}</span></td>
           </tr>
           </>
         ))}
