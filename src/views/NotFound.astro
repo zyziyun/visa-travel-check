@@ -2,6 +2,20 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base lang="en" title="Page not found" description="This page does not exist." path="/404/">
-  <h1>Page not found · 页面不存在</h1>
-  <p><a href="/">Back to the checker</a> · <a href="/zh/">返回自查工具</a></p>
+  <h1 id="nf-h">Page not found</h1>
+  <p id="nf-p">The link may be old, or the page may have moved. Try one of these:</p>
+  <ul id="nf-links">
+    <li><a href="/">Automatic revalidation checker</a></li>
+    <li><a href="/countries/">Where a U.S. visa gets a Chinese passport in</a></li>
+    <li><a href="/scenarios/">Common cases</a></li>
+    <li><a href="/rules/">Rules and sources</a></li>
+  </ul>
+  <script is:inline>
+    if (location.pathname.startsWith('/zh/')) {
+      document.documentElement.lang = 'zh-CN';
+      document.getElementById('nf-h').textContent = '页面不存在';
+      document.getElementById('nf-p').textContent = '链接可能过期了，或者页面换了地址。可以试试这些：';
+      document.getElementById('nf-links').innerHTML = '<li><a href="/zh/">自动重新生效自查</a></li><li><a href="/zh/countries/">有美签能去哪</a></li><li><a href="/zh/scenarios/">常见情况</a></li><li><a href="/zh/rules/">规则与来源</a></li>';
+    }
+  </script>
 </Base>

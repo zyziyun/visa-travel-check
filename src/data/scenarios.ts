@@ -94,12 +94,12 @@ export const SCENARIOS: Scenario[] = [
     en: {
       title: 'H-1B expired visa Bahamas or Caribbean cruise: does automatic revalidation work?',
       h1: 'H-1B, expired visa, Bahamas or a Caribbean island',
-      intro: 'This one surprises a lot of people. The adjacent islands rule is only for F and J students and their dependents. H-1B and H-4 holders need a valid visa to come back from the Bahamas.',
+      intro: 'This one surprises a lot of people. The adjacent islands rule is only for F and J students and their dependents. H-1B and H-4 holders need a valid visa to come back from the Bahamas. The same goes for a cruise: a single stop in the Bahamas or another island takes automatic revalidation away. A cruise that only stops at Mexican ports, such as Cozumel, is a trip to Mexico, so the Mexico rules apply, including Mexico\'s own entry rules for your passport.',
     },
     zh: {
       title: 'H-1B 美签过期去巴哈马或坐加勒比邮轮，能用自动重新生效吗？',
       h1: 'H-1B 美签过期，去巴哈马或加勒比岛屿',
-      intro: '很多人会在这里踩坑。邻近岛屿这条只适用于 F、J 学生和家属。H-1B 和 H-4 从巴哈马回美国需要有效签证。',
+      intro: '很多人会在这里踩坑。邻近岛屿这条只适用于 F、J 学生和家属。H-1B 和 H-4 从巴哈马回美国需要有效签证。邮轮也一样：只要停靠一次巴哈马或别的岛，就不能用自动重新生效。只停墨西哥港口的邮轮，比如科苏梅尔，算去墨西哥，按墨西哥的规则走，也要看墨西哥对你护照的入境要求。',
     },
   },
   {

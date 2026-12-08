@@ -63,17 +63,21 @@ const jsonLd = {
           <tr data-region={c.region} data-status={c.status} data-name={`${c.country} ${c.nameZh}`.toLowerCase()}>
             <td><a href={href(lang, `/countries/${c.slug}/`)}>{zh ? c.nameZh : c.country}</a></td>
             <td><span class={`pill s-${c.status}`}>{s.countryStatus[c.status]}</span></td>
-            <td class="small">{c.status === 'unlocks' ? c.us_visa_types : '·'}</td>
-            <td class="small">{c.status === 'unlocks' ? expiredLabel(c.expired_us_visa_ok) : '·'}</td>
-            <td class="small">{c.max_stay ?? (zh ? '来源未说明' : 'Not stated')}</td>
-            <td class="small"><a href={c.source_url} rel="noopener" target="_blank">{c.source_name}</a><br /><span class="muted">{s.verified} {c.verified_date}</span></td>
+            <td class="small" data-label={zh ? '认哪些美签' : 'Which U.S. visas'}>{c.status === 'unlocks' ? (zh ? c.us_visa_types_zh ?? c.us_visa_types : c.us_visa_types) : '·'}</td>
+            <td class="small" data-label={zh ? '过期美签可用' : 'Expired visa OK'}>{c.status === 'unlocks' ? expiredLabel(c.expired_us_visa_ok) : '·'}</td>
+            <td class="small" data-label={zh ? '最长停留' : 'Max stay'}>{(zh ? c.max_stay_zh : c.max_stay) ?? (zh ? '来源未说明' : 'Not stated')}</td>
+            <td class="small" data-label={zh ? '来源' : 'Source'}><a href={c.source_url} rel="noopener" target="_blank">{c.source_name}</a><br /><span class="muted">{s.verified} {c.verified_date}</span></td>
           </tr>
         ))}
       </tbody>
     </table>
   </div>
-  <p class="empty" id="noresult" hidden>{zh ? '没有符合条件的国家。' : 'No destination matches.'}</p>
-  <p class="small muted">{zh ? '“认哪些美签”一栏保留来源的英文原意，详细中文说明在每个国家页面。' : 'Open a destination for the full conditions, the quote from the source and notes.'}</p>
+  <p class="small muted" id="rowcount" aria-live="polite"></p>
+  <div class="empty card" id="noresult" hidden>
+    <p>{zh ? '没有符合条件的国家或地区。目前表里只有我们能找到官方来源的地方。' : 'No destination matches. The table only has places we could find an official source for.'}</p>
+    <p><button class="btn secondary" type="button" id="clearf">{zh ? '清除筛选' : 'Clear filters'}</button> <a href={href(lang, '/')}>{zh ? '或者去自查工具' : 'or go to the checker'}</a></p>
+  </div>
+  <p class="small muted">{zh ? '点进每个国家可以看完整条件、来源原文和核实备注。' : 'Open a destination for the full conditions, the quote from the source and notes.'}</p>
   <AdSlot slot="sidebar" />
   <script>
     const q = document.getElementById('q') as HTMLInputElement;
@@ -90,7 +94,9 @@ const jsonLd = {
         if (ok) shown++;
       }
       none.hidden = shown > 0;
+      document.getElementById('rowcount')!.textContent = (document.documentElement.lang.startsWith('zh') ? `显示 ${shown} 个` : `Showing ${shown}`);
     }
+    document.getElementById('clearf')!.addEventListener('click', () => { q.value = ''; region.value = ''; status.value = ''; apply(); q.focus(); });
     [q, region, status].forEach((el) => el.addEventListener('input', apply));
   </script>
 </Base>

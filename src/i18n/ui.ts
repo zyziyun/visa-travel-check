@@ -36,7 +36,7 @@ export const UI = {
       not_needed: 'Not needed',
       not_applicable: 'Not applicable',
     },
-    effect: { fail: 'Blocks it', check: 'Unclear', ok: 'Passes', info: 'Note' },
+    effect: { fail: 'Blocks it', check: 'Confirm first', ok: 'Passes', info: 'Note' },
     countryStatus: {
       unlocks: 'U.S. visa unlocks entry',
       visa_free_anyway: 'Visa-free for Chinese passports anyway',
@@ -74,7 +74,7 @@ export const UI = {
       not_needed: '不需要',
       not_applicable: '不适用',
     },
-    effect: { fail: '不符合', check: '不确定', ok: '符合', info: '说明' },
+    effect: { fail: '不符合', check: '需要先确认', ok: '符合', info: '说明' },
     countryStatus: {
       unlocks: '持美签可入境',
       visa_free_anyway: '中国护照本来就免签',

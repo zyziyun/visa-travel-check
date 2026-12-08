@@ -27,16 +27,16 @@ export function destinationEntry(
 
 export const ENTRY_TEXT: Record<EntryResult, { en: string; zh: string }> = {
   ok: {
-    en: 'Chinese passport holders can enter without a visa. Check the stay limit below.',
-    zh: '中国护照可以免签入境，注意下面的停留期限。',
+    en: 'Chinese passport holders can enter without a visa. Check the stay limit.',
+    zh: '中国护照可以免签入境，注意停留期限。',
   },
   ok_if_conditions: {
-    en: 'Your U.S. visa can get you in, if you meet the conditions below.',
-    zh: '满足下面的条件时，你的美签可以帮你入境。',
+    en: 'Your U.S. visa can get you in, if you meet the conditions listed here.',
+    zh: '满足这里列出的条件，你的美签可以帮你入境。',
   },
   needs_visa: {
     en: 'With your U.S. visa in this state, you likely need this country’s own visa to get in.',
-    zh: '以你美签现在的状态，大概率需要另办该国签证才能入境。',
+    zh: '以你美签现在的状态，大概率得先办这个国家的签证才能入境。',
   },
   check: {
     en: 'Unverified, check embassy. Official sources do not say whether this works.',

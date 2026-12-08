@@ -47,10 +47,57 @@ test.describe('checker', () => {
   });
 
   test('share link in the hash restores the answers and result', async ({ page }) => {
-    await page.goto('/#nationality=IR&status=F-1&visaStamp=expired&destination=canada&tripDays=4');
+    await page.goto('/');
+    await page.locator('#nationality').selectOption('IR');
+    await page.locator('#destination').selectOption('canada');
+    await page.getByRole('button', { name: 'See my result' }).click();
+    const shared = page.url();
+    await page.goto('/');
+    await page.goto(shared);
+    await page.reload();
     await expect(page.locator('#avr-verdict')).toHaveAttribute('data-verdict', 'not_eligible');
     await expect(page.locator('#nationality')).toHaveValue('IR');
     await expect(page.locator('[data-reason="nationality_sst"]')).toBeVisible();
+  });
+
+  test('an incomplete share link fills the form but shows no verdict', async ({ page }) => {
+    await page.goto('/#destination=bahamas&tripDays=abc');
+    await expect(page.locator('#avr-link-note')).toBeVisible();
+    await expect(page.locator('#avr-output')).toBeHidden();
+    await expect(page.locator('#destination')).toHaveValue('bahamas');
+  });
+
+  test('invalid trip length blocks the result', async ({ page }) => {
+    await page.goto('/');
+    for (const v of ['', '0', '-3', '2.5', '400']) {
+      await page.locator('#tripDays').fill(v);
+      await page.getByRole('button', { name: 'See my result' }).click();
+      await expect(page.locator('#days-error')).toBeVisible();
+      await expect(page.locator('#avr-output')).toBeHidden();
+    }
+  });
+
+  test('a shown result updates when an answer changes', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#nationality').selectOption('IN');
+    await page.getByRole('button', { name: 'See my result' }).click();
+    await expect(page.locator('#avr-verdict')).toHaveAttribute('data-verdict', 'eligible');
+    await page.locator('#destination').selectOption('other');
+    await expect(page.locator('#avr-verdict')).toHaveAttribute('data-verdict', 'not_eligible');
+    expect(page.url()).toContain('destination=other');
+  });
+
+  test('the result is on screen after submit', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'See my result' }).click();
+    await expect(page.locator('#avr-verdict h2')).toBeInViewport();
+  });
+
+  test('a Chinese passport with an expired visa going to Mexico is not shown green', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'See my result' }).click();
+    await expect(page.locator('#avr-verdict')).toHaveClass(/v-check/);
+    await expect(page.locator('[data-entry="needs_visa"]')).toBeVisible();
   });
 
   test('start over clears the result and the hash', async ({ page }) => {
@@ -67,7 +114,7 @@ test.describe('checker', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
     await expect(page.getByRole('note').first()).toContainText('不构成法律意见');
     await page.getByRole('button', { name: '查看结果' }).click();
-    await expect(page.locator('#avr-verdict h2')).toHaveText('大概率可以使用自动重新生效');
+    await expect(page.locator('#avr-verdict h2')).toHaveText('回美国大概率没问题，但去墨西哥要先办签证');
   });
 });
 
@@ -144,8 +191,16 @@ test('change log page, RSS feed and follow box under the verdict', async ({ requ
   expect(xml).toContain('<rss');
   expect(xml).toContain('fam.state.gov');
   await page.goto('/zh/changes/');
-  await expect(page.locator('ol.changes > li')).toHaveCount(5);
+  await expect(page.locator('ol.changes > li')).toHaveCount(6);
   await page.goto('/');
   await page.getByRole('button', { name: 'See my result' }).click();
   await expect(page.locator('#avr-output .follow a[href="/changes.xml"]')).toBeVisible();
+});
+
+test('Chinese country pages have no long English runs outside quotes and notes', async ({ page }) => {
+  for (const slug of ['mexico', 'argentina', 'british-virgin-islands', 'japan']) {
+    await page.goto(`/zh/countries/${slug}/`);
+    const text = await page.locator('main .facts').innerText();
+    expect(text, slug).not.toMatch(/[A-Za-z]+( [A-Za-z,.]+){6,}/);
+  }
 });

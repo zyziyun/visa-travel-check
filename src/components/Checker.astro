@@ -36,7 +36,7 @@ for (const [dest, slug] of Object.entries(pageFor)) {
 const clientData = {
   lang,
   ui: { verdict: s.verdict, effect: s.effect, sources: s.sources, verified: s.verified, notVerified: s.notVerified, countryStatus: s.countryStatus },
-  sources: Object.fromEntries(Object.values(SOURCES).map((x) => [x.id, { title: x.title, url: x.url, verified: x.verified }])),
+  sources: Object.fromEntries(Object.values(SOURCES).map((x) => [x.id, { title: x.title, short: x.short ?? x.title, url: x.url, verified: x.verified }])),
   destEntry,
   countryBase: href(lang, '/countries/'),
 };
@@ -57,7 +57,7 @@ const L = zh
       dest: '去哪里？', destGroups: { contiguous: '与美国接壤', island: '邻近岛屿（CBP 名单）', other: '其他' },
       other: '同一趟行程还会去其他国家吗？', otherOpts: [['no', '不会'], ['transit', '只在第三国转机'], ['yes', '会']],
       days: '在美国境外一共几天？', daysHelp: '按离开美国到回到美国计算。',
-      i94: '你的 I-94 在回美国那天仍然有效吗？', i94Help: '2026 年 9 月 15 日起新入境的 F、J 会拿到固定日期。之前以 D/S 入境的，停留期到项目结束日期和 EAD 到期日两者中较晚的那个，最长到 2026 年 9 月 15 日起算四年；之后的延期要找 USCIS，DSO 改 I-20 不算。',
+      i94: '你的 I-94 在回美国那天仍然有效吗？', i94Help: '学生如果 I-94 写的是 D/S，只要一直保持身份、I-20 或 DS-2019 有效就选“是”。2026 年用固定日期取代 D/S 的新规已在 11 月 16 日被法院撤销。',
       form: '你的 I-20 或 DS-2019 有效并且有旅行签字吗？', sevis: '你的 SEVIS 记录是 active 吗？', sevisOpts: [['yes', '是'], ['no', '被 terminated 了'], ['unsure', '不确定']],
       newVisa: '这趟会在境外申请新的美国签证吗？',
       prior: '上次入境美国以后，你申请过美国签证吗？现在还在审理（比如 221(g)）或者被拒了？', priorHelp: '已经签发并拿到手的不算。',
@@ -82,7 +82,7 @@ const L = zh
       dest: 'Where are you going?', destGroups: { contiguous: 'Next to the U.S.', island: 'Adjacent islands (CBP list)', other: 'Other' },
       other: 'Will this trip include any other country?', otherOpts: [['no', 'No'], ['transit', 'Only a connecting flight'], ['yes', 'Yes']],
       days: 'How many days will you be outside the U.S. in total?', daysHelp: 'Count from the day you leave to the day you come back.',
-      i94: 'Will your I-94 still be valid on the day you return?', i94Help: 'New F and J admissions since September 15, 2026 get a fixed date. If your I-94 says D/S from before then, your stay ends at the later of your program end date or EAD expiry, capped at four years from September 15, 2026. A DSO update to your I-20 no longer extends it; that now takes a USCIS extension of stay.',
+      i94: 'Will your I-94 still be valid on the day you return?', i94Help: 'If your I-94 says D/S, choose Yes as long as you keep your status and your I-20 or DS-2019 is current. The 2026 rule that replaced D/S with fixed dates was vacated by a court on November 16, 2026.',
       form: 'Is your I-20 or DS-2019 current and signed for travel?', sevis: 'Is your SEVIS record active?', sevisOpts: [['yes', 'Yes'], ['no', 'No, terminated'], ['unsure', 'Not sure']],
       newVisa: 'Will you apply for a new U.S. visa during this trip?',
       prior: 'Since your last U.S. entry, did you apply for a U.S. visa that is still pending (for example 221(g)) or was refused?', priorHelp: 'A visa that was issued and is in your hands does not count.',
@@ -99,6 +99,7 @@ const YN: [string, string][] = [['yes', L.yes], ['no', L.no]];
 ---
 <div class="grid-2 checker-wrap">
   <form class="checker card" id="avr-form" novalidate>
+    <p class="field-error" id="avr-link-note" role="status" hidden>{zh ? '这个分享链接不完整或有错，已经填好能识别的部分。请检查一遍再点“查看结果”。' : 'This shared link was incomplete or had invalid answers. We filled in what we could; check the form, then press See my result.'}</p>
     <p class="step-title">{L.s1}</p>
     <fieldset>
       <label class="q" for="nationality">{L.nat}</label>
@@ -171,7 +172,8 @@ const YN: [string, string][] = [['yes', L.yes], ['no', L.no]];
     <fieldset>
       <label class="q" for="tripDays">{L.days}</label>
       <p class="help" id="days-help">{L.daysHelp}</p>
-      <input id="tripDays" name="tripDays" type="number" inputmode="numeric" min="1" max="365" value="5" aria-describedby="days-help" />
+      <input id="tripDays" name="tripDays" type="number" inputmode="numeric" min="1" max="365" step="1" required value="5" aria-describedby="days-help days-error" />
+      <p class="field-error" id="days-error" role="alert" hidden>{zh ? '请输入 1 到 365 之间的整数天数。' : 'Enter a whole number of days from 1 to 365.'}</p>
     </fieldset>
 
     <p class="step-title">{L.s4}</p>
@@ -224,14 +226,14 @@ const YN: [string, string][] = [['yes', L.yes], ['no', L.no]];
     </div>
   </form>
 
-  <section class="result" aria-live="polite" id="avr-result" tabindex="-1">
+  <section class="result" id="avr-result" tabindex="-1">
     <div class="card empty" id="avr-empty">
       <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9fb3c8" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h11"/><circle cx="19" cy="17" r="3"/></svg>
       <strong>{L.emptyTitle}</strong>
       <p class="small">{L.emptyBody}</p>
     </div>
     <div class="card" id="avr-output" hidden>
-      <div class="verdict" id="avr-verdict"><h2></h2></div>
+      <div class="verdict" id="avr-verdict"><h2 aria-live="polite"></h2></div>
       <ul class="reasons" id="avr-reasons"></ul>
       <div id="avr-dest" hidden>
         <h3>{L.destTitle}</h3>
@@ -246,6 +248,7 @@ const YN: [string, string][] = [['yes', L.yes], ['no', L.no]];
         <button class="btn secondary" type="button" id="avr-copy" data-done={L.copied}>{L.copy}</button>
         <button class="btn secondary" type="button" onclick="window.print()">{L.print}</button>
       </div>
+      <input id="avr-link" class="link-field" type="text" readonly hidden aria-label={zh ? '结果链接，可手动复制' : 'Result link, copy it by hand'} />
       <p class="small muted">{zh ? '这是根据官方规定的自查结果，不是法律意见，也不保证入境。出行前请和 DSO、雇主的移民律师确认。' : 'This is a self-check against the official rules, not legal advice and not a promise of admission. Confirm with your DSO or your employer’s immigration attorney before you travel.'}</p>
       <p class="small"><a href={href(lang, '/rules/')}>{L.readMore}</a></p>
       <FollowBox lang={lang} />
@@ -294,7 +297,7 @@ const YN: [string, string][] = [['yes', L.yes], ['no', L.no]];
       .map((id) => {
         const s = data.sources[id];
         const when = s.verified ? `${data.ui.verified} ${s.verified}` : data.ui.notVerified;
-        return `<a href="${s.url}" target="_blank" rel="noopener">${esc(s.title)}</a> (${when})`;
+        return `<a href="${s.url}" target="_blank" rel="noopener" title="${esc(s.title)}">${esc(s.short)}</a> (${when})`;
       })
       .join('; ');
   }
@@ -311,10 +314,13 @@ const YN: [string, string][] = [['yes', L.yes], ['no', L.no]];
     vEl.querySelectorAll('.trip-line').forEach((n) => n.remove());
     vEl.dataset.verdict = r.verdict;
     if (scroll) track('Verdict', { verdict: r.verdict });
-    const order = { fail: 0, check: 1, info: 2, ok: 3 } as const;
-    const reasons = r.reasons.slice().sort((a, b) => order[a.effect] - order[b.effect]);
+    const order = { fail: 0, check: 1, ok: 2, info: 3 } as const;
+    const reasons = r.reasons
+      .filter((x) => r.verdict !== 'not_eligible' || x.effect !== 'ok')
+      .slice()
+      .sort((a, b) => order[a.effect] - order[b.effect]);
     document.getElementById('avr-reasons')!.innerHTML = reasons
-      .map((x) => `<li class="${x.effect}" data-reason="${x.id}"><span class="tag ${x.effect}">${esc(data.ui.effect[x.effect])}</span>${esc(zh ? x.zh : x.en)}<div class="cite">${data.ui.sources}: ${cite(x.sources)}</div></li>`)
+      .map((x) => `<li class="${x.effect}" data-reason="${x.id}"><span class="tag ${x.effect}">${esc(data.ui.effect[x.effect])}</span>${esc(zh ? x.zh : x.en)}<div class="cite">${data.ui.sources}${zh ? '：' : ': '}${cite(x.sources)}</div></li>`)
       .join('');
 
     const dest = data.destEntry[input.destination];
@@ -323,18 +329,28 @@ const YN: [string, string][] = [['yes', L.yes], ['no', L.no]];
       destWrap.hidden = false;
       const entry = destinationEntry({ status: dest.status, expired_us_visa_ok: dest.expiredOk }, input.visaStamp);
       const msg = ENTRY_TEXT[entry];
+      const entryTag: Record<string, string> = zh
+        ? { ok: '可以入境', ok_if_conditions: '满足条件可入境', needs_visa: '需要先办该国签证', check: '无法核实' }
+        : { ok: 'Entry allowed', ok_if_conditions: 'Entry if conditions met', needs_visa: 'Needs that country’s visa', check: 'Unverified' };
       const tone = entry === 'needs_visa' ? 'fail' : entry === 'check' ? 'check' : 'ok';
       if (entry === 'needs_visa' || entry === 'check') {
         const line = document.createElement('p');
         line.className = 'trip-line';
         line.dataset.tripWarning = entry;
         line.textContent = entry === 'needs_visa'
-          ? (zh ? `但是去程：以你美签现在的状态，进入${dest.name}大概率需要先办该国签证。见下方。` : `But getting there: with your U.S. visa in this state, you likely need a visa for ${dest.name} first. See below.`)
+          ? (zh ? `但是去程：以你美签现在的状态，去${dest.name}得先办${dest.name}签证。见下方。` : `But getting there: with your U.S. visa in this state, you likely need a visa for ${dest.name} first. See below.`)
           : (zh ? `去程：能否进入${dest.name}无法核实，请向使馆确认。见下方。` : `Getting there: entry to ${dest.name} is unverified, check the embassy. See below.`);
         vEl.appendChild(line);
       }
+      // A return that works does not help if the trip out cannot happen: never show green then.
+      if (entry === 'needs_visa' && r.verdict === 'eligible') {
+        vEl.className = 'verdict v-check';
+        vEl.querySelector('h2')!.textContent = zh
+          ? `回美国大概率没问题，但去${dest.name}要先办签证`
+          : `Coming back likely works, but you need a visa for ${dest.name} first`;
+      }
       document.getElementById('avr-dest-body')!.innerHTML =
-        `<p data-entry="${entry}"><span class="tag ${tone}">${esc(data.ui.countryStatus[dest.status])}</span><strong>${esc(zh ? msg.zh : msg.en)}</strong></p><p class="small">${esc(dest.text)} <a href="${data.countryBase}${dest.slug}/">${esc(dest.name)}</a> <span class="muted">(${data.ui.verified} ${dest.verified})</span></p>`;
+        `<p data-entry="${entry}"><span class="tag ${tone}">${esc(entryTag[entry])}</span><strong>${esc(zh ? msg.zh : msg.en)}</strong></p><p class="small">${esc(dest.text)} <a href="${data.countryBase}${dest.slug}/">${esc(dest.name)}</a> <span class="muted">(${data.ui.verified} ${dest.verified})</span></p>`;
     } else destWrap.hidden = true;
 
     const listWrap = document.getElementById('avr-checklist-wrap')!;
@@ -348,34 +364,55 @@ const YN: [string, string][] = [['yes', L.yes], ['no', L.no]];
     const params = new URLSearchParams();
     for (const f of FIELDS) params.set(f, String((input as unknown as Record<string, unknown>)[f] ?? ''));
     history.replaceState(null, '', `#${params.toString()}`);
-    if (scroll && window.matchMedia('(max-width: 899px)').matches) {
-      document.getElementById('avr-result')!.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const box = document.getElementById('avr-result')!;
+    const top = box.getBoundingClientRect().top;
+    if (scroll && (top < 0 || top > window.innerHeight * 0.6)) {
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     document.getElementById('avr-result')!.focus({ preventScroll: true });
   }
 
-  function restore() {
-    if (location.hash.length < 2) return false;
+  /** Returns 'full' when every answer in the link was valid, 'partial' when some were, 'none' otherwise. */
+  function restore(): 'full' | 'partial' | 'none' {
+    if (location.hash.length < 2) return 'none';
     const params = new URLSearchParams(location.hash.slice(1));
-    let any = false;
+    let applied = 0;
     for (const f of FIELDS) {
       const v = params.get(f);
       if (v == null) continue;
       const el = form.elements.namedItem(f);
       if (el instanceof RadioNodeList) {
         const radio = Array.from(el).find((r) => (r as HTMLInputElement).value === v) as HTMLInputElement | undefined;
-        if (radio) { radio.checked = true; any = true; }
-      } else if (el instanceof HTMLSelectElement || el instanceof HTMLInputElement) {
-        if (el instanceof HTMLSelectElement && !Array.from(el.options).some((o) => o.value === v)) continue;
+        if (radio) { radio.checked = true; applied++; }
+      } else if (el instanceof HTMLSelectElement) {
+        if (Array.from(el.options).some((o) => o.value === v)) { el.value = v; applied++; }
+      } else if (el instanceof HTMLInputElement) {
         el.value = v;
-        any = true;
+        if (el.checkValidity()) applied++;
       }
     }
-    return any;
+    if (applied === FIELDS.length) return 'full';
+    return applied > 0 ? 'partial' : 'none';
   }
 
-  form.addEventListener('change', sync);
-  form.addEventListener('submit', (e) => { e.preventDefault(); render(true); });
+  // Keep a shown result in step with the answers, so a stale verdict never stays on screen.
+  form.addEventListener('change', () => {
+    sync();
+    if (!document.getElementById('avr-output')!.hidden && form.checkValidity()) render(false);
+  });
+  const days = document.getElementById('tripDays') as HTMLInputElement;
+  const daysOk = () => {
+    const ok = days.checkValidity();
+    document.getElementById('days-error')!.hidden = ok;
+    days.setAttribute('aria-invalid', String(!ok));
+    return ok;
+  };
+  days.addEventListener('input', daysOk);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!daysOk()) { days.focus(); return; }
+    render(true);
+  });
   form.addEventListener('reset', () => {
     setTimeout(() => {
       sync();
@@ -392,7 +429,19 @@ const YN: [string, string][] = [['yes', L.yes], ['no', L.no]];
       const old = btn.textContent;
       btn.textContent = btn.dataset.done!;
       setTimeout(() => (btn.textContent = old), 2000);
-    } catch { /* clipboard blocked; the URL bar still has the link */ }
+    } catch {
+      const f = document.getElementById('avr-link') as HTMLInputElement;
+      f.value = location.href;
+      f.hidden = false;
+      f.select();
+    }
   });
-  if (restore()) { sync(); render(false); track('Shared Open'); } else sync();
+  const restored = restore();
+  sync();
+  if (restored === 'full') { render(false); track('Shared Open'); }
+  else if (restored === 'partial') {
+    const n = document.getElementById('avr-link-note')!;
+    n.hidden = false;
+    daysOk();
+  }
 </script>
