@@ -39,7 +39,7 @@ const es: InfoCopy = {
     body: [
       'El verificador funciona por completo en su navegador. Su nacionalidad, su estatus y los detalles de su viaje nunca se envían a un servidor. No hay cuentas ni base de datos.',
       'El enlace para compartir guarda sus respuestas después del # en la URL. Los navegadores no envían esa parte a los servidores, pero cualquier persona a quien le mande el enlace puede leer las respuestas.',
-      'El sitio está alojado en Vercel, que guarda registros básicos de acceso como cualquier otro proveedor. Si se activa el análisis de uso, se usa Plausible, que no emplea cookies y registra unos pocos eventos anónimos: qué tipo de resultado se mostró, si se copió o abrió un enlace de resultado y si se hizo clic en un enlace de seguimiento o patrocinado. Sus respuestas no se registran. Si se agrega publicidad, esta página lo dirá.',
+      'El sitio está alojado en Cloudflare Pages, que guarda registros básicos de acceso como cualquier otro proveedor. Si se activa el análisis de uso, se usa Plausible, que no emplea cookies y registra unos pocos eventos anónimos: qué tipo de resultado se mostró, si se copió o abrió un enlace de resultado y si se hizo clic en un enlace de seguimiento o patrocinado. Sus respuestas no se registran. Si se agrega publicidad, esta página lo dirá.',
     ],
   },
 };

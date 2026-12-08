@@ -39,7 +39,7 @@ const fr: InfoCopy = {
     body: [
       'Le vérificateur fonctionne entièrement dans votre navigateur. Votre nationalité, votre statut et les détails de votre voyage ne sont jamais envoyés à un serveur. Il n’y a ni compte ni base de données.',
       'Le lien de partage conserve vos réponses après le # dans l’URL. Les navigateurs n’envoient pas cette partie aux serveurs, mais toute personne à qui vous transmettez le lien peut lire les réponses.',
-      'Le site est hébergé sur Vercel, qui conserve des journaux d’accès de base comme tout hébergeur. Si l’analyse d’audience est activée, il s’agit de Plausible, sans cookies, qui enregistre quelques événements anonymes : le type de verdict affiché, un lien de résultat copié ou ouvert, et un clic sur un lien de suivi ou sponsorisé. Vos réponses ne sont pas enregistrées. Si des publicités sont ajoutées, cette page le précisera.',
+      'Le site est hébergé sur Cloudflare Pages, qui conserve des journaux d’accès de base comme tout hébergeur. Si l’analyse d’audience est activée, il s’agit de Plausible, sans cookies, qui enregistre quelques événements anonymes : le type de verdict affiché, un lien de résultat copié ou ouvert, et un clic sur un lien de suivi ou sponsorisé. Vos réponses ne sont pas enregistrées. Si des publicités sont ajoutées, cette page le précisera.',
     ],
   },
 };

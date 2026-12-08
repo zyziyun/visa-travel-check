@@ -43,7 +43,7 @@ const en = {
     body: [
       'The checker runs entirely in your browser. Your nationality, status and trip details are never sent to a server. There are no accounts and no database.',
       'The share link keeps your answers after the # in the URL. Browsers do not send that part to servers, but anyone you send the link to can read the answers.',
-      'The site is hosted on Vercel, which keeps basic access logs like any host. If analytics is switched on, it is cookie-free Plausible and records a few anonymous events: which kind of verdict was shown, a result link copied or opened, and a follow or sponsored link click. Your answers are not recorded. If ads are added, this page will say so.',
+      'The site is hosted on Cloudflare Pages, which keeps basic access logs like any host. If analytics is switched on, it is cookie-free Plausible and records a few anonymous events: which kind of verdict was shown, a result link copied or opened, and a follow or sponsored link click. Your answers are not recorded. If ads are added, this page will say so.',
     ],
   },
 };
