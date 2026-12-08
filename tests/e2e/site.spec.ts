@@ -330,3 +330,13 @@ test('the French checker answers in French', async ({ page }) => {
   const text = await page.locator('#avr-output').innerText();
   expect(text).not.toMatch(/\b(Your|You can|Entry allowed|Coming back)\b/);
 });
+
+test('country tables in every language fit the screen without sideways scroll', async ({ page }) => {
+  for (const lang of ['', 'zh/', 'fr/', 'es/']) {
+    await page.goto(`/${lang}countries/`);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    expect(over, lang || 'en').toBeLessThanOrEqual(0);
+    const wrap = await page.evaluate(() => { const w = document.querySelector('.table-wrap')!; return w.scrollWidth - w.clientWidth; });
+    expect(wrap, `${lang || 'en'} table`).toBeLessThanOrEqual(1);
+  }
+});
