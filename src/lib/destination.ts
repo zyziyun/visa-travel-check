@@ -55,7 +55,7 @@ export const entryTag = (e: EntryResult, name: { en: string; zh: string }) =>
   ({
     ok: { en: 'Entry allowed', zh: '可以入境' },
     ok_if_conditions: { en: 'Entry if conditions met', zh: '满足条件可入境' },
-    needs_visa: { en: `Needs a ${name.en} visa`, zh: `需要先办${name.zh}签证` },
+    needs_visa: { en: `Needs a visa for ${name.en}`, zh: `需要先办${name.zh}签证` },
     check: { en: 'Unverified', zh: '无法核实' },
   })[e];
 
