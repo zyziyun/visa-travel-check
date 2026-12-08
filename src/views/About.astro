@@ -1,4 +1,5 @@
 ---
+import { PAYPAL, isPlaceholder } from '../config/site';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
 import type { Lang } from '../i18n/ui';
@@ -36,5 +37,8 @@ const zh = lang === 'zh';
       <p>It is not legal advice and it cannot promise admission. CBP officers decide at the border. Confirm with your DSO, your employer's immigration attorney, or the embassy before you travel.</p>
       <p>Found a mistake? Open an issue on <a href={`${SITE.repo}/issues`} rel="noopener">GitHub</a> with the official source.</p>
     </>
+  )}
+  {PAYPAL.enabled && !isPlaceholder(PAYPAL.url) && (
+    <p><a class="btn secondary" href={PAYPAL.url} rel="noopener" target="_blank">{zh ? '觉得有用，请我喝杯咖啡' : 'Found it useful? Buy me a coffee'}</a></p>
   )}
 </Base>

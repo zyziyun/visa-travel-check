@@ -40,6 +40,12 @@ export const ANALYTICS = {
   scriptSrc: 'https://plausible.io/js/script.tagged-events.js',
 };
 
+// Optional tip link. Renders on the About page only when enabled with a real PayPal.me handle.
+export const PAYPAL = {
+  enabled: false,
+  url: 'https://www.paypal.com/paypalme/XXXX',
+};
+
 // The owner's own channels. Each link renders only when it is filled in.
 export const SOCIAL = {
   xiaohongshu: '',
