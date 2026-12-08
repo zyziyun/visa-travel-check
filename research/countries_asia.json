@@ -60,7 +60,7 @@
     "authorization": {
       "name": "Malaysia Digital Arrival Card (MDAC)",
       "url": "https://imigresen-online.imi.gov.my/mdac/main",
-      "fee": "Not stated on the pages read"
+      "fee": "Not stated on the official site"
     },
     "expired_us_visa_ok": null,
     "source_url": "https://www.imi.gov.my/wp-content/uploads/2022/01/21OKT_FAQs-MYS-CHINA_LULUS.pdf",
@@ -78,7 +78,7 @@
     "region": "Asia",
     "status": "not_unlocked",
     "us_visa_types": "None.",
-    "conditions_en": "PRC ordinary passport holders need a Vietnamese visa. The simplest option is Vietnam's e-visa, open to citizens of all countries and territories, valid for up to 90 days with single or multiple entry, applied for online and used at the international border gates the government lists. Holding a US visa does not change this. The Chinese consulate in Ho Chi Minh City warns that using a tourist visa for business or work has led to fines by Vietnamese immigration authorities.",
+    "conditions_en": "PRC ordinary passport holders need a Vietnamese visa. The simplest option is Vietnam's e-visa, open to citizens of all countries and territories, valid for up to 90 days with single or multiple entry, applied for online and used at the international border gates the government lists. Holding a U.S. visa does not change this. The Chinese consulate in Ho Chi Minh City warns that using a tourist visa for business or work has led to fines by Vietnamese immigration authorities.",
     "conditions_zh": "中国普通护照持有人赴越南须办理越南签证。最简便的是越南电子签证，向所有国家和地区公民开放，有效期最长90天，可单次或多次入境，在线申请，须经政府指定的国际口岸入出境。持有美国签证不改变这一要求。中国驻胡志明市总领馆提醒，持旅游签证从事经贸活动、签证类型与实际目的不符的，曾被越南出入境管理部门处罚。",
     "max_stay": "Up to 90 days on the e-visa",
     "authorization": {
@@ -102,7 +102,7 @@
     "region": "Asia",
     "status": "not_unlocked",
     "us_visa_types": "None.",
-    "conditions_en": "PRC ordinary passport holders need a visa for Indonesia; China is not on Indonesia's visa-free list. For tourism or transit, Chinese travelers can use the B1 visa on arrival, also available online as the e-VOA, which costs IDR 500,000, allows a single entry and 30 days from arrival, and can be extended once for another 30 days. Business, work or study need the matching visa. Since October 2025, all international airports and seaports use the All Indonesia online arrival declaration, filled in from 3 days before arrival. Holding a US visa does not change this.",
+    "conditions_en": "PRC ordinary passport holders need a visa for Indonesia; China is not on Indonesia's visa-free list. For tourism or transit, Chinese travelers can use the B1 visa on arrival, also available online as the e-VOA, which costs IDR 500,000, allows a single entry and 30 days from arrival, and can be extended once for another 30 days. Business, work or study need the matching visa. Since October 2025, all international airports and seaports use the All Indonesia online arrival declaration, filled in from 3 days before arrival. Holding a U.S. visa does not change this.",
     "conditions_zh": "中国普通护照持有人赴印度尼西亚需办理签证，中国不在印尼免签国家名单内。以旅游或转机为目的，可办理 B1 落地签，也可在线申请电子落地签（e-VOA），费用50万印尼盾，单次入境，自入境之日起停留30天，可延期一次再停留30天。商务、工作、留学须办理相应类别签证。自2025年10月起，印尼所有国际机场和港口实行 All Indonesia 在线入境申报，可在抵达前3天内填写。持有美国签证不改变这一要求。",
     "max_stay": "30 days, extendable once by 30 days",
     "authorization": {
@@ -126,14 +126,14 @@
     "region": "Asia",
     "status": "not_unlocked",
     "us_visa_types": "None.",
-    "conditions_en": "Cambodia ran a trial that let PRC passport holders enter visa-free for up to 14 days per visit from 15 June to 15 October 2026. We found no official notice that the trial was extended, so after 15 October 2026 Chinese travelers should expect to need a visa again: from a Cambodian embassy or consulate, as an e-visa online, or as a visa on arrival. Holding a US visa does not change this. All travelers also fill in the Cambodia e-Arrival card within 7 days before arrival or on arrival. Unverified, check embassy before you fly, because a new visa-free policy may be announced.",
+    "conditions_en": "Cambodia ran a trial that let PRC passport holders enter visa-free for up to 14 days per visit from 15 June to 15 October 2026. We found no official notice that the trial was extended, so after 15 October 2026 Chinese travelers should expect to need a visa again: from a Cambodian embassy or consulate, as an e-visa online, or as a visa on arrival. Holding a U.S. visa does not change this. All travelers also fill in the Cambodia e-Arrival card within 7 days before arrival or on arrival. Unverified, check embassy before you fly, because a new visa-free policy may be announced.",
     "conditions_zh": "柬埔寨曾于2026年6月15日至10月15日试行对中国护照持有人免签，单次停留不超过14天。我们没有找到该试行已延期的官方通知，因此2026年10月15日之后赴柬，中国公民预计须重新办理签证：可在柬埔寨驻外使领馆办理、在线办理电子签证，或入境时办理落地签证。持有美国签证不改变这一要求。所有旅客还须在入境前7天内或抵达时填写柬埔寨电子入境卡（e-Arrival）。无法核实，出发前请向使馆确认，柬方可能另行公布新的免签政策。",
     "max_stay": null,
-    "max_stay_note": "Stay length depends on the visa issued; the official e-visa site was behind a bot check and its stay and fee details were not read.",
+    "max_stay_note": "Stay length depends on the visa issued. Check the official e-visa site before you travel.",
     "authorization": {
       "name": "Cambodia e-visa or visa on arrival, plus e-Arrival card",
       "url": "https://www.evisa.gov.kh/",
-      "fee": "Not confirmed, official site behind a bot check"
+      "fee": "Not confirmed. Check the official e-visa site."
     },
     "expired_us_visa_ok": null,
     "source_url": "https://kh.china-embassy.gov.cn/lsfws/lingshifuwu/202609/t20260926_12031577.htm",
@@ -146,12 +146,12 @@
   },
   {
     "country": "Taiwan",
-    "nameZh": "台湾",
+    "nameZh": "中国台湾",
     "slug": "taiwan",
     "region": "Asia",
     "status": "not_unlocked",
-    "us_visa_types": "None. A US visa does not replace the entry permit. Mainland residents studying in the US can apply for the permit on their own, and a valid US re-entry visa is one of the required documents.",
-    "conditions_en": "PRC passport holders cannot enter Taiwan visa-free and need an Entry Permit issued by Taiwan's National Immigration Agency. Mainland residents who are studying abroad, hold foreign permanent residence, hold family-based residence with savings worth at least NT$100,000, or have worked abroad for over a year can apply online for a tourism permit without joining a tour group. Students must upload a valid student ID or an enrollment certificate from the last 3 months plus a re-entry visa for their country of study. Each stay is up to 15 days, with no more than 120 days of tourism a year, and processing takes about 5 working days. Holding a US visa alone, without study or residence abroad, does not qualify.",
+    "us_visa_types": "None. A U.S. visa does not replace the entry permit. Mainland residents studying in the U.S. can apply for the permit on their own, and a valid U.S. re-entry visa is one of the required documents.",
+    "conditions_en": "PRC passport holders cannot enter Taiwan visa-free and need an Entry Permit issued by Taiwan's National Immigration Agency. Mainland residents who are studying abroad, hold foreign permanent residence, hold family-based residence with savings worth at least NT$100,000, or have worked abroad for over a year can apply online for a tourism permit without joining a tour group. Students must upload a valid student ID or an enrollment certificate from the last 3 months plus a re-entry visa for their country of study. Each stay is up to 15 days, with no more than 120 days of tourism a year, and processing takes about 5 working days. Holding a U.S. visa alone, without study or residence abroad, does not qualify.",
     "conditions_zh": "中国大陆护照持有人不能免签入境台湾，须向台湾移民署申请入出境许可证（即入台证）。赴国外留学、在国外取得永久居留权、取得依亲居留权且有等值新台币10万元以上存款，或在国外居住一年以上并有工作证明的大陆居民，可在线申请来台观光的入出境许可证，无需跟团。留学生须上传有效学生证或最近三个月内开立的在学证明，以及留学国家的再入国签证。每次停留不超过15天，每年在台观光累计不超过120天，审核约需5个工作日。仅持有美国签证而无海外留学或居留身份的，不符合申请条件。",
     "max_stay": "15 days",
     "authorization": {

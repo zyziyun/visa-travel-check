@@ -1,14 +1,13 @@
-// TODO translate: copied from English as a placeholder.
 import type { FollowCopy } from '../../pages/follow';
 
 const es: FollowCopy = {
-  label: 'Rule change alerts',
-  title: 'Hear when a rule changes',
-  body: 'Every time an official rule or list changes, it goes into the change log with a new verified date. No sign-up; follow it by RSS.',
-  changeLog: 'Change log',
+  label: 'Alertas de cambios en las reglas',
+  title: 'Entérese cuando cambie una regla',
+  body: 'Cada vez que cambia una regla o lista oficial, se anota en el registro de cambios con una nueva fecha de verificación. No hay que registrarse. Puede seguirlo por RSS.',
+  changeLog: 'Registro de cambios',
   xiaohongshu: 'Xiaohongshu',
-  qrAlt: 'WeChat group QR code',
-  qrCaption: 'Scan to join the WeChat group for updates',
+  qrAlt: 'Código QR del grupo de WeChat',
+  qrCaption: 'Escanee para unirse al grupo de WeChat y recibir novedades',
 };
 
 export default es;

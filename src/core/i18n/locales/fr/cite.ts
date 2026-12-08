@@ -1,9 +1,8 @@
-// TODO translate: copied from English as a placeholder.
 import type { CiteCopy } from '../../cite';
 
 const fr: CiteCopy = {
-  all: (d: string) => `All sources on this page were last read on ${d}.`,
-  range: (a: string, b: string) => `Sources on this page were last read between ${a} and ${b}.`,
+  all: (d: string) => `Toutes les sources de cette page ont été consultées pour la dernière fois le ${d}.`,
+  range: (a: string, b: string) => `Les sources de cette page ont été consultées entre le ${a} et le ${b}.`,
 };
 
 export default fr;

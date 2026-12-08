@@ -38,8 +38,8 @@ export const ENTRY_TEXT: Record<EntryResult, { en: string; zh: string }> = {
     zh: '满足这里列出的条件，你的美签可以帮你入境。',
   },
   needs_visa: {
-    en: 'With your U.S. visa in this state, you need a visa for {name} to get in.',
-    zh: '以你美签现在的状态，得先办{name}签证才能入境。',
+    en: 'With your U.S. visa in this state, you need a visa or entry permit for {name} to get in.',
+    zh: '以你美签现在的状态，得先办好{name}的签证或入境许可才能入境。',
   },
   check: {
     en: 'Unverified, check embassy. Official sources do not say whether this works.',
@@ -71,7 +71,7 @@ export const entryTag = (e: EntryResult, name: Name) =>
     {
       ok: { en: 'Entry allowed', zh: '可以入境' },
       ok_if_conditions: { en: 'Entry if conditions met', zh: '满足条件可入境' },
-      needs_visa: { en: 'Needs a visa for {name}', zh: '需要先办{name}签证' },
+      needs_visa: { en: 'Needs a visa or permit for {name}', zh: '需要先办{name}的签证或入境许可' },
       check: { en: 'Unverified', zh: '无法核实' },
     }[e],
     name,
@@ -89,7 +89,7 @@ export function presentVerdict(
   if (verdict === 'eligible' && entry === 'needs_visa') {
     return {
       cls: 'check',
-      text: fill({ en: 'Coming back likely works, but you need a visa for {name} first', zh: '回美国大概率没问题，但去{name}要先办签证' }, name),
+      text: fill({ en: 'Coming back likely works, but you need a visa or entry permit for {name} first', zh: '回美国大概率没问题，但去{name}要先办签证或入境许可' }, name),
     };
   }
   return { cls: verdict };
@@ -106,6 +106,8 @@ export interface DestEntry {
   verified: string;
   sourceUrl: string;
   sourceName: string;
+  applyUrl?: string;
+  timesUrl?: string;
 }
 
 const today = () => new Date().toISOString().slice(0, 10);

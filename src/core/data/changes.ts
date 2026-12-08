@@ -5,9 +5,31 @@ export interface Change {
   en: string;
   zh: string;
   sources: string[];
+  /** Country pages whose row changed; each page carries its own official source. */
+  countries?: string[];
 }
 
-export const CHANGES: Change[] = [
+const ENTRIES: Change[] = [
+  {
+    date: '2026-12-08',
+    en: 'Added 18 destinations, so the country table now covers 69. Each new row cites an official source and its date.',
+    zh: '新增 18 个目的地，国家表现在共 69 个。每一行新数据都注明了官方来源和核实日期。',
+    sources: [],
+  },
+  {
+    date: '2026-12-01',
+    en: 'Brazil announced it will extend visa-free entry for Chinese passports to December 31, 2028. The table keeps the published end date of December 31, 2026 until the extension is in force.',
+    zh: '巴西宣布对中国护照的免签政策延长到 2028 年 12 月 31 日。延期正式生效前，国家表仍按已公布的 2026 年 12 月 31 日到期处理。',
+    sources: [],
+    countries: ['brazil'],
+  },
+  {
+    date: '2026-11-01',
+    en: 'Montenegro now requires a visa from Chinese passport holders, but a valid U.S. visa still gets you in for up to 30 days.',
+    zh: '黑山开始要求中国护照办签证，但持有效美签仍可免签入境，最多停留 30 天。',
+    sources: [],
+    countries: ['montenegro'],
+  },
   {
     date: '2026-12-08',
     en: 'This site now uses the State Department six-month passport list from 9 FAM instead of the older ICE list. Mainland China is still not on it; Hong Kong, Macau and Taiwan are.',
@@ -22,6 +44,13 @@ export const CHANGES: Change[] = [
   },
   {
     date: '2026-09-15',
+    en: 'Thailand ended its one-sided 60-day visa-free policy. Chinese passports still enter visa-free under the bilateral agreement, for up to 30 days per stay.',
+    zh: '泰国取消单方面 60 天免签。中国护照仍可按中泰互免协定免签入境，每次最多停留 30 天。',
+    sources: [],
+    countries: ['thailand'],
+  },
+  {
+    date: '2026-09-15',
     en: 'New F and J admissions get a fixed end date instead of D/S. Automatic revalidation itself was kept. A court vacated this rule on November 16, 2026.',
     zh: '新入境的 F、J 拿到固定截止日期，不再是 D/S。自动重新生效本身保留。这条新规已在 2026 年 11 月 16 日被法院撤销。',
     sources: ['fr_fixed_admission'],
@@ -31,6 +60,13 @@ export const CHANGES: Change[] = [
     en: 'Syria is no longer a state sponsor of terrorism. The ICE and CBP pages still list Syrian nationals as excluded, so the checker returns "check" for them.',
     zh: '叙利亚被移出支持恐怖主义国家名单。ICE 和 CBP 的页面仍然把叙利亚公民列为排除对象，所以自查结果对他们显示“需要确认”。',
     sources: ['fr_syria_rescission'],
+  },
+  {
+    date: '2026-05-11',
+    en: 'Brazil started visa-free entry for Chinese passports, up to 30 days in total per migratory year.',
+    zh: '巴西开始对中国护照免签，每个移民年度累计最多停留 30 天。',
+    sources: [],
+    countries: ['brazil'],
   },
   {
     date: '2026-01-01',
@@ -45,3 +81,6 @@ export const CHANGES: Change[] = [
     sources: ['fam_403_9'],
   },
 ];
+
+/** Newest first; entries on the same day keep their written order. */
+export const CHANGES: Change[] = [...ENTRIES].sort((a, b) => b.date.localeCompare(a.date));

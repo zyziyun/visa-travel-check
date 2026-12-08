@@ -48,6 +48,7 @@ const jsonLd = [
 ];
 ---
 <Base lang={lang} title={L.title} description={`${headline}${dot}${L.intro}`.slice(0, 158)} path={`/scenarios/${sc.slug}/`} jsonLd={jsonLd}>
+  <article class="prose">
   <p class="breadcrumbs"><a href={href(lang, '/scenarios/')}>{s.nav.scenarios}</a> / {L.h1}</p>
   <h1>{L.h1}</h1>
   <p class="lede">{L.intro}</p>
@@ -90,6 +91,7 @@ const jsonLd = [
   <VerifiedLine ids={citedIds} lang={lang} extra={country ? [country.verified_date] : []} />
   <p><a class="btn" href={`${href(lang, '/')}#${shareHash}`}>{P.myCase}</a></p>
   <p class="small muted">{P.footer}</p>
+  </article>
   <AdSlot slot="inArticle" />
   <Affiliate lang={lang} />
   <FollowBox lang={lang} />

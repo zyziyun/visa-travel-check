@@ -1,15 +1,14 @@
-// TODO translate: copied from English as a placeholder.
 import type { ScenarioCopy } from '../../pages/scenario';
 
 const es: ScenarioCopy = {
-  assumes: 'Assumes everything else is in order: valid I-94, valid passport, status maintained, no new visa application.',
-  gettingIn: (name: string) => `Getting in: ${name} with a Chinese passport`,
-  details: 'Source and details',
-  documents: 'Documents to carry',
-  steps: 'What to do',
-  faq: 'Common questions',
-  myCase: 'Change the answers to match my case',
-  footer: 'This is a self-check against the official rules, not legal advice and not a promise of admission.',
+  assumes: 'Supone que todo lo demás está en orden: I-94 vigente, pasaporte vigente, estatus mantenido y ninguna solicitud de nueva visa.',
+  gettingIn: (name: string) => `Cómo entrar: ${name} con pasaporte chino`,
+  details: 'Fuente y detalles',
+  documents: 'Documentos que debe llevar',
+  steps: 'Qué hacer',
+  faq: 'Preguntas frecuentes',
+  myCase: 'Cambiar las respuestas para que coincidan con mi caso',
+  footer: 'Esta es una autoevaluación basada en las reglas oficiales. No es asesoría legal ni garantiza su admisión.',
 };
 
 export default es;

@@ -6,6 +6,7 @@ const zh: InfoCopy = {
     description: '影响自动重新生效和美签免签国家的官方规则变化，每条附来源。',
     h1: '规则变更记录',
     lede: '只记官方来源里能查到的变化。用 RSS 订阅：',
+    seeCountry: '来源和完整条件见：',
   },
   scenarios: {
     title: '美签过期出行的常见情况',

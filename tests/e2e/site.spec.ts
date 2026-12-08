@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { DEFAULT_INPUT } from '../../src/core/logic/avr';
 
 /** Answers every question still open with the usual answer, then submits. The form never assumes these itself. */
-async function submit(page: Page, label = 'See my result') {
+async function submit(page: Page) {
   await page.evaluate((defaults) => {
     document.querySelectorAll<HTMLFieldSetElement>('fieldset[data-q]').forEach((fs) => {
       if (fs.hidden) return;
@@ -12,7 +12,7 @@ async function submit(page: Page, label = 'See my result') {
       if (r) r.checked = true;
     });
   }, DEFAULT_INPUT as unknown as Record<string, string>);
-  await page.getByRole('button', { name: label }).click();
+  await page.locator('#avr-form button[type="submit"]').click();
 }
 
 test.describe('checker', () => {
@@ -22,7 +22,7 @@ test.describe('checker', () => {
     await submit(page);
     const verdict = page.locator('#avr-verdict');
     await expect(verdict).toHaveAttribute('data-verdict', 'eligible');
-    await expect(verdict.locator('h2')).toContainText('you need a visa for Mexico first');
+    await expect(verdict.locator('h2')).toContainText('you need a visa or entry permit for Mexico first');
     await expect(page.locator('[data-entry="needs_visa"]')).toBeVisible();
     await expect(page.locator('#avr-checklist li').first()).toBeVisible();
     // Every reason shows a source, and the result says once when the sources were read.
@@ -151,15 +151,15 @@ test.describe('checker', () => {
     await page.goto('/zh/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
     await expect(page.getByRole('note').first()).toContainText('不构成法律意见');
-    await submit(page, '查看结果');
-    await expect(page.locator('#avr-verdict h2')).toHaveText('回美国大概率没问题，但去墨西哥要先办签证');
+    await submit(page);
+    await expect(page.locator('#avr-verdict h2')).toHaveText('回美国大概率没问题，但去墨西哥要先办签证或入境许可');
   });
 });
 
 test.describe('country table and pages', () => {
   test('every row has a source link and a verified date', async ({ page }) => {
     await page.goto('/countries/');
-    const rows = page.locator('#ctable tbody tr');
+    const rows = page.locator('#ctable tbody tr[data-status]');
     const n = await rows.count();
     expect(n).toBeGreaterThanOrEqual(40);
     for (let i = 0; i < n; i++) {
@@ -172,7 +172,7 @@ test.describe('country table and pages', () => {
   test('filters narrow the table and show an empty state', async ({ page }) => {
     await page.goto('/countries/');
     await page.fill('#q', 'argentina');
-    await expect(page.locator('#ctable tbody tr:visible')).toHaveCount(1);
+    await expect(page.locator('#ctable tbody tr[data-status]:visible')).toHaveCount(1);
     await page.fill('#q', 'zzzz');
     await expect(page.locator('#noresult')).toBeVisible();
   });
@@ -229,14 +229,14 @@ test('change log page, RSS feed and follow box under the verdict', async ({ requ
   expect(xml).toContain('<rss');
   expect(xml).toContain('fam.state.gov');
   await page.goto('/zh/changes/');
-  await expect(page.locator('ol.changes > li')).toHaveCount(6);
+  await expect(page.locator('ol.changes > li')).toHaveCount(11);
   await page.goto('/');
   await submit(page);
   await expect(page.locator('#avr-output .follow a[href="/changes.xml"]')).toBeVisible();
 });
 
 test('Chinese country pages have no long English runs outside quotes and notes', async ({ page }) => {
-  for (const slug of ['mexico', 'argentina', 'british-virgin-islands', 'japan']) {
+  for (const slug of ['mexico', 'argentina', 'british-virgin-islands', 'japan', 'thailand', 'egypt', 'taiwan', 'aruba']) {
     await page.goto(`/zh/countries/${slug}/`);
     const text = await page.locator('main .facts').innerText();
     expect(text, slug).not.toMatch(/[A-Za-z]+( [A-Za-z,.]+){6,}/);
@@ -287,4 +287,44 @@ test('a shared result draws no focus ring around the verdict', async ({ page }) 
   const h2 = page.locator('#avr-verdict h2');
   await expect(h2).toBeFocused();
   expect(await h2.evaluate((e) => getComputedStyle(e).outlineStyle + '|' + getComputedStyle(e).boxShadow)).toBe('none|none');
+});
+
+test('pasting a share link into an open tab shows that result', async ({ page }) => {
+  await page.goto('/');
+  await submit(page);
+  const hash = new URL(page.url()).hash;
+  await page.goto('/');
+  await expect(page.locator('#avr-output')).toBeHidden();
+  await page.evaluate((h) => { location.hash = h; }, hash);
+  await expect(page.locator('#avr-output')).toBeVisible();
+});
+
+test('French and Spanish pages are translated, with hreflang and a working switcher', async ({ page }) => {
+  for (const [lang, word] of [['fr', 'visa'], ['es', 'visa']] as const) {
+    await page.goto(`/${lang}/countries/mexico/`);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    const facts = await page.locator('main .facts').innerText();
+    expect(facts).toContain(word);
+    expect(facts, lang).not.toMatch(/\b(the|with|your|needs|entry allowed)\b/i);
+    for (const l of ['en', 'zh-CN', 'fr', 'es', 'x-default']) await expect(page.locator(`link[rel="alternate"][hreflang="${l}"]`)).toHaveCount(1);
+  }
+  await page.goto('/fr/');
+  await page.locator('.lang-menu summary').click();
+  await page.locator('.lang-menu a[data-lang="es"]').click();
+  await expect(page).toHaveURL(/\/es\/$/);
+  expect(await page.evaluate(() => localStorage.getItem('lang'))).toBe('es');
+});
+
+test('a channel link with ?lang=zh opens the Chinese site and remembers it', async ({ page }) => {
+  await page.goto('/?lang=zh');
+  await expect(page).toHaveURL(/\/zh\/$/);
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/zh\/$/);
+});
+
+test('the French checker answers in French', async ({ page }) => {
+  await page.goto('/fr/');
+  await submit(page);
+  const text = await page.locator('#avr-output').innerText();
+  expect(text).not.toMatch(/\b(Your|You can|Entry allowed|Coming back)\b/);
 });

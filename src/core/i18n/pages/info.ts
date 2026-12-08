@@ -10,6 +10,7 @@ const en = {
     description: 'Official rule changes that affect automatic revalidation and visa-free travel on a U.S. visa, each with its source.',
     h1: 'Rule change log',
     lede: 'Only changes we can see in an official source. Follow by RSS: ',
+    seeCountry: 'Source and full conditions: ',
   },
   scenarios: {
     title: 'Common expired-visa trip situations',

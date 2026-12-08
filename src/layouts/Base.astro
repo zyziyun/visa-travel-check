@@ -1,8 +1,9 @@
 ---
+import '@fontsource-variable/public-sans';
 import '../styles/global.css';
 import { existsSync } from 'node:fs';
 import { SITE, ANALYTICS } from '../config/site';
-import { cssVariables } from '../core/tokens';
+import { cssVariables, resolved } from '../core/tokens';
 import { t, href, LANGS, LANG_NAMES, LANG_TAGS, type Lang } from '../core/i18n/ui';
 
 interface Props {
@@ -44,7 +45,7 @@ const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) 
     <link rel="alternate" hreflang="x-default" href={urlFor('en')} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#113264" />
+    <meta name="theme-color" content={resolved().navy} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={s.siteName} />
     <meta property="og:title" content={fullTitle} />

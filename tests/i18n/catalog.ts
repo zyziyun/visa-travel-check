@@ -14,7 +14,7 @@ const literals = (block: string) => [...block.matchAll(/'((?:[^'\\]|\\.)*)'/g)].
 function enFields(file: string): string[] {
   const src = readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
   const out: string[] = [];
-  for (const m of src.matchAll(/\ben:\s*([\s\S]*?),?\n\s*zh:/g)) out.push(...literals(m[1]));
+  for (const m of src.matchAll(/\ben:\s*((?:'(?:[^'\\]|\\.)*'|[^';{}])*?),?\s*zh:/g)) out.push(...literals(m[1]));
   return out.filter((s) => /[A-Za-z]/.test(s));
 }
 
@@ -28,15 +28,15 @@ const strings = (v: unknown, out: string[] = []): string[] => {
 export function catalog() {
   const places = [...CONTIGUOUS, ...ADJACENT_ISLANDS, CUBA, OTHER_DESTINATION, ...US_TERRITORIES].map((p) => p.en);
   const engine = [...enFields('src/core/logic/avr.ts'), ...enFields('src/core/logic/checklist.ts'), ...enFields('src/core/logic/destination.ts'), ...places];
-  const rows = raw as { country: string; conditions_en: string; max_stay: string | null; us_visa_types: string | null; max_stay_note?: string }[];
+  const rows = raw as { country: string; conditions_en: string; max_stay: string | null; us_visa_types: string | null; max_stay_note?: string; authorization: { name: string; fee: string | null } | null }[];
   const site = [
     ...SCENARIOS.flatMap((s) => strings(s.en)),
-    ...rows.flatMap((c) => [c.country, c.conditions_en, c.max_stay, c.us_visa_types, c.max_stay_note]),
+    ...rows.flatMap((c) => [c.country, c.conditions_en, c.max_stay, c.us_visa_types, c.max_stay_note, c.authorization?.name, c.authorization?.fee]),
     LAPSE_EN,
     ...Object.keys(REGION_ZH),
     ...CHANGES.map((c) => c.en),
   ];
-  const clean = (a: (string | null | undefined)[]) => [...new Set(a.filter((s): s is string => !!s && /[A-Za-z]/.test(s)))];
+  const clean = (a: (string | null | undefined)[]) => [...new Set(a.filter((s): s is string => !!s && /[A-Za-z]/.test(s) && !/^([a-z0-9_]+|\{name\})$/.test(s)))];
   const e = clean(engine);
   return { engine: e, site: clean(site).filter((s) => !e.includes(s)) };
 }

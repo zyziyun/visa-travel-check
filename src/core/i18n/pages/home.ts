@@ -19,7 +19,7 @@ const en = {
   lede: 'Coming back from a short trip to Canada, Mexico or the Caribbean on an expired visa? Answer the questions below. Every answer points to the official rule it comes from.',
   islands: null as IslandsCopy | null,
   watchTitle: 'Rules that may change soon',
-  lapses: (date: string) => `: the U.S. visa entry rule is set to lapse on ${date}. Check with the embassy for travel after that.`,
+  lapses: (date: string) => `: its current entry rule is set to lapse on ${date}. Check with the embassy for travel after that.`,
   dsNote: 'D/S on student I-94s: the 2026 rule that replaced D/S with fixed dates was vacated by a federal court on November 16, 2026. The government may appeal.',
   changeLog: 'Change log',
   situations: 'Common situations',

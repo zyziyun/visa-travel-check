@@ -75,6 +75,8 @@ const zh: CheckerCopy = {
   destNote: '自动重新生效只管你回美国。去程能不能入境，要看目的地自己的规定。',
   destOther: (d: string) => `我们只整理中国护照的入境规定。用其他护照的话，订票前请查${d}官方移民网站。`,
   nextTitle: '下一步',
+  applyLink: '官方签证申请页面',
+  timesLink: '当前审理时间',
   nextVisa: (d: string) => `订票前先办${d}签证。可以从我们引用的官方页面开始：`,
   nextCheck: (d: string) => `订票前请书面询问${d}使领馆。我们引用的官方页面：`,
   tripNeedsVisa: (d: string) => `但是去程：以你美签现在的状态，去${d}得先办${d}签证。见下方。`,

@@ -40,6 +40,7 @@ export const semantic = {
   'soft': 'var(--slate-2)',
   'hover': 'var(--slate-3)',
   'card': '#ffffff',
+  'on-accent': '#ffffff',
   'navy': 'var(--blue-12)',
   'accent': 'var(--blue-11)',
   'accent-dark': 'var(--blue-12)',
@@ -59,7 +60,7 @@ export const semantic = {
   'radius': '6px',
 } as const;
 
-export const font = "'Public Sans', 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif";
+export const font = "'Public Sans Variable', 'Public Sans', 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif";
 
 /** Resolves var(--x) references so native shells get plain values. */
 export function resolved(): Record<string, string> {

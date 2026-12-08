@@ -30,6 +30,9 @@ export interface Country {
   passport: 'CN';
   source_name_zh?: string;
   max_stay_note?: string | null;
+  /** Official page to apply for the destination's visa, and its processing times, when the row has them. */
+  apply_url?: string;
+  times_url?: string;
   max_stay_zh?: string | null;
   max_stay_note_zh?: string | null;
   us_visa_types_zh?: string | null;
@@ -51,7 +54,9 @@ export const lapse = (c: Country, now: string = today): Country =>
       }
     : c;
 
-const ZH = zhTerms as { max_stay: Record<string, string>; us_visa_types: Record<string, string>; max_stay_note?: Record<string, string> };
+const ZH = zhTerms as { max_stay: Record<string, string>; us_visa_types: Record<string, string>; max_stay_note?: Record<string, string>; authorization: Record<string, string> };
+/** Chinese for an authorization name or fee, keyed on the English. */
+export const authorizationZh = (en: string) => ZH.authorization[en] ?? en;
 const withZh = (c: Country): Country => ({
   ...c,
   max_stay_zh: c.max_stay ? ZH.max_stay[c.max_stay] ?? null : null,
@@ -94,6 +99,8 @@ export function destEntryFor(lang: Lang): Record<string, DestEntry> {
       text: pick(lang, c.conditions_en, c.conditions_zh),
       verified: c.verified_date,
       sourceUrl: c.source_url,
+      applyUrl: c.apply_url,
+      timesUrl: c.times_url,
       sourceName: lang === 'zh' && c.source_name_zh ? c.source_name_zh : c.source_name,
     };
   }

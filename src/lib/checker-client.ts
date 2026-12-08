@@ -147,8 +147,10 @@ export function initChecker(data: CheckerData) {
         vEl.appendChild(line);
       }
       dates.add(d.verified);
+      const links = [d.applyUrl && entry === 'needs_visa' ? `<a href="${esc(d.applyUrl)}" target="_blank" rel="noopener">${esc(C.applyLink)}</a>` : '', d.timesUrl && entry === 'needs_visa' ? `<a href="${esc(d.timesUrl)}" target="_blank" rel="noopener">${esc(C.timesLink)}</a>` : ''].filter(Boolean);
+      const apply = links.length ? `<p class="next-links">${links.join('')}</p>` : '';
       const next = entry === 'needs_visa' || entry === 'check'
-        ? `<div class="next-step"><strong>${esc(C.nextTitle)}</strong><p>${esc(entry === 'needs_visa' ? C.nextVisa(d.name) : C.nextCheck(d.name))} <a href="${esc(d.sourceUrl)}" target="_blank" rel="noopener">${esc(d.sourceName)}</a></p></div>`
+        ? `<div class="next-step"><strong>${esc(C.nextTitle)}</strong><p>${esc(entry === 'needs_visa' ? C.nextVisa(d.name) : C.nextCheck(d.name))} <a href="${esc(d.sourceUrl)}" target="_blank" rel="noopener">${esc(d.sourceName)}</a></p>${apply}</div>`
         : '';
       destBody.innerHTML = `<p data-entry="${entry}"><span class="tag ${tone}">${esc(inLang(lang, tag, tr))}</span><strong>${esc(inLang(lang, msg, tr))}</strong></p>${next}<p class="small">${esc(d.text)} <a href="${data.countryBase}${d.slug}/">${esc(C.detailsLink)}</a></p>`;
     } else if (input.nationality !== 'CN' && data.destNames[input.destination]) {
@@ -275,15 +277,22 @@ export function initChecker(data: CheckerData) {
     }
   });
 
-  const restored = restore();
-  sync();
-  updateQuick();
-  if (restored === 'full' && complete()) {
-    render(false);
-    track('Shared Open');
-    $('avr-result').scrollIntoView({ block: 'start' });
-  } else if (restored !== 'none') {
-    $('avr-link-note').hidden = false;
-    daysOk();
+  /** Applies the answers in the URL hash. Runs on load and again when a link is pasted into an open tab. */
+  function openFromHash() {
+    const restored = restore();
+    sync();
+    updateQuick();
+    $('avr-link-note').hidden = true;
+    if (restored === 'full' && complete()) {
+      render(false);
+      track('Shared Open');
+      $('avr-result').scrollIntoView({ block: 'start' });
+    } else if (restored !== 'none') {
+      $('avr-link-note').hidden = false;
+      daysOk();
+    }
   }
+  openFromHash();
+  // replaceState in render() does not fire this, so it only runs for a hash the reader brought in.
+  window.addEventListener('hashchange', openFromHash);
 }

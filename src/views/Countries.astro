@@ -63,7 +63,11 @@ const jsonLd = {
         </tr>
       </thead>
       <tbody>
-        {rows.map((c) => (
+        {rows.map((c, i) => (
+          <>
+          {(i === 0 || rows[i - 1].status !== c.status) && (
+            <tr class="group-row" data-group={c.status}><th colspan="6" scope="colgroup">{s.countryStatus[c.status]} · {counts[c.status]}</th></tr>
+          )}
           <tr data-region={c.region} data-status={c.status} data-name={`${c.country} ${c.nameZh} ${countryName(c, lang)}`.toLowerCase()}>
             <td class="cname"><a href={href(lang, `/countries/${c.slug}/`)}>{countryName(c, lang)}</a></td>
             <td><span class={`pill s-${c.status}`} data-expires={c.expires} data-lapsed={s.countryStatus.unverified}>{s.countryStatus[c.status]}</span></td>
@@ -72,6 +76,7 @@ const jsonLd = {
             <td class="small" data-label={P.colStay}>{stayOrNote(c, lang) ?? P.stayNotStated}</td>
             <td class="small col-wide" data-label={P.source}><a href={c.source_url} rel="noopener" target="_blank">{sourceName(c, lang)}</a><br /><span class="muted">{s.verified} {c.verified_date}</span></td>
           </tr>
+          </>
         ))}
       </tbody>
     </table>
@@ -92,7 +97,8 @@ const jsonLd = {
     const q = document.getElementById('q') as HTMLInputElement;
     const region = document.getElementById('region') as HTMLSelectElement;
     const status = document.getElementById('status') as HTMLSelectElement;
-    const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#ctable tbody tr'));
+    const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#ctable tbody tr[data-status]'));
+    const groups = Array.from(document.querySelectorAll<HTMLTableRowElement>('#ctable tr.group-row'));
     const none = document.getElementById('noresult')!;
     function apply() {
       const term = q.value.trim().toLowerCase();
@@ -102,6 +108,7 @@ const jsonLd = {
         r.hidden = !ok;
         if (ok) shown++;
       }
+      for (const g of groups) g.hidden = !rows.some((r) => !r.hidden && r.dataset.status === g.dataset.group);
       none.hidden = shown > 0;
       document.getElementById('rowcount')!.textContent = showing(shown);
     }

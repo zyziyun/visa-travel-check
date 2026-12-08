@@ -81,6 +81,8 @@ const en = {
   destNote: 'Automatic revalidation only covers your return to the U.S. Getting into the destination depends on its own rules.',
   destOther: (d: string) => `We only track entry rules for Chinese passports. Check ${d}'s own immigration site for your passport before you book.`,
   nextTitle: 'Next step',
+  applyLink: 'Official visa application page',
+  timesLink: 'Current processing times',
   nextVisa: (d: string) => `Apply for a ${d} visa before you book. Start from the official page we used:`,
   nextCheck: (d: string) => `Ask the ${d} embassy or consulate in writing before you book. The official page we used:`,
   tripNeedsVisa: (d: string) => `But getting there: with your U.S. visa in this state, you likely need a visa for ${d} first. See below.`,

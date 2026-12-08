@@ -1,18 +1,17 @@
-// TODO translate: copied from English as a placeholder.
 import type { HomeCopy, IslandsCopy } from '../../pages/home';
 
 const es: HomeCopy = {
-  title: 'Automatic Visa Revalidation Checker for F-1, J-1 and H-1B',
-  description: 'Expired U.S. visa and a short trip to Mexico, Canada or the Caribbean? Answer a few questions and see whether automatic revalidation under 22 CFR 41.112(d) covers you, with an official source on every rule.',
-  h1: 'Expired U.S. visa. Can you still make this trip?',
-  lede: 'Coming back from a short trip to Canada, Mexico or the Caribbean on an expired visa? Answer the questions below. Every answer points to the official rule it comes from.',
+  title: 'Verificador de revalidación automática de visa para F-1, J-1 y H-1B',
+  description: '¿Visa de EE. UU. vencida y un viaje corto a México, Canadá o el Caribe? Responda unas preguntas y vea si la revalidación automática de 22 CFR 41.112(d) le aplica, con una fuente oficial para cada regla.',
+  h1: 'Visa de EE. UU. vencida. ¿Aún puede hacer este viaje?',
+  lede: '¿Regresa de un viaje corto a Canadá, México o el Caribe con la visa vencida? Responda las preguntas de abajo. Cada respuesta remite a la regla oficial de la que proviene.',
   islands: null as IslandsCopy | null,
-  watchTitle: 'Rules that may change soon',
-  lapses: (date: string) => `: the U.S. visa entry rule is set to lapse on ${date}. Check with the embassy for travel after that.`,
-  dsNote: 'D/S on student I-94s: the 2026 rule that replaced D/S with fixed dates was vacated by a federal court on November 16, 2026. The government may appeal.',
-  changeLog: 'Change log',
-  situations: 'Common situations',
-  allSituations: 'See all situations',
+  watchTitle: 'Reglas que podrían cambiar pronto',
+  lapses: (date: string) => `: la regla de entrada actual vence el ${date}. Consulte a la embajada si viaja después de esa fecha.`,
+  dsNote: 'D/S en los I-94 de estudiantes: la regla de 2026 que sustituía D/S por fechas fijas fue anulada por un tribunal federal el 16 de noviembre de 2026. El gobierno podría apelar.',
+  changeLog: 'Registro de cambios',
+  situations: 'Situaciones comunes',
+  allSituations: 'Ver todas las situaciones',
 };
 
 export default es;

@@ -39,4 +39,6 @@ export const countriesCopy = (lang: Lang): CountriesCopy => ({ en, zh, fr, es })
 export const showingCount: Record<Lang, (n: number) => string> = {
   en: (n) => `Showing ${n}`,
   zh: (n) => `显示 ${n} 个`,
+  fr: (n) => `${n} affichés`,
+  es: (n) => `Mostrando ${n}`,
 };

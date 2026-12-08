@@ -10,8 +10,9 @@ import { destinationEntry, entryText, inLang } from '../core/logic/destination';
 import { SCENARIOS, scenarioText } from '../core/data/scenarios';
 import { SITE } from '../config/site';
 import { t, href, locale, type Lang } from '../core/i18n/ui';
+import { checkerCopy } from '../core/i18n/checker';
 import { countryCopy } from '../core/i18n/pages/country';
-import { conditions, countryName, stayOrNote, regionName, sourceName, visaTypes } from '../core/i18n/localize';
+import { authorization, conditions, countryName, stayOrNote, regionName, sourceName, visaTypes } from '../core/i18n/localize';
 interface Props { lang: Lang; c: Country }
 const { lang, c } = Astro.props;
 const s = t(lang);
@@ -25,6 +26,8 @@ const nm = { en: c.country, zh: c.nameZh };
 const entry = (e: typeof withValid) => inLang(lang, entryText(e, nm), trFor(lang));
 const srcName = sourceName(c, lang);
 const stay = stayOrNote(c, lang) ?? P.stayNotStated;
+const auth = authorization(c, lang);
+const CK = checkerCopy(lang);
 const related = SCENARIOS.filter((x) => x.country === c.slug);
 const title = P.title(name);
 const description = P.description(name, s.countryStatus[c.status], conditions(c, lang));
@@ -58,7 +61,8 @@ const jsonLd = [
         <dt>{P.withValid}</dt><dd>{entry(withValid)}</dd>
         {c.status === 'unlocks' && <><dt>{P.visaTypes}</dt><dd>{visaTypes(c, lang)}</dd></>}
         <dt>{P.maxStay}</dt><dd>{stay}</dd>
-        {c.authorization && <><dt>{P.preArrival}</dt><dd><a href={c.authorization.url} rel="noopener" target="_blank">{c.authorization.name}</a>{c.authorization.fee ? `. ${P.fee}: ${c.authorization.fee}` : ''}</dd></>}
+        {auth && <><dt>{P.preArrival}</dt><dd>{auth.url ? <a href={auth.url} rel="noopener" target="_blank">{auth.name}</a> : auth.name}{auth.fee ? `. ${P.fee}${locale(lang).colon}${auth.fee}` : ''}</dd></>}
+        {c.apply_url && <><dt>{CK.nextTitle}</dt><dd class="next-links"><a href={c.apply_url} rel="noopener" target="_blank">{CK.applyLink}</a>{c.times_url && <a href={c.times_url} rel="noopener" target="_blank">{CK.timesLink}</a>}</dd></>}
         <dt>{P.region}</dt><dd>{regionName(c.region, lang)}</dd>
       </dl>
       <p><a class="btn" href={href(lang, '/')}>{P.checkMine}</a></p>
