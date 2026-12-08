@@ -31,3 +31,4 @@ research/*.html
 research/*.pdf
 .vercel
 source-report.md
+research/i18n/delta.*.json
