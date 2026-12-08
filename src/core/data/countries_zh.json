@@ -31,7 +31,6 @@
   "us_visa_types": {
     "Any U.S. visa category that allows multiple entries, including D and C1/D. Transit visas C1, C2 and C3 are not accepted. Single-entry visas do not qualify.": "任何可多次入境的美签，包括 D 和 C1/D。过境签 C1、C2、C3 不认，单次签证不算。",
     "Any U.S. visa type except the C (transit) visa, with at least 6 months of validity. A U.S. Green Card also qualifies.": "除 C 类过境签外的任何美签，剩余有效期至少 6 个月。美国绿卡也可以。",
-    "Any U.S. visa with at least 6 months of validity (U.S. permanent residence also qualifies).": "剩余有效期至少 6 个月的任何美签，美国永久居民也可以。",
     "Any U.S. visa, as long as it has more than 180 days of validity left on the day you enter Colombia.": "任何美签，只要入境哥伦比亚当天剩余有效期超过 180 天。",
     "Any valid U.S. visa (no type restriction stated in the sources read).": "任何有效美签，来源里没有写类别限制。",
     "Any valid U.S. visa (the page does not specify type or number of entries)": "任何有效美签，页面没有写类别和入境次数。",
@@ -58,7 +57,6 @@
     "U.S. travel authorization to enter and re-enter the U.S. (in practice a multiple-entry U.S. visa, or U.S. permanent residence), valid for at least 45 days after the planned departure from Bermuda": "可以入境并再次入境美国的许可，实际就是多次美签或美国永久居民身份，有效期要比计划离开百慕大的日期多出至少 45 天",
     "Valid U.S. visa in category B1/B2, B1, B2, J, O, P (P1, P2, P3), E or H-1B, or a U.S. green card. F-1 student visas are NOT on the list.": "有效的 B1/B2、B1、B2、J、O、P1/P2/P3、E 或 H-1B 美签，或美国绿卡。F-1 学生签证不在名单上。",
     "Valid U.S. visa sticker in the passport (or U.S. permanent residence / re-entry permit), when transiting Korea to or from the U.S.. E-visas do not qualify.": "护照上贴有有效美签，或有美国永久居民身份或回美证，并且是往返美国途经韩国。电子签证不算。",
-    "Valid U.S. visa. Decree 691-07 as quoted by MIREX specifies a valid multiple-entry visa; the Embassy in the U.S. FAQ only says a valid visa. Plan on a valid multiple-entry U.S. visa. U.S. permanent residence also qualifies.": "有效美签。外交部引用的 691-07 号法令写的是有效多次签证，驻美使馆 FAQ 只说有效签证。按有效多次美签准备。美国永久居民也可以。",
     "Valid multiple-entry U.S. visa, physically affixed in the passport. E-visas and separate entry permits do not count.": "贴在护照上的有效多次美签。电子签证和单独的入境许可不算。",
     "Valid multiple-entry U.S. visa. The page names no category limits; single-entry visas do not qualify.": "有效多次美签。页面没有写类别限制，单次签证不算。",
     "None. A U.S. visa does not replace the entry permit. Mainland residents studying in the U.S. can apply for the permit on their own, and a valid U.S. re-entry visa is one of the required documents.": "没有。美签不能代替入台证。在美国留学的大陆居民可以自己申请入台证，有效的美国再入境签证是所需材料之一。",
@@ -69,7 +67,9 @@
     "Transit only. Any valid U.S. visa lets you change planes airside without a Direct Airside Transit visa. To pass through UK border control without a visa, you need a valid U.S. visa and must be flying to or from the U.S. (or on a reasonable journey to or from it); coming from the U.S., a visa you used to enter the U.S. within the last 6 months also counts. E-visas are not accepted.": "仅限过境。任何有效美签都可以在机场禁区内转机，不用办直接过境签证。要不办签证出英国边检过境，需要有效美签，并且是飞往或来自美国的行程；从美国出发时，6 个月内用来入境美国的签证也算。电子签证不认。",
     "None. A U.S. visa does not replace an Irish visa. The Short-Stay Visa Waiver Programme uses a UK visitor visa, not a U.S. visa.": "没有。美签不能代替爱尔兰签证。短期免签计划认的是英国访问签证，不是美签。",
     "Any valid U.S. visa (the table names no category limit). Valid Canadian, UK or EU visas also qualify.": "任何有效美签，表格没有写类别限制。有效的加拿大、英国或欧盟签证也可以。",
-    "None. Paraguay's official visa table gives no exemption for PRC citizens who hold a U.S. visa.": "没有。巴拉圭官方签证表没有给持美签的中国公民免签。"
+    "None. Paraguay's official visa table gives no exemption for PRC citizens who hold a U.S. visa.": "没有。巴拉圭官方签证表没有给持美签的中国公民免签。",
+    "Any U.S. visa with more than 6 months of validity left on the day you enter. U.S. permanent residence also qualifies.": "入境当天剩余有效期 6 个月以上的任何美签，美国永久居民也可以。",
+    "Valid U.S. visa. Decree 691-07 as quoted by MIREX specifies a valid multiple-entry visa; the Embassy in the U.S. FAQ only says a valid visa. Plan on a valid multiple-entry U.S. visa. U.S. permanent residence also qualifies. A transit-only C visa does not count.": "有效美签。外交部引用的 691-07 号法令写的是有效多次签证，驻美使馆 FAQ 只说有效签证。按有效多次美签准备。美国永久居民也可以。仅过境签证 C 类不算。"
   },
   "max_stay_note": {
     "Not applicable: a visa is needed, and the visa you are issued sets the stay.": "不适用：需要办签证，停留期以签发的签证为准。",
@@ -81,7 +81,8 @@
     "No visa-free stay applies; stay is set by the Irish visa.": "没有免签停留期，以爱尔兰签证为准。",
     "The Ministry of the Interior table does not state a stay limit for this route. Ask a Uruguayan consulate before you travel.": "内政部的表格没有写这条途径的停留期，出行前请向乌拉圭领馆确认。",
     "No visa-free stay applies; stay is set by the Paraguayan visa.": "没有免签停留期，以巴拉圭签证为准。",
-    "Set by the officer at entry. The official pages give no fixed limit.": "由入境官员在入境时决定，官方页面没有写固定期限。"
+    "Set by the officer at entry. The official pages give no fixed limit.": "由入境官员在入境时决定，官方页面没有写固定期限。",
+    "The Dominican embassy FAQ uses 30 days plus a paid extension. An older Chinese embassy notice says up to 60 days. Plan on 30.": "多米尼加驻美使馆 FAQ 写 30 天，超期缴延期费；中国驻多米尼加使馆较早的通知写不超过 60 天。按 30 天计划。"
   },
   "authorization": {
     "Egypt e-Visa (Tourism)": "埃及旅游电子签",
@@ -109,13 +110,14 @@
     "NT$600 single entry, NT$1,000 one-year multiple entry": "单次 600 新台币，一年多次 1000 新台币",
     "E-TICKET (electronic entry/exit form, mandatory for all passengers)": "E-TICKET 电子出入境表，所有旅客必填",
     "Aruba ED Card (online embarkation/disembarkation card)": "阿鲁巴 ED 卡，网上出入境卡",
-    "Not confirmed on an official page. Check the ED card site.": "官方页面未核实，请在 ED 卡网站确认。",
     "Digital Immigration Card (DI Card)": "电子入境卡 DI Card",
     "Electronic Travel Authorisation (eTA)": "电子旅行许可 eTA",
     "US$17 service charge, per the SKNIS release of May 2025": "服务费 17 美元，见 SKNIS 2025 年 5 月公告",
     "Online Embarkation/Disembarkation (ED) form": "网上出入境表 ED",
     "Not stated": "未写明",
     "Saudi tourist eVisa or visa on arrival": "沙特旅游电子签或落地签",
-    "395 SAR, about USD 105, insurance included, as shown for China on Visit Saudi": "395 沙特里亚尔，约 105 美元，含保险，见 Visit Saudi 对中国的显示"
+    "395 SAR, about USD 105, insurance included, as shown for China on Visit Saudi": "395 沙特里亚尔，约 105 美元，含保险，见 Visit Saudi 对中国的显示",
+    "Visitors arriving by air pay a US$20 Sustainability Fee by credit card through the ED card platform, once every 365 days. Children under 8 are exempt.": "乘飞机入境的旅客须通过 ED 卡平台用信用卡缴纳 20 美元可持续发展费，每 365 天缴一次，8 岁以下儿童免缴。",
+    "Philippines eTravel": "菲律宾 eTravel 入境登记"
   }
 }

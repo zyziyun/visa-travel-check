@@ -5,7 +5,7 @@
     "slug": "dominican-republic",
     "region": "Caribbean",
     "status": "unlocks",
-    "us_visa_types": "Valid U.S. visa. Decree 691-07 as quoted by MIREX specifies a valid multiple-entry visa; the Embassy in the U.S. FAQ only says a valid visa. Plan on a valid multiple-entry U.S. visa. U.S. permanent residence also qualifies.",
+    "us_visa_types": "Valid U.S. visa. Decree 691-07 as quoted by MIREX specifies a valid multiple-entry visa; the Embassy in the U.S. FAQ only says a valid visa. Plan on a valid multiple-entry U.S. visa. U.S. permanent residence also qualifies. A transit-only C visa does not count.",
     "conditions_en": "PRC nationals holding a valid multiple-entry U.S. visa or U.S. permanent residence can enter for tourism with a valid passport and the tourist card, without a Dominican visa. Every passenger must complete the free-standing E-TICKET form, and stays over 30 days require paying an extension fee.",
     "conditions_zh": "持有有效的美国多次入境签证或美国永久居留的中国公民，可凭有效护照和旅游卡以旅游目的入境，无需多米尼加签证。所有旅客必须填写电子表格 E-TICKET，停留超过 30 天需缴纳延期费。",
     "max_stay": "30 days (longer stays possible by paying an extension fee)",
@@ -21,7 +21,8 @@
     "source_quote": "facilita la entrada a la República Dominicana a extranjeros con residencia permanente o visado de entradas múltiples vigente en Estados Unidos, Unión Europea (Schengen), Canadá o Gran Bretaña. (Gloss: eases entry for foreigners with permanent residence or a current multiple-entry visa of the US, Schengen, Canada or UK.)",
     "second_source_url": "https://usa.mirex.gob.do/preguntas-frecuentes/",
     "verified_date": "2026-12-08",
-    "notes": "The word vigente means current, so an expired US visa does not qualify; expired_us_visa_ok is set to false on that basis, not on an explicit statement about expired visas. The Embassy FAQ wording (any valid visa) is looser than the decree (multiple-entry); the stricter decree wording is used. The 30-day figure comes from the Embassy FAQ on stays in general. The PRC MFA bilateral list shows a China-Dominican Republic exemption only for diplomatic and official passports, not ordinary passports."
+    "notes": "The word vigente means current, so an expired US visa does not qualify; expired_us_visa_ok is set to false on that basis, not on an explicit statement about expired visas. The Embassy FAQ wording (any valid visa) is looser than the decree (multiple-entry); the stricter decree wording is used. The 30-day figure comes from the Embassy FAQ on stays in general. The PRC MFA bilateral list shows a China-Dominican Republic exemption only for diplomatic and official passports, not ordinary passports. The Chinese embassy in the Dominican Republic (https://do.china-embassy.gov.cn/tzgg/202309/t20230921_11147496.htm, page dated 2019-09-13) says people who can legally enter the EU, US, Canada or UK, not only on a transit visa ('非仅持过境该国家/地区签证'), can enter visa-free for tourism and stay up to 60 days; the stricter 30 days is kept.",
+    "max_stay_note": "The Dominican embassy FAQ uses 30 days plus a paid extension. An older Chinese embassy notice says up to 60 days. Plan on 30."
   },
   {
     "country": "Bahamas",
@@ -76,7 +77,7 @@
     "authorization": {
       "name": "Aruba ED Card (online embarkation/disembarkation card)",
       "url": "https://edcardaruba.aw",
-      "fee": "Not confirmed on an official page. Check the ED card site."
+      "fee": "Visitors arriving by air pay a US$20 Sustainability Fee by credit card through the ED card platform, once every 365 days. Children under 8 are exempt."
     },
     "expired_us_visa_ok": false,
     "source_url": "https://www.netherlandsworldwide.nl/caribbean-visa/visa-needed-caribbean",
@@ -85,7 +86,7 @@
     "source_quote": "If you hold a multiple-entry visa (not an ESTA) for the United States or Canada ... you do not need a Caribbean visa. Table row: China | all the Caribbean parts of the Kingdom",
     "second_source_url": null,
     "verified_date": "2026-12-08",
-    "notes": "Max stay from NetherlandsWorldwide, 'What are the requirements for travelling to the Caribbean parts of the Kingdom without a visa?' (https://www.netherlandsworldwide.nl/caribbean-visa/travel-without-visa, updated 2026-10-06), read 2026-12-08: 'If you do not need a visa to travel to the Caribbean parts of the Kingdom, you may stay there for a maximum of 90 days in any 180-day period.' Page last updated 2026-11-10. The page does not say the visa must be valid for the whole stay or valid at all in so many words, and is silent on expired visas; travellers should assume the visa must be unexpired. Max stay for visa-exempt visitors is not stated on this page. A multiple-entry Schengen visa, or a multiple-entry UK/Ireland visa, also appears to exempt all nationalities under the same page's general sections."
+    "notes": "Max stay from NetherlandsWorldwide, 'What are the requirements for travelling to the Caribbean parts of the Kingdom without a visa?' (https://www.netherlandsworldwide.nl/caribbean-visa/travel-without-visa, updated 2026-10-06), read 2026-12-08: 'If you do not need a visa to travel to the Caribbean parts of the Kingdom, you may stay there for a maximum of 90 days in any 180-day period.' Page last updated 2026-11-10. The page does not say the visa must be valid for the whole stay or valid at all in so many words, and is silent on expired visas; travellers should assume the visa must be unexpired. Max stay for visa-exempt visitors is not stated on this page. A multiple-entry Schengen visa, or a multiple-entry UK/Ireland visa, also appears to exempt all nationalities under the same page's general sections. Sustainability Fee from the Aruba Tourism Authority (https://www.aruba.com/us/sustainability-fee): 'a $20 Sustainability Fee for visitors arriving by air', in effect from 1 July 2024, charged through the online ED card platform, credit card only, once per 365 days; children under eight, registered residents and same-day transit visitors are exempt."
   },
   {
     "country": "Curaçao",

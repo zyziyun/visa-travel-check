@@ -6,8 +6,8 @@
     "region": "Europe",
     "status": "visa_free_anyway",
     "us_visa_types": "Not needed. Separate route: any U.S. visa that is valid on the day of entry (Georgian Ordinance No. 256).",
-    "conditions_en": "Under the China and Georgia mutual visa exemption agreement in force since 28 May 2024, PRC ordinary passport holders can enter Georgia without a visa for up to 30 days per stay and no more than 90 days in any 180 days. Stays longer than 30 days, or work, study, residence or journalism, need a Georgian visa before entry. A mandatory travel insurance rule from 1 January 2026 has been reported, but we could not confirm it on an official page. Unverified, check embassy, and carry travel insurance to be safe.",
-    "conditions_zh": "根据2024年5月28日生效的中格互免持普通护照人员签证协定，中国普通护照持有人可免签入境格鲁吉亚，单次停留不超过30日，每180日累计不超过90日。单次停留超过30日，或从事工作、学习、定居、新闻报道等活动，须入境前申请格方签证。有报道说 2026 年 1 月 1 日起入境需强制旅行保险，但我们没能在官方页面上确认。无法核实，请向使馆确认，稳妥起见带上旅行保险。",
+    "conditions_en": "Under the China and Georgia mutual visa exemption agreement in force since 28 May 2024, PRC ordinary passport holders can enter Georgia without a visa for up to 30 days per stay and no more than 90 days in any 180 days. Stays longer than 30 days, or work, study, residence or journalism, need a Georgian visa before entry. Since 1 January 2026, all tourists must show health and accident insurance on entry. The policy can be paper or electronic and must be in Georgian or English. It must cover at least 30,000 GEL and the whole stay, including the arrival and departure days.",
+    "conditions_zh": "根据2024年5月28日生效的中格互免持普通护照人员签证协定，中国普通护照持有人可免签入境格鲁吉亚，单次停留不超过30日，每180日累计不超过90日。单次停留超过30日，或从事工作、学习、定居、新闻报道等活动，须入境前申请格方签证。自 2026 年 1 月 1 日起，所有游客入境时须出示健康和意外保险。保单可以是纸质或电子版，须为格鲁吉亚语或英语，保额不低于 30,000 拉里，并覆盖整个停留期，包括入境和离境当天。",
     "max_stay": "30 days per stay, 90 days in any 180",
     "authorization": null,
     "expired_us_visa_ok": false,
@@ -17,7 +17,7 @@
     "source_quote": "单次停留不超过30日，每180日累计停留不超过90日，免办签证。 (Gloss: visa-free for single stays of up to 30 days and up to 90 days in total per 180 days.)",
     "second_source_url": "https://gc-pfiles.mfa.gov.ge/DocFiles//2023/12/14/LegalAct/37/9be1574b-1684-4cfd-89d0-d57c572df9fc.pdf",
     "verified_date": "2026-12-08",
-    "notes": "The PRC MFA mutual visa exemption list (updated to 2026-05-29, cs.mfa.gov.cn) lists Georgia, ordinary passports, effective 2024.05.28. US-visa route: Georgian Government Ordinance No. 256 of 5 June 2015 (English copy hosted on mfa.gov.ge) lists the United States and says visa holders may stay 90 days in any 180 and the visa must be valid on the day of entry. That copy is the 2015 text; later amendments (third-party sites mention extra conditions for some nationalities since 2025) were not checked on an official page. Third-party sites also mention a travel medical insurance requirement from 1 January 2026; not verified on an official page today. The 30-day per-stay cap under the treaty is shorter than the 90-day US-visa route allows; it is not stated whether a PRC national may choose the US-visa route instead."
+    "notes": "The PRC MFA mutual visa exemption list (updated to 2026-05-29, cs.mfa.gov.cn) lists Georgia, ordinary passports, effective 2024.05.28. US-visa route: Georgian Government Ordinance No. 256 of 5 June 2015 (English copy hosted on mfa.gov.ge) lists the United States and says visa holders may stay 90 days in any 180 and the visa must be valid on the day of entry. That copy is the 2015 text; later amendments (third-party sites mention extra conditions for some nationalities since 2025) were not checked on an official page. Insurance: the Georgian MFA notice https://australia.mfa.gov.ge/en/news/629860-information-on-the-mandatory-health-insurance-policy-for-all-tourists-entering-georgia says that starting from January 01, 2026 all tourists entering Georgia need health and accident insurance of no less than 30 000 GEL, in Georgian or English, physical or electronic, covering the whole stay including arrival and departure dates; the legal basis is Article 12 of the Law on Tourism. The 30-day per-stay cap under the treaty is shorter than the 90-day US-visa route allows; it is not stated whether a PRC national may choose the US-visa route instead."
   },
   {
     "country": "Albania",
@@ -271,10 +271,14 @@
     "region": "Asia",
     "status": "visa_free_anyway",
     "us_visa_types": "Not needed at Manila NAIA or Mactan-Cebu. Separate route at other ports: valid or unexpired U.S. visa, for tourism.",
-    "conditions_en": "Since 16 January 2026, PRC nationals can enter the Philippines visa-free for 14 days for tourism or business, but only through NAIA Manila or Mactan-Cebu, with a passport valid 6 months, a confirmed hotel booking and an onward ticket. Separately, mainland Chinese tourists holding a valid U.S. visa may enter visa-free for 7 days with an onward ticket, extendable by 14 days to 21 days. The Philippines also runs an eTravel pre-arrival registration, which the DFA page does not mention. Unverified, check embassy before you fly.",
-    "conditions_zh": "自2026年1月16日起，中国公民经马尼拉尼诺伊阿基诺国际机场或宿务麦克坦国际机场入境，可因旅游或商务免签停留14天，需持有效期6个月以上护照、确认的酒店预订和离境机票。另外，持有效美国签证的中国大陆游客可免签入境7天，需持返程或续程机票，可再延期14天，最长21天。菲律宾还有 eTravel 入境前登记，外交部页面没有提到。无法核实，出发前请向使馆确认。",
+    "conditions_en": "Since 16 January 2026, PRC nationals can enter the Philippines visa-free for 14 days for tourism or business, but only through NAIA Manila or Mactan-Cebu, with a passport valid 6 months, a confirmed hotel booking and an onward ticket. Separately, mainland Chinese tourists holding a valid U.S. visa may enter visa-free for 7 days with an onward ticket, extendable by 14 days to 21 days. The Philippines also runs eTravel, a free online registration before arrival.",
+    "conditions_zh": "自2026年1月16日起，中国公民经马尼拉尼诺伊阿基诺国际机场或宿务麦克坦国际机场入境，可因旅游或商务免签停留14天，需持有效期6个月以上护照、确认的酒店预订和离境机票。另外，持有效美国签证的中国大陆游客可免签入境7天，需持返程或续程机票，可再延期14天，最长21天。菲律宾还有 eTravel 入境前网上登记，免费。",
     "max_stay": "14 days, not extendable (U.S.-visa route: 7 days, extendable to 21)",
-    "authorization": null,
+    "authorization": {
+      "name": "Philippines eTravel",
+      "url": "https://etravel.gov.ph/",
+      "fee": "Free"
+    },
     "expired_us_visa_ok": false,
     "source_url": "https://evisa.gov.ph/page/policy",
     "source_name": "Philippine Department of Foreign Affairs e-Visa portal, visa policy page",
@@ -282,7 +286,7 @@
     "source_quote": "Mainland Chinese for tourism with a valid or unexpired Australian, Japanese, Canadian, Schengen or US visa ... may enter the Philippines without a visa for an initial stay not exceeding seven (7) days",
     "second_source_url": null,
     "verified_date": "2026-12-08",
-    "notes": "The 14-day program is limited to NAIA and Mactan-Cebu; arrivals at Clark, Davao, Kalibo and other ports still need a visa or the US-visa 7-day route. Chinese nationals transiting to a third country need a Philippine transit visa. Travelers must have no derogatory record with the Bureau of Immigration. The 14-day program was announced for one year (to about 15 January 2027); media report an extension to 15 January 2028, but no official DFA text of the extension was fetched today (dfa.gov.ph and consulate pages returned 403). 'Valid or unexpired' means an expired US visa does not qualify."
+    "notes": "The 14-day program is limited to NAIA and Mactan-Cebu; arrivals at Clark, Davao, Kalibo and other ports still need a visa or the US-visa 7-day route. Chinese nationals transiting to a third country need a Philippine transit visa. Travelers must have no derogatory record with the Bureau of Immigration. The 14-day program was announced for one year, to about 15 January 2027. The state news agency reports a DFA extension to 15 January 2028, but no DFA or Bureau of Immigration text of the extension could be read (dfa.gov.ph and DFA post pages returned 403), so the site does not give an end date. etravel.gov.ph says 'eTravel is FREE'. 'Valid or unexpired' means an expired US visa does not qualify."
   },
   {
     "country": "South Korea",
@@ -291,8 +295,8 @@
     "region": "Asia",
     "status": "unlocks",
     "us_visa_types": "Valid U.S. visa sticker in the passport (or U.S. permanent residence / re-entry permit), when transiting Korea to or from the U.S.. E-visas do not qualify.",
-    "conditions_en": "A PRC citizen with a valid U.S. visa who transits Korea on the way to the U.S., or from the U.S. to China or a third country, can enter visa-free for up to 30 days with a confirmed onward ticket leaving within 30 days. Separately, anyone flying or sailing directly to Jeju Island can stay up to 30 days visa-free without a U.S. visa, but must stay on Jeju.",
-    "conditions_zh": "持有效美国签证的中国公民，经韩国前往美国，或从美国经韩国返回中国或前往第三国，可免签入境韩国停留最多30天，须持30天内离境的确认机票。另外，直飞或乘船直达济州岛的中国公民无需美国签证即可免签停留最多30天，但须全程留在济州岛。",
+    "conditions_en": "A PRC citizen with a valid U.S. visa who transits Korea on the way to the U.S., or from the U.S. to China or a third country, can enter visa-free for up to 30 days with a confirmed onward ticket leaving within 30 days. Separately, anyone flying or sailing directly to Jeju Island can stay up to 30 days visa-free without a U.S. visa, but must stay on Jeju. Also, until 31 December 2027, Chinese tour groups of 3 or more people recruited by a designated travel agency can enter visa-free for up to 15 days and travel anywhere in Korea.",
+    "conditions_zh": "持有效美国签证的中国公民，经韩国前往美国，或从美国经韩国返回中国或前往第三国，可免签入境韩国停留最多30天，须持30天内离境的确认机票。另外，直飞或乘船直达济州岛的中国公民无需美国签证即可免签停留最多30天，但须全程留在济州岛。另外，2027 年 12 月 31 日前，由指定旅行社组织的 3 人以上中国旅游团可免签入境，停留不超过 15 天，可前往韩国全境。",
     "max_stay": "30 days",
     "authorization": null,
     "expired_us_visa_ok": false,
@@ -302,7 +306,7 @@
     "source_quote": "Hold a confirmed onward flight ticket for departure within 30 days after entering Korea. ... Tourist/Transit (B-2), 30 days.",
     "second_source_url": "https://overseas.mofa.go.kr/in-mumbai-en/brd/m_1978/view.do?seq=759205",
     "verified_date": "2026-12-08",
-    "notes": "Transit route: the itinerary must actually connect to or from the US (not a round trip China to Korea to China). Max 3 days in the stopover country before entering Korea. No Korean entry denial in the past 3 years, no illegal-stay record, no fine over 5 million KRW. The visa must be a sticker whose validity can be confirmed, which rules out expired visas. China is not on the 23-country exclusion list. The Korean Consulate in Chengdu (Chinese FAQ) confirms the rule for Chinese citizens with a through ticket. Jeju (Korean Consulate in Mumbai, June 2024): B-2 up to 30 days, direct flight or ferry only, must remain in Jeju; a 2022 notice says PRC ordinary passport holders need permission from the Jeju Immigration Office to move to the mainland. Korea's separate visa-free program for Chinese tour groups was not researched."
+    "notes": "Transit route: the itinerary must actually connect to or from the US (not a round trip China to Korea to China). Max 3 days in the stopover country before entering Korea. No Korean entry denial in the past 3 years, no illegal-stay record, no fine over 5 million KRW. The visa must be a sticker whose validity can be confirmed, which rules out expired visas. China is not on the 23-country exclusion list. The Korean Consulate in Chengdu (Chinese FAQ) confirms the rule for Chinese citizens with a through ticket. Jeju (Korean Consulate in Mumbai, June 2024): B-2 up to 30 days, direct flight or ferry only, must remain in Jeju; a 2022 notice says PRC ordinary passport holders need permission from the Jeju Immigration Office to move to the mainland. Tour groups: the MOFA press release (https://www.mofa.go.kr/www/brd/m_4080/view.do?seq=376381) sets the program for groups of 3 or more recruited by a designated agency, up to 15 days, anywhere in Korea, from 29 September 2025 to 30 June 2026, excluding high-risk travelers such as people with entry bans or past illegal stays. The Korean Consulate General in Qingdao extended it to 31 December 2026 (notice of 2026-06-23) and then to '27.01.01. ~ '27.12.31. (notice of 2026-11-24, https://www.mofa.go.kr/cn-qingdao-ko/brd/m_24477/view.do?seq=1357062)."
   },
   {
     "country": "Japan",
