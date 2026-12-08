@@ -231,3 +231,11 @@ test('scenario pages show the same headline as the checker for the same answers'
     expect(await page.locator('#avr-verdict').getAttribute('class')).toBe(cls);
   }
 });
+
+test('country pages carry no raw research notes', async ({ page }) => {
+  for (const path of ['/countries/mexico/', '/zh/countries/north-macedonia/', '/zh/countries/oman/']) {
+    await page.goto(path);
+    const text = await page.locator('main').innerText();
+    expect(text, path).not.toMatch(/expired_us_visa_ok|fetched today|re-check before publishing|verified today/i);
+  }
+});

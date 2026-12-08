@@ -19,7 +19,7 @@ const isIsland = ADJACENT_ISLANDS.some((p) => p.countryPage === c.slug);
 const withValid = destinationEntry(c, 'unexpired');
 const withExpired = destinationEntry(c, 'expired');
 const related = SCENARIOS.filter((x) => x.country === c.slug);
-const title = zh ? `中国护照持美签去${name}需要签证吗？（${c.verified_date} 核实）` : `${name} entry for Chinese passport holders with a U.S. visa (verified ${c.verified_date})`;
+const title = zh ? `有美签去${name}要签证吗？中国护照` : `${name} visa-free with a U.S. visa? Chinese passport`;
 const description = zh
   ? `${name}：${s.countryStatus[c.status]}。${c.conditions_zh.slice(0, 90)}`
   : `${name}: ${s.countryStatus[c.status]}. ${c.conditions_en.slice(0, 120)}`;
@@ -54,7 +54,7 @@ const jsonLd = [
   <p><a href={c.source_url} rel="noopener" target="_blank">{c.source_name}</a> · {s.verified} {c.verified_date}</p>
   <blockquote lang={/[áéíóúñ]/i.test(c.source_quote) ? 'es' : undefined}>{c.source_quote}</blockquote>
   {c.second_source_url && <p class="small">{zh ? '第二来源' : 'Second source'}: <a href={c.second_source_url} rel="noopener" target="_blank">{new URL(c.second_source_url).hostname}</a></p>}
-  {c.notes && (<><h3>{zh ? '核实备注（英文）' : 'Verification notes'}</h3><p class="small">{c.notes}</p></>)}
+  <p class="small muted">{zh ? '这一行的核实过程和原始笔记在公开数据集里：' : 'How this row was checked, with the raw research notes, is in the public dataset: '}<a href={`${SITE.repo}/blob/master/src/data/countries.json`} rel="noopener" target="_blank">countries.json</a></p>
 
   <h2>{zh ? '回美国：自动重新生效' : 'Coming back to the U.S.: automatic revalidation'}</h2>
   <p>

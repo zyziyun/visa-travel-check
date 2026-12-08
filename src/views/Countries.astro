@@ -20,6 +20,7 @@ const jsonLd = {
   '@context': 'https://schema.org', '@type': 'Dataset', name: title, description,
   url: new URL(href(lang, '/countries/'), SITE.url).toString(), dateModified: SITE.lastReviewed, inLanguage: zh ? 'zh-CN' : 'en',
   creator: { '@type': 'Person', name: SITE.author }, isAccessibleForFree: true,
+  license: `${SITE.repo}/blob/master/LICENSE`,
 };
 ---
 <Base lang={lang} title={title} description={description} path="/countries/" jsonLd={jsonLd}>

@@ -11,8 +11,9 @@ interface Props {
   path: string;
   jsonLd?: object | object[];
   ogImage?: string;
+  noindex?: boolean;
 }
-const { lang, title, description, path, jsonLd, ogImage = '/og.png' } = Astro.props;
+const { lang, title, description, path, jsonLd, ogImage = '/og.png', noindex = false } = Astro.props;
 const s = t(lang);
 const canonical = new URL(href(lang, path), SITE.url).toString();
 const enUrl = new URL(href('en', path), SITE.url).toString();
@@ -30,7 +31,7 @@ const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
     <link rel="alternate" hreflang="x-default" href={enUrl} />
@@ -45,6 +46,9 @@ const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) 
     <meta property="og:image" content={new URL(ogImage, SITE.url).toString()} />
     <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(ogImage, SITE.url).toString()} />
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
     {ANALYTICS.plausibleDomain && (
       <script defer data-domain={ANALYTICS.plausibleDomain} src={ANALYTICS.scriptSrc}></script>
