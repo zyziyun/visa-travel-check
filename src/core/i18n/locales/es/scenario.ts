@@ -7,7 +7,7 @@ const es: ScenarioCopy = {
   documents: 'Documentos que debe llevar',
   steps: 'Qué hacer',
   faq: 'Preguntas frecuentes',
-  myCase: 'Cambiar las respuestas para que coincidan con mi caso',
+  myCase: 'Ajustar las respuestas a mi caso',
   footer: 'Esta es una autoevaluación basada en las reglas oficiales. No es asesoría legal ni garantiza su admisión.',
 };
 

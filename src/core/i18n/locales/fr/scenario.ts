@@ -1,7 +1,7 @@
 import type { ScenarioCopy } from '../../pages/scenario';
 
 const fr: ScenarioCopy = {
-  assumes: 'Suppose que tout le reste est en ordre : I-94 valide, passeport valide, statut maintenu, aucune nouvelle demande de visa.',
+  assumes: 'On suppose que tout le reste est en ordre : I-94 valide, passeport valide, statut maintenu, aucune nouvelle demande de visa.',
   gettingIn: (name: string) => `Y entrer : ${name} avec un passeport chinois`,
   details: 'Source et détails',
   documents: 'Documents à emporter',

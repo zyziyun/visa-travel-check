@@ -51,7 +51,8 @@ test.describe('checker', () => {
   test('a needs-visa result links the official page as the next step', async ({ page }) => {
     await page.goto('/');
     await submit(page);
-    await expect(page.locator('.next-step a')).toHaveAttribute('href', /^https:\/\//);
+    await expect(page.locator('.next-step p').first().locator('a')).toHaveAttribute('href', /^https:\/\//);
+    await expect(page.locator('.next-links a').first()).toHaveAttribute('href', 'https://citas.sre.gob.mx/');
   });
 
   test('H-1B to the Bahamas is not eligible', async ({ page }) => {
@@ -200,7 +201,8 @@ test.describe('country table and pages', () => {
 
   test('language switch goes to the same page', async ({ page }) => {
     await page.goto('/countries/peru/');
-    await page.getByRole('link', { name: '中文' }).click();
+    await page.locator('.lang-menu summary').click();
+    await page.locator('.lang-menu a[data-lang="zh"]').click();
     await expect(page).toHaveURL(/\/zh\/countries\/peru\/$/);
   });
 });

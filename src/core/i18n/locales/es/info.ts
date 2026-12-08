@@ -15,19 +15,19 @@ const es: InfoCopy = {
     lede: 'Cada página usa el mismo motor de reglas que el verificador, aplicado a un caso de nuestro conjunto de pruebas.',
   },
   about: {
-    title: 'Acerca de y cómo verificamos',
+    title: 'Acerca del sitio y cómo verificamos',
     description: 'Solo fuentes primarias, una fecha de verificación en cada regla y cada fila, y “sin verificar” cuando las fuentes oficiales se contradicen.',
     h1: 'Acerca de este sitio',
     intro: 'Soy Wendy, una ingeniera china que trabaja en EE. UU. Yo misma pasé por F-1, OPT, H-1B y una entrevista de visa. Mis amigos me preguntaban siempre si podían visitar México o el Caribe con la visa vencida, las páginas de las universidades lo explican cada una de forma un poco distinta y las publicaciones en foros se quedan desactualizadas. Por eso hice este verificador.',
     verifyTitle: 'Cómo verificamos',
     verify: [
-      'Solo fuentes primarias: el eCFR, el Federal Register, cbp.gov, ice.gov, travel.state.gov y el gobierno, la embajada o el Ministerio de Relaciones Exteriores de China de cada destino. Sin blogs, medios ni agencias.',
+      'Solo fuentes primarias: el eCFR, el Federal Register, cbp.gov, ice.gov, travel.state.gov, el gobierno o la embajada de cada destino y el Ministerio de Relaciones Exteriores de China. No usamos blogs, medios ni agencias.',
       'Cada regla y cada fila de país muestra la fecha en que realmente abrimos y leímos la fuente.',
       'Cuando las fuentes oficiales se contradicen, una página no se pudo leer o el texto no dice nada, escribimos “sin verificar, consulte a la embajada” en lugar de adivinar.',
       'El motor de reglas tiene más de 40 casos de prueba, cada uno con su base legal. Las páginas de situaciones se generan a partir de esos mismos casos.',
     ],
     notTitle: 'Lo que no es',
-    not: 'No es asesoría legal y no puede garantizar su admisión. Los oficiales de CBP deciden en la frontera. Confirme con su DSO, con el abogado de inmigración de su empleador o con la embajada antes de viajar.',
+    not: 'No es asesoría legal y no puede garantizar su admisión. Los agentes de CBP deciden en la frontera. Confirme con su DSO, con el abogado de inmigración de su empleador o con la embajada antes de viajar.',
     /** Text before and after the GitHub link. */
     mistake: ['¿Encontró un error? Abra un issue en ', ' con la fuente oficial.'] as [string, string],
     coffee: '¿Le fue útil? Invíteme un café',
