@@ -7,7 +7,7 @@ test.describe('checker', () => {
     await page.getByRole('button', { name: 'See my result' }).click();
     const verdict = page.locator('#avr-verdict');
     await expect(verdict).toHaveAttribute('data-verdict', 'eligible');
-    await expect(verdict.locator('[data-trip-warning="needs_visa"]')).toBeVisible();
+    await expect(verdict.locator('h2')).toContainText('you need a visa for Mexico first');
     await expect(page.locator('[data-entry="needs_visa"]')).toBeVisible();
     await expect(page.locator('#avr-checklist li').first()).toBeVisible();
     // Every reason shows a source with a verified date.
@@ -203,4 +203,19 @@ test('Chinese country pages have no long English runs outside quotes and notes',
     const text = await page.locator('main .facts').innerText();
     expect(text, slug).not.toMatch(/[A-Za-z]+( [A-Za-z,.]+){6,}/);
   }
+});
+
+test('the zh home island list has no English stay text', async ({ page }) => {
+  await page.goto('/zh/');
+  const text = await page.locator('main').innerText();
+  expect(text).not.toMatch(/days|Sources conflict|Up to/);
+});
+
+test('opening a full share link shows the result on screen', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'See my result' }).click();
+  const shared = page.url();
+  await page.goto('about:blank');
+  await page.goto(shared);
+  await expect(page.locator('#avr-verdict h2')).toBeInViewport();
 });

@@ -25,7 +25,7 @@ export const UI = {
     verdict: {
       eligible: 'Likely eligible for automatic revalidation',
       not_eligible: 'Automatic revalidation does not cover this trip',
-      check: 'Unverified, check before you travel',
+      check: 'Confirm before you travel',
       not_needed: 'You do not need automatic revalidation',
       not_applicable: 'Automatic revalidation is not the right tool here',
     },
@@ -63,7 +63,7 @@ export const UI = {
     verdict: {
       eligible: '大概率可以使用自动重新生效',
       not_eligible: '这趟行程不适用自动重新生效',
-      check: '无法核实，出行前请确认',
+      check: '出行前需要先确认',
       not_needed: '你不需要自动重新生效',
       not_applicable: '这种情况用不上自动重新生效',
     },
@@ -78,7 +78,7 @@ export const UI = {
     countryStatus: {
       unlocks: '持美签可入境',
       visa_free_anyway: '中国护照本来就免签',
-      not_unlocked: '需要办该国签证',
+      not_unlocked: '需要办当地签证',
       unverified: '无法核实，请向使馆确认',
     },
     footerNote: '只使用一手来源：美国联邦法规、联邦公报、cbp.gov、ice.gov、travel.state.gov，以及各目的地政府自己的网站。',

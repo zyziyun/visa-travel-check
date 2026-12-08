@@ -15,6 +15,10 @@ import Base from '../layouts/Base.astro';
       document.documentElement.lang = 'zh-CN';
       document.getElementById('nf-h').textContent = '页面不存在';
       document.getElementById('nf-p').textContent = '链接可能过期了，或者页面换了地址。可以试试这些：';
+      const nav = document.querySelector('.site-header nav');
+      if (nav) nav.innerHTML = '<a href="/zh/">自动重新生效自查</a><a href="/zh/countries/">有美签能去哪</a><a href="/zh/scenarios/">常见情况</a><a href="/zh/rules/">规则与来源</a><a class="lang" href="/" hreflang="en" lang="en">English</a>';
+      const banner = document.querySelector('.disclaimer .wrap');
+      if (banner) banner.innerHTML = '<strong>不构成法律意见。</strong> 本站整理官方规定，帮你弄清楚该问什么。它不是法律意见，能否入境由边境官员最终决定。出行前请和学校 DSO、雇主的移民律师或使馆确认。';
       document.getElementById('nf-links').innerHTML = '<li><a href="/zh/">自动重新生效自查</a></li><li><a href="/zh/countries/">有美签能去哪</a></li><li><a href="/zh/scenarios/">常见情况</a></li><li><a href="/zh/rules/">规则与来源</a></li>';
     }
   </script>

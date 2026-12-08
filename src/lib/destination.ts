@@ -35,8 +35,8 @@ export const ENTRY_TEXT: Record<EntryResult, { en: string; zh: string }> = {
     zh: '满足这里列出的条件，你的美签可以帮你入境。',
   },
   needs_visa: {
-    en: 'With your U.S. visa in this state, you likely need this country’s own visa to get in.',
-    zh: '以你美签现在的状态，大概率得先办这个国家的签证才能入境。',
+    en: 'With your U.S. visa in this state, you need this country’s own visa to get in.',
+    zh: '以你美签现在的状态，得先办这个国家的签证才能入境。',
   },
   check: {
     en: 'Unverified, check embassy. Official sources do not say whether this works.',

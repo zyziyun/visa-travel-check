@@ -85,7 +85,7 @@ export function checklist(input: AvrInput): ChecklistItem[] {
       sources: ['ice_vacatur'],
     });
   }
-  items.push({
+  if (input.visaStamp === 'expired' || input.visaMatchesStatus === 'no') items.push({
     id: 'expired_visa',
     en: 'The expired visa itself. Automatic revalidation extends that visa, so the officer needs to see it.',
     zh: '过期的签证本身。自动重新生效延长的就是这张签证，官员需要看到它。',

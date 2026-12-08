@@ -19,8 +19,8 @@ const zh = lang === 'zh';
 const kase = scenarioCase(sc);
 const input = withDefaults(kase);
 const r = evaluate(input);
-const order = { fail: 0, check: 1, info: 2, ok: 3 } as const;
-const reasons = r.reasons.slice().sort((a, b) => order[a.effect] - order[b.effect]);
+const order = { fail: 0, check: 1, ok: 2, info: 3 } as const;
+const reasons = r.reasons.filter((x) => r.verdict !== 'not_eligible' || x.effect !== 'ok').sort((a, b) => order[a.effect] - order[b.effect]);
 const items = r.verdict === 'eligible' || r.verdict === 'check' ? checklist(input) : [];
 const country = sc.country ? getCountry(sc.country) : undefined;
 const entry = country ? destinationEntry(country, input.visaStamp) : undefined;
@@ -44,7 +44,7 @@ const jsonLd = [
   </div>
   <ul class="reasons">
     {reasons.map((x) => (
-      <li class={x.effect}><span class={`tag ${x.effect}`}>{s.effect[x.effect]}</span>{zh ? x.zh : x.en}<SourceCite ids={x.sources} lang={lang} /></li>
+      <li class={x.effect}><span class={`tag ${x.effect}`}>{s.effect[x.effect]}</span>{zh ? x.zh : x.en}<SourceCite ids={x.sources} lang={lang} short /></li>
     ))}
   </ul>
   {country && entry && input.nationality === 'CN' && (
@@ -57,7 +57,7 @@ const jsonLd = [
   {items.length > 0 && (
     <>
       <h2>{zh ? '要带的材料' : 'Documents to carry'}</h2>
-      <ul>{items.map((i) => <li>{zh ? i.zh : i.en}<SourceCite ids={i.sources} lang={lang} /></li>)}</ul>
+      <ul>{items.map((i) => <li>{zh ? i.zh : i.en}<SourceCite ids={i.sources} lang={lang} short /></li>)}</ul>
     </>
   )}
   <p><a class="btn" href={`${href(lang, '/')}#${shareHash}`}>{zh ? '改成我自己的情况再算一次' : 'Change the answers to match my case'}</a></p>

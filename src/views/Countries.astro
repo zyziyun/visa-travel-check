@@ -63,8 +63,8 @@ const jsonLd = {
           <tr data-region={c.region} data-status={c.status} data-name={`${c.country} ${c.nameZh}`.toLowerCase()}>
             <td><a href={href(lang, `/countries/${c.slug}/`)}>{zh ? c.nameZh : c.country}</a></td>
             <td><span class={`pill s-${c.status}`}>{s.countryStatus[c.status]}</span></td>
-            <td class="small" data-label={zh ? '认哪些美签' : 'Which U.S. visas'}>{c.status === 'unlocks' ? (zh ? c.us_visa_types_zh ?? c.us_visa_types : c.us_visa_types) : '·'}</td>
-            <td class="small" data-label={zh ? '过期美签可用' : 'Expired visa OK'}>{c.status === 'unlocks' ? expiredLabel(c.expired_us_visa_ok) : '·'}</td>
+            <td class="small" data-label={zh ? '认哪些美签' : 'Which U.S. visas'}>{c.status === 'unlocks' ? (zh ? c.us_visa_types_zh ?? c.us_visa_types : c.us_visa_types) : <span class="muted">{zh ? '不适用' : 'n/a'}</span>}</td>
+            <td class="small" data-label={zh ? '过期美签可用' : 'Expired visa OK'}>{c.status === 'unlocks' ? expiredLabel(c.expired_us_visa_ok) : <span class="muted">{zh ? '不适用' : 'n/a'}</span>}</td>
             <td class="small" data-label={zh ? '最长停留' : 'Max stay'}>{(zh ? c.max_stay_zh : c.max_stay) ?? (zh ? '来源未说明' : 'Not stated')}</td>
             <td class="small" data-label={zh ? '来源' : 'Source'}><a href={c.source_url} rel="noopener" target="_blank">{c.source_name}</a><br /><span class="muted">{s.verified} {c.verified_date}</span></td>
           </tr>
