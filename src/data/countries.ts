@@ -24,7 +24,20 @@ export interface Country {
   expires?: string;
 }
 
-export const COUNTRIES: Country[] = (raw as Country[]).slice().sort((a, b) => a.country.localeCompare(b.country));
+// A rule past its stated end date is shown as unverified on the next build,
+// so a stale "unlocks" can never outlive the source that granted it.
+const today = new Date().toISOString().slice(0, 10);
+const lapse = (c: Country): Country =>
+  c.expires && c.expires < today
+    ? {
+        ...c,
+        status: 'unverified',
+        conditions_en: `The rule below lapsed on ${c.expires}. Unverified, check embassy for any renewal. ${c.conditions_en}`,
+        conditions_zh: `下面这条规定已于 ${c.expires} 到期。无法核实是否续期，请向使馆确认。${c.conditions_zh}`,
+      }
+    : c;
+
+export const COUNTRIES: Country[] = (raw as Country[]).map(lapse).sort((a, b) => a.country.localeCompare(b.country));
 
 export const REGION_ZH: Record<string, string> = {
   Americas: '美洲',

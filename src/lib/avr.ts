@@ -137,8 +137,8 @@ function generalChecks(input: AvrInput, add: (r: Reason) => void) {
       add({
         id: 'passport_short_club',
         effect: 'ok',
-        en: 'Your passport has less than six months left. Your country has an agreement with the U.S. that adds six months to the printed expiry, so the passport only has to stay valid for your period of stay.',
-        zh: '你的护照有效期不足六个月。你的国家和美国有协议，护照有效期按印的到期日再加六个月算，所以护照只需要覆盖你的停留期。',
+        en: 'Your passport has less than six months left. Your country has an agreement with the U.S. that adds six months to the printed expiry, so the passport only has to stay valid for your period of stay. CBP still will not admit you past the printed expiry date.',
+        zh: '你的护照有效期不足六个月。你的国家和美国有协议，护照有效期按印的到期日再加六个月算，所以护照只需要覆盖你的停留期。但 CBP 给的停留期不会超过护照上印的到期日。',
         sources: ['cfr8_214_1a3', FAM],
       });
     } else {
@@ -256,13 +256,18 @@ function generalChecks(input: AvrInput, add: (r: Reason) => void) {
 
   if (input.greenCardPending === 'yes') {
     const hl = s === 'H-1B' || s === 'H-4' || s === 'L-1' || s === 'L-2';
+    const dep = s === 'H-4' || s === 'L-2';
     add({
       id: hl ? 'i485_hl' : 'i485_other',
       effect: 'check',
-      en: hl
+      en: dep
+        ? 'A pending green card application is not abandoned by travel only if the principal keeps H-1B or L-1 status with the same employer, you return to resume your H-4 or L-2 status, and you hold a valid H-4 or L-2 visa if one is required. An expired visa used under automatic revalidation may not meet that last condition, so do not count on it. Talk to your attorney, or travel on advance parole.'
+        : hl
         ? 'A pending green card application is not abandoned by travel only if you stay employed by the same H or L employer, return to resume that status, and hold a valid H or L visa if one is required. An expired visa used under automatic revalidation may not meet that last condition, so do not count on it. Talk to your attorney, or travel on advance parole.'
         : 'Leaving the U.S. while your green card application is pending abandons it unless you have advance parole. Do not travel without talking to your attorney.',
-      zh: hl
+      zh: dep
+        ? '只有同时满足这几条，出境才不会让绿卡申请被视为放弃：主申请人仍在同一雇主下保持 H-1B 或 L-1 身份，你回来继续 H-4 或 L-2 身份，并且在需要签证时持有有效的 H-4 或 L-2 签证。用过期签证走自动重新生效不一定满足最后一条，不要指望它。请和律师确认，或者用回美证出行。'
+        : hl
         ? '只有同时满足这几条，出境才不会让绿卡申请被视为放弃：仍然受雇于同一个 H 或 L 雇主，回来继续这个身份，并且在需要签证时持有有效的 H 或 L 签证。用过期签证走自动重新生效不一定满足最后一条，不要指望它。请和律师确认，或者用回美证出行。'
         : '绿卡申请审理期间出境，如果没有回美证，申请会被视为放弃。和律师谈过之前不要出行。',
       sources: ['cfr8_245_2a4'],
@@ -418,8 +423,8 @@ export function evaluate(input: AvrInput): AvrResult {
     add({
       id: 'nationality_sst',
       effect: 'fail',
-      en: 'Nationals of countries designated as state sponsors of terrorism cannot use automatic revalidation, even when traveling on another country’s passport. As of the last check, that list is Cuba, Iran and North Korea.',
-      zh: '被美国列为支持恐怖主义国家的公民不能使用自动重新生效，即使用另一国护照出行也一样。截至最近一次核实，名单是古巴、伊朗和朝鲜。',
+      en: 'Nationals of countries designated as state sponsors of terrorism cannot use automatic revalidation, even when traveling on another country’s passport. The Secretary of State makes these designations and the State Department reports on them each year in its Country Reports on Terrorism. As of the last check, the list is Cuba, Iran and North Korea.',
+      zh: '被美国列为支持恐怖主义国家的公民不能使用自动重新生效，即使用另一国护照出行也一样。这个名单由国务卿认定，国务院每年在《恐怖主义国别报告》里更新。截至最近一次核实，名单是古巴、伊朗和朝鲜。',
       sources: [CFR, src],
     });
   } else if (conflict) {
