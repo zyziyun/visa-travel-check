@@ -1,0 +1,616 @@
+// Automatic visa revalidation (AVR) decision engine.
+// Pure function, no DOM. Every reason carries the source ids that support it.
+// Legal basis: 22 CFR 41.112(d), 8 CFR 214.1. See src/data/sources.ts.
+
+import {
+  ADJACENT_ISLANDS,
+  CONFLICT_NATIONALITIES,
+  CONTIGUOUS,
+  PROCLAMATION_FULL,
+  PROCLAMATION_PARTIAL,
+  SIX_MONTH_CLUB,
+  SST_NATIONALITIES,
+  US_TERRITORIES,
+} from '../data/avr-data';
+
+export const STATUSES = [
+  'F-1', 'F-2', 'J-1', 'J-2', 'M-1', 'M-2',
+  'H-1B', 'H-4', 'L-1', 'L-2', 'O-1', 'E', 'B-1/B-2', 'other',
+] as const;
+export type Status = (typeof STATUSES)[number];
+
+export type YesNo = 'yes' | 'no';
+
+export interface AvrInput {
+  /** ISO alpha-2 code of the passport you will travel on. */
+  nationality: string;
+  /** Any other citizenship you hold, or '' for none. */
+  secondNationality: string;
+  /** The status shown on your current I-94 or I-20 / DS-2019. */
+  status: Status;
+  /** F-1 only: on post-completion OPT or STEM OPT. */
+  onOpt: YesNo;
+  /** OPT only: EAD card in hand and valid on the return date. */
+  optEad: YesNo;
+  /** The newest U.S. visa stamp you hold, in any passport. */
+  visaStamp: 'expired' | 'unexpired' | 'none';
+  /** Unexpired visas only: entries left on it. */
+  visaEntries: 'multiple' | 'single_unused' | 'single_used';
+  /** Is that visa stamp in the same classification as your current status? */
+  visaMatchesStatus: YesNo;
+  /** Has a consulate or CBP revoked or cancelled that visa? */
+  visaRevoked: YesNo | 'unsure';
+  /** Destination id: canada, mexico, an adjacent island id, cuba, a US territory id, or other. */
+  destination: string;
+  /** Will the trip include any country outside the places that qualify? */
+  otherCountries: 'no' | 'transit' | 'yes';
+  /** Total days outside the United States. */
+  tripDays: number;
+  /** Does your I-94 show an unexpired admission (or D/S still in force) that covers your return date? */
+  i94Valid: YesNo;
+  /** F and M: current I-20. J: current DS-2019. Ignored for other statuses. */
+  formValid: YesNo;
+  /** F, M, J: is your SEVIS record active? Ignored for other statuses. */
+  sevisActive: YesNo | 'unsure';
+  /** Will you apply for a new U.S. visa during the trip? */
+  applyingNewVisa: YesNo;
+  /** Since your last entry, did you apply for a U.S. visa that is still pending (e.g. 221(g)) or was refused? */
+  priorApplication: YesNo;
+  /** Pending with USCIS: a change of status (incl. cap-gap), an extension of stay, nothing, or unsure. */
+  pendingPetition: 'no' | 'cos' | 'eos' | 'unsure';
+  /** Pending Form I-485 green card application. */
+  greenCardPending: YesNo;
+  /** Passport validity on the return date. */
+  passportValid: 'six_months' | 'short' | 'no';
+  /** Have you kept your status and do you plan to resume it? */
+  maintainedStatus: YesNo;
+  /** Do you need a waiver of inadmissibility under INA 212(d)(3)? */
+  needsWaiver: YesNo | 'unsure';
+}
+
+export type Verdict = 'eligible' | 'not_eligible' | 'check' | 'not_needed' | 'not_applicable';
+
+export interface Reason {
+  id: string;
+  /** How this reason affects the verdict. `ok` reasons explain a passed test. */
+  effect: 'fail' | 'check' | 'ok' | 'info';
+  en: string;
+  zh: string;
+  sources: string[];
+}
+
+export interface AvrResult {
+  verdict: Verdict;
+  reasons: Reason[];
+}
+
+const STUDENT_F: Status[] = ['F-1', 'F-2'];
+const STUDENT_J: Status[] = ['J-1', 'J-2'];
+const STUDENT_FJ: Status[] = [...STUDENT_F, ...STUDENT_J];
+const STUDENT_M: Status[] = ['M-1', 'M-2'];
+const STUDENT_ANY: Status[] = [...STUDENT_FJ, ...STUDENT_M];
+/** Visa classes covered by the partial suspensions in Proclamations 10949 and 10998. */
+const PARTIAL_BAN_CLASSES: Status[] = ['B-1/B-2', ...STUDENT_ANY];
+
+const has = (list: readonly string[], v: string) => !!v && list.includes(v);
+
+export function destinationKind(id: string): 'contiguous' | 'island' | 'cuba' | 'us_territory' | 'other' {
+  if (CONTIGUOUS.some((p) => p.id === id)) return 'contiguous';
+  if (ADJACENT_ISLANDS.some((p) => p.id === id)) return 'island';
+  if (id === 'cuba') return 'cuba';
+  if (US_TERRITORIES.some((p) => p.id === id)) return 'us_territory';
+  return 'other';
+}
+
+const CFR = 'cfr22_41_112d';
+const CFR8 = 'cfr8_214_1b';
+const ICE = 'ice_sevp_travel';
+const CBP = 'cbp_carrier_guide';
+const DS_RULE = 'fr_fixed_admission';
+
+function finish(reasons: Reason[]): Verdict {
+  if (reasons.some((r) => r.effect === 'fail')) return 'not_eligible';
+  if (reasons.some((r) => r.effect === 'check')) return 'check';
+  return 'eligible';
+}
+
+/**
+ * Checks that matter whether or not the traveler relies on AVR:
+ * passport, student documents, OPT, travel-ban proclamations, pending
+ * applications that a trip abroad can abandon, and status.
+ */
+function generalChecks(input: AvrInput, add: (r: Reason) => void) {
+  const s = input.status;
+
+  // Passport: 22 CFR 41.112(d)(2)(v); six months: 8 CFR 214.1(a)(3)(i) and the ICE list of exempt countries.
+  if (input.passportValid === 'no') {
+    add({
+      id: 'passport_invalid',
+      effect: 'fail',
+      en: 'You need a valid passport when you apply for readmission. An old visa can stay in your expired passport, but you travel on a valid one.',
+      zh: '申请重新入境时需要有效护照。旧签证可以留在过期护照里，但出行必须用有效护照。',
+      sources: [CFR, ICE],
+    });
+  } else if (input.passportValid === 'short') {
+    if (has(SIX_MONTH_CLUB, input.nationality)) {
+      add({
+        id: 'passport_short_club',
+        effect: 'ok',
+        en: 'Your passport has less than six months left, but your country is on the list that only needs a passport valid through the date of entry.',
+        zh: '你的护照有效期不足六个月，但你的国家在“护照只需在入境当天有效”的名单上。',
+        sources: [ICE],
+      });
+    } else {
+      add({
+        id: 'passport_short',
+        effect: 'fail',
+        en: 'Your passport must be valid for six months beyond your stay. Your country is not on the list of exceptions; China is not on it either. Renew the passport before this trip.',
+        zh: '护照有效期需要比停留期多出六个月。你的国家不在豁免名单上，中国也不在。出行前先换护照。',
+        sources: ['cfr8_214_1a3', ICE],
+      });
+    }
+  }
+
+  if (has(STUDENT_ANY, s)) {
+    if (input.formValid === 'no') {
+      const isJ = has(STUDENT_J, s);
+      add({
+        id: isJ ? 'ds2019_invalid' : 'i20_invalid',
+        effect: 'fail',
+        en: isJ
+          ? 'J exchange visitors and dependents need a current DS-2019 endorsed by the program sponsor.'
+          : 'F and M students and dependents need a current, properly endorsed I-20.',
+        zh: isJ ? 'J 类交流访问者及家属需要项目担保方签署的有效 DS-2019。' : 'F、M 类学生及家属需要有效并且正确签署的 I-20。',
+        sources: [CFR, CFR8],
+      });
+    }
+    if (input.sevisActive === 'no') {
+      if (has(STUDENT_J, s)) {
+        add({
+          id: 'sevis_terminated_j',
+          effect: 'check',
+          en: 'A terminated SEVIS record usually means your exchange program status has ended. Talk to your program sponsor before you travel.',
+          zh: 'SEVIS 记录被 terminated 通常意味着交流项目身份已经结束。出行前请先联系项目担保方。',
+          sources: [CFR],
+        });
+      } else {
+        add({
+          id: 'sevis_terminated',
+          effect: 'fail',
+          en: 'A terminated SEVIS record rules out automatic revalidation. SEVP strongly advises you not to travel until the record is active again.',
+          zh: 'SEVIS 记录被 terminated 时不能使用自动重新生效。SEVP 强烈建议在记录恢复 active 之前不要出境。',
+          sources: [ICE],
+        });
+      }
+    } else if (input.sevisActive === 'unsure') {
+      add({
+        id: 'sevis_unsure',
+        effect: 'check',
+        en: 'Ask your DSO or program sponsor to confirm your SEVIS record is active before you travel.',
+        zh: '出行前请让学校 DSO 或项目担保方确认你的 SEVIS 记录是 active。',
+        sources: [ICE],
+      });
+    }
+  }
+
+  if (s === 'F-1' && input.onOpt === 'yes' && input.optEad === 'no') {
+    add({
+      id: 'opt_no_ead',
+      effect: 'fail',
+      en: 'On OPT you are expected to have your EAD card in hand to re-enter. Wait until the card arrives and is valid for your return date.',
+      zh: 'OPT 期间回美国需要随身带 EAD 卡。等卡寄到、并且在回程那天有效之后再出行。',
+      sources: [ICE],
+    });
+  }
+
+  // Travel-ban proclamations. Dual nationals on a non-designated passport are exempt.
+  const fullBan = has(PROCLAMATION_FULL, input.nationality);
+  const partialBan = has(PROCLAMATION_PARTIAL, input.nationality) && has(PARTIAL_BAN_CLASSES, s);
+  if ((fullBan || partialBan) && !has(SST_NATIONALITIES, input.nationality)) {
+    add({
+      id: 'nationality_proclamation',
+      effect: 'check',
+      en: 'Your passport country is covered by a 2025 presidential proclamation that suspends or limits entry. It applies to people outside the U.S. on the effective date who did not hold a valid visa then, and it does not spell out how it treats a short trip on an expired visa. Unverified, talk to an immigration attorney before you leave the U.S.',
+      zh: '你的护照国籍属于 2025 年总统公告暂停或限制入境的范围。公告适用于生效日当天在美国境外、且当时没有有效签证的人，没有写明它如何对待持过期签证的短途往返。无法核实，离开美国前请先咨询移民律师。',
+      sources: ['proc_10998', 'proc_10949'],
+    });
+  }
+
+  // Pending applications a departure can abandon.
+  if (input.pendingPetition === 'cos') {
+    add({
+      id: 'pending_cos',
+      effect: 'fail',
+      en: 'You have a change of status pending, for example F-1 to H-1B during cap-gap. USCIS says that if you travel while it is pending, the change of status is considered abandoned. Travel only after it is approved, or plan to get the new visa abroad.',
+      zh: '你有转换身份申请在审理中，例如 cap-gap 期间 F-1 转 H-1B。USCIS 说明，审理期间出境，转换身份申请会被视为放弃。等批准之后再出行，或者准备在境外办新签证。',
+      sources: ['uscis_capgap', CFR],
+    });
+  } else if (input.pendingPetition === 'eos') {
+    if (has(STUDENT_FJ, s)) {
+      add({
+        id: 'pending_eos_fj',
+        effect: 'check',
+        en: 'F and J extensions of stay are not treated as abandoned by a trip if you come back before your current admission period ends and ask to be admitted only for the rest of it. Coming back on an I-20 or DS-2019 with a later end date can abandon it. Carry your I-797C receipt.',
+        zh: 'F、J 的延期申请，只要你在现有停留期结束前回来、并且只申请剩余的停留期，出境不会被视为放弃。如果回来时拿的是结束日期更晚的 I-20 或 DS-2019，可能被视为放弃。随身带 I-797C 收据。',
+        sources: ['cfr8_214_1c8'],
+      });
+    } else {
+      add({
+        id: 'pending_eos_other',
+        effect: 'check',
+        en: 'You have an extension of stay pending. Make sure your current I-94 still covers your return date, and ask your attorney how the trip affects the pending case.',
+        zh: '你有延期申请在审理中。请确认现在的 I-94 仍然覆盖回程日期，并问律师这趟行程会不会影响审理。',
+        sources: [CFR],
+      });
+    }
+  } else if (input.pendingPetition === 'unsure') {
+    add({
+      id: 'pending_unsure',
+      effect: 'check',
+      en: 'If anything is pending with USCIS for you, a trip abroad can affect it. Confirm with your DSO or attorney first.',
+      zh: '如果你有任何申请在 USCIS 审理中，出境可能会影响它。请先和 DSO 或律师确认。',
+      sources: ['uscis_capgap'],
+    });
+  }
+
+  if (input.greenCardPending === 'yes') {
+    const hl = s === 'H-1B' || s === 'H-4' || s === 'L-1' || s === 'L-2';
+    add({
+      id: hl ? 'i485_hl' : 'i485_other',
+      effect: 'check',
+      en: hl
+        ? 'A pending green card application is not abandoned by travel if you return in valid H or L status. You still need a way back in, such as automatic revalidation or advance parole. Confirm with your attorney.'
+        : 'Leaving the U.S. while your green card application is pending abandons it unless you have advance parole. Do not travel without talking to your attorney.',
+      zh: hl
+        ? '如果你以有效的 H 或 L 身份回来，出境不会让绿卡申请被视为放弃。但你仍然需要合法的回程方式，例如自动重新生效或回美证。请和律师确认。'
+        : '绿卡申请审理期间出境，如果没有回美证，申请会被视为放弃。和律师谈过之前不要出行。',
+      sources: ['cfr8_245_2a4'],
+    });
+  }
+
+  if (input.maintainedStatus === 'no') {
+    add({
+      id: 'status_not_maintained',
+      effect: 'fail',
+      en: 'You must have maintained your status and intend to resume it.',
+      zh: '你必须一直保持身份，并且打算回来后继续这个身份。',
+      sources: [CFR],
+    });
+  }
+}
+
+export function evaluate(input: AvrInput): AvrResult {
+  const reasons: Reason[] = [];
+  const add = (r: Reason) => reasons.push(r);
+  const kind = destinationKind(input.destination);
+  const s = input.status;
+
+  // Guam and American Samoa: U.S. territory, but not named in the SEVP FAQ.
+  if (input.destination === 'guam' || input.destination === 'american-samoa') {
+    add({
+      id: 'us_territory_unnamed',
+      effect: 'check',
+      en: 'This is U.S. territory, so automatic revalidation is not the question. But the SEVP FAQ does not name it, and American Samoa runs its own entry controls. Unverified, check with CBP or your advisor before you go, and check whether your route passes through another country.',
+      zh: '这里属于美国领土，所以问题不在自动重新生效。但 SEVP FAQ 没有点名这里，而美属萨摩亚有自己的入境管理。无法核实，出发前请向 CBP 或顾问确认，也要看清航线是否经过其他国家。',
+      sources: [ICE],
+    });
+    return { verdict: 'check', reasons };
+  }
+
+  // Puerto Rico, USVI, CNMI: the SEVP FAQ covers F students.
+  if (kind === 'us_territory') {
+    if (has(STUDENT_F, s)) {
+      add({
+        id: 'us_territory_student',
+        effect: 'info',
+        en: 'Puerto Rico, the U.S. Virgin Islands and the Northern Mariana Islands are U.S. territory. SEVP says F students do not need a valid visa for these trips, as long as the route does not pass through another country. You still need a valid I-20 and an unexpired I-94, and your SEVIS record must not be terminated.',
+        zh: '波多黎各、美属维尔京群岛和北马里亚纳群岛是美国领土。SEVP 说明 F 学生去这些地方不需要有效签证，前提是途中不经过其他国家。你仍然需要有效的 I-20、未过期的 I-94，并且 SEVIS 记录不能是 terminated。',
+        sources: [ICE],
+      });
+      return { verdict: 'not_applicable', reasons };
+    }
+    add({
+      id: 'us_territory_other',
+      effect: 'check',
+      en: 'These places are U.S. territory, so automatic revalidation is not the question. The official guidance we found only covers F students. Check with CBP or an immigration attorney about your status.',
+      zh: '这些地方属于美国领土，所以问题不在自动重新生效。我们找到的官方说明只针对 F 学生。其他身份请向 CBP 或移民律师确认。',
+      sources: [ICE],
+    });
+    return { verdict: 'check', reasons };
+  }
+
+  if (input.visaStamp === 'none') {
+    add({
+      id: 'no_visa',
+      effect: 'fail',
+      en: 'Automatic revalidation extends a visa you already have. With no U.S. visa stamp at all, you need to apply for a visa before you travel, unless your nationality is visa exempt.',
+      zh: '自动重新生效只能延长你已经有的签证。如果你从来没有美国签证，出境前需要先申请签证，除非你的国籍本身免签。',
+      sources: [CFR],
+    });
+    return { verdict: 'not_applicable', reasons };
+  }
+
+  // A valid visa in the same class: AVR is not needed, but the trip still has to work.
+  const validSameClass = input.visaStamp === 'unexpired' && input.visaMatchesStatus === 'yes' && input.visaRevoked === 'no';
+  if (validSameClass && input.visaEntries !== 'single_used') {
+    add({
+      id: 'valid_visa',
+      effect: 'info',
+      en: 'Your visa is still valid and matches your status, so you do not need automatic revalidation. You re-enter on that visa under the normal rules, and you are not limited to Canada, Mexico or the islands.',
+      zh: '你的签证仍然有效，并且和你现在的身份一致，所以不需要自动重新生效。你用这张签证按正常规则入境，目的地也不限于加拿大、墨西哥或加勒比岛屿。',
+      sources: [CFR],
+    });
+    if (s === 'B-1/B-2' && input.nationality === 'CN') {
+      add({
+        id: 'evus',
+        effect: 'info',
+        en: 'Chinese nationals holding a 10-year B1/B2, B1 or B2 visa also need an approved EVUS enrollment before boarding.',
+        zh: '持 10 年 B1/B2、B1 或 B2 签证的中国公民，登机前还需要完成并通过 EVUS 登记。',
+        sources: ['cbp_evus'],
+      });
+    }
+    generalChecks(input, add);
+    const problems = reasons.some((r) => r.effect === 'fail' || r.effect === 'check');
+    return { verdict: problems ? 'check' : 'not_needed', reasons };
+  }
+
+  // From here on the traveler relies on 22 CFR 41.112(d).
+  if (validSameClass && input.visaEntries === 'single_used') {
+    add({
+      id: 'single_entry_used',
+      effect: 'check',
+      en: 'Your single-entry visa is still within its dates but already used. The rule speaks of an expired visa, or any visa after a change of status. Whether a used single-entry visa counts is not spelled out. Unverified, check with CBP or your advisor.',
+      zh: '你的单次入境签证还在有效期内，但已经用过了。规定说的是“过期的签证”，或者转换身份后的签证。用过的单次签证算不算，条文没有写明。无法核实，请向 CBP 或顾问确认。',
+      sources: [CFR],
+    });
+  } else if (input.visaStamp === 'expired' && input.visaMatchesStatus === 'yes') {
+    add({
+      id: 'basis_expired',
+      effect: 'ok',
+      en: 'Your expired visa can be treated as automatically extended to the date you return, if every condition below is met.',
+      zh: '如果下面的条件全部满足，你过期的签证可以被视为自动延长到你返回美国的那一天。',
+      sources: [CFR],
+    });
+  } else if (input.visaMatchesStatus === 'no') {
+    add({
+      id: 'basis_converted',
+      effect: 'ok',
+      en: 'DHS approved your change of status inside the U.S., so your old visa, expired or not, can be treated as extended and converted to your new classification, if every condition below is met. A common case is an F-1 visa holder whose H-1B change of status was approved.',
+      zh: 'DHS 已经批准你在美国境内转换身份，所以旧签证无论是否过期，都可以被视为延长并转换成你现在的类别，前提是下面的条件全部满足。常见情况是持 F-1 签证、H-1B 转换身份已经获批的人。',
+      sources: [CFR],
+    });
+  }
+
+  if (input.visaRevoked === 'yes') {
+    add({
+      id: 'visa_revoked',
+      effect: 'fail',
+      en: 'Your visa was revoked or cancelled, for example because of an earlier overstay. Once a visa is revoked it is no longer valid for travel to the U.S., and automatic revalidation only extends an expired visa. Do not rely on it.',
+      zh: '你的签证已经被撤销或注销，例如因为以前逾期滞留。签证被撤销后就不能再用于赴美，而自动重新生效只能延长过期的签证。不要依赖它。',
+      sources: ['cfr22_41_122', CFR],
+    });
+  } else if (input.visaRevoked === 'unsure') {
+    add({
+      id: 'visa_revoked_unsure',
+      effect: 'check',
+      en: 'You are not sure whether your visa was revoked. Confirm this with your school or employer advisor or an attorney before you travel.',
+      zh: '你不确定签证是否被撤销过。出行前请先和学校或雇主的顾问、或者律师确认。',
+      sources: ['cfr22_41_122'],
+    });
+  }
+
+  // Nationality exclusions: 22 CFR 41.112(d)(3) bars nationals, so any citizenship counts.
+  const nats = [input.nationality, input.secondNationality].filter(Boolean);
+  const sst = nats.find((n) => has(SST_NATIONALITIES, n));
+  const conflict = nats.find((n) => has(CONFLICT_NATIONALITIES, n));
+  if (sst) {
+    const src = sst === 'CU' ? 'fr_cuba_sst' : sst === 'KP' ? 'fr_dprk_sst' : 'proc_10949';
+    add({
+      id: 'nationality_sst',
+      effect: 'fail',
+      en: 'Nationals of countries designated as state sponsors of terrorism cannot use automatic revalidation, even when traveling on another country’s passport. As of the last check, that list is Cuba, Iran and North Korea.',
+      zh: '被美国列为支持恐怖主义国家的公民不能使用自动重新生效，即使用另一国护照出行也一样。截至最近一次核实，名单是古巴、伊朗和朝鲜。',
+      sources: [CFR, src],
+    });
+  } else if (conflict) {
+    add({
+      id: 'nationality_conflict',
+      effect: 'check',
+      en: 'Official sources conflict for your nationality. The regulation excludes nationals of state sponsors of terrorism, and the designation for Sudan was rescinded in 2020 and for Syria in 2026. But the ICE student FAQ and the CBP carrier guide still list them as excluded. Unverified, check with CBP or an attorney before you travel.',
+      zh: '针对你的国籍，官方来源互相矛盾。规定排除的是“支持恐怖主义国家”的公民，苏丹已在 2020 年、叙利亚已在 2026 年被移出该名单，但 ICE 学生 FAQ 和 CBP 承运人指南仍然把它们列为排除对象。无法核实，出行前请向 CBP 或律师确认。',
+      sources: [CFR, conflict === 'SD' ? 'fr_sudan_rescission' : 'fr_syria_rescission', ICE, CBP],
+    });
+  }
+
+  // Destination: 22 CFR 41.112(d)(2)(ii), 8 CFR 214.1(b).
+  if (kind === 'cuba') {
+    add({
+      id: 'dest_cuba',
+      effect: 'fail',
+      en: 'Cuba is excluded. Automatic revalidation never covers a trip to Cuba.',
+      zh: '古巴被明确排除。去古巴的行程不适用自动重新生效。',
+      sources: [CFR, CBP],
+    });
+  } else if (kind === 'other') {
+    add({
+      id: 'dest_other',
+      effect: 'fail',
+      en: 'Automatic revalidation only covers trips to Canada, Mexico and, for F and J students and their dependents, the adjacent Caribbean islands. Any other destination needs a valid visa to return.',
+      zh: '自动重新生效只覆盖加拿大、墨西哥，以及 F、J 学生和家属可以去的邻近加勒比岛屿。去其他地方，回美国需要有效签证。',
+      sources: [CFR],
+    });
+  } else if (kind === 'island') {
+    if (has(STUDENT_FJ, s)) {
+      add({
+        id: 'dest_island_fj',
+        effect: 'ok',
+        en: 'F and J students and their F-2 or J-2 dependents may use automatic revalidation after a trip to the adjacent islands.',
+        zh: 'F、J 学生以及 F-2、J-2 家属，去邻近岛屿后可以使用自动重新生效。',
+        sources: [CFR, CFR8, 'ina_101b5', CBP],
+      });
+    } else if (has(STUDENT_M, s)) {
+      add({
+        id: 'dest_island_m',
+        effect: 'fail',
+        en: 'For M students the regulation only covers Canada and Mexico. A trip to the islands does not qualify.',
+        zh: '对 M 类学生，法规只覆盖加拿大和墨西哥。去加勒比岛屿不符合条件。',
+        sources: [CFR8, CFR],
+      });
+    } else {
+      add({
+        id: 'dest_island_other',
+        effect: 'fail',
+        en: 'For your status the rule only covers Canada and Mexico. The adjacent islands are open only to F and J students and their dependents.',
+        zh: '以你的身份，规定只覆盖加拿大和墨西哥。邻近岛屿只对 F、J 学生和家属开放。',
+        sources: [CFR],
+      });
+    }
+  } else {
+    add({
+      id: 'dest_contiguous',
+      effect: 'ok',
+      en: 'Canada and Mexico count as contiguous territory.',
+      zh: '加拿大和墨西哥属于与美国接壤的地区。',
+      sources: [CFR],
+    });
+  }
+
+  if (input.otherCountries === 'yes') {
+    add({
+      id: 'other_countries',
+      effect: 'fail',
+      en: 'Your absence must be spent solely in the qualifying places. Visiting any other country on the same trip breaks the rule.',
+      zh: '整段离境时间必须只在符合条件的地方度过。同一趟行程去了其他国家，就不符合规定。',
+      sources: [CFR, CBP],
+    });
+  } else if (input.otherCountries === 'transit') {
+    add({
+      id: 'other_countries_transit',
+      effect: 'check',
+      en: 'The rule says the absence must be solely in the qualifying places. We found no official text on a connection through another country. Unverified, check with CBP before you book.',
+      zh: '规定要求离境期间只能在符合条件的地方。经第三国转机算不算，我们没找到官方说明。无法核实，订票前请向 CBP 确认。',
+      sources: [CFR],
+    });
+  }
+
+  // Length: "not exceeding 30 days" (CFR) vs "fewer than thirty days" (ICE FAQ).
+  if (!(input.tripDays > 0)) {
+    add({ id: 'trip_days_missing', effect: 'check', en: 'Enter how many days you will be outside the U.S.', zh: '请填写你在美国境外的天数。', sources: [CFR] });
+  } else if (input.tripDays > 30) {
+    add({
+      id: 'trip_too_long',
+      effect: 'fail',
+      en: 'Your trip is longer than 30 days. The rule only covers absences of 30 days or less.',
+      zh: '你的行程超过 30 天。规定只覆盖 30 天以内的离境。',
+      sources: [CFR, CFR8],
+    });
+  } else if (input.tripDays === 30) {
+    add({
+      id: 'trip_exactly_30',
+      effect: 'check',
+      en: 'Exactly 30 days is a gray zone. The regulation says "not exceeding 30 days", but the ICE student FAQ says "fewer than thirty days". Plan to come back a day earlier.',
+      zh: '刚好 30 天属于灰色地带。法规写的是“不超过 30 天”，但 ICE 学生 FAQ 写的是“少于 30 天”。建议提前一天回来。',
+      sources: [CFR, ICE],
+    });
+  } else {
+    add({ id: 'trip_ok', effect: 'ok', en: 'Your trip is within 30 days.', zh: '你的行程在 30 天以内。', sources: [CFR] });
+  }
+
+  // I-94: 22 CFR 41.112(d)(2)(i) and (iv). D/S ended for new F and J admissions on 2026-09-15.
+  if (input.i94Valid === 'no') {
+    add({
+      id: 'i94_expired',
+      effect: 'fail',
+      en: 'Your I-94 must show an unexpired admission period or extension of stay, and you must return within it. Since September 15, 2026, new F and J admissions get a fixed end date. If you were admitted for D/S before then and kept your status, D/S lasts until your I-20 or DS-2019 program end date or EAD expiry, and no later than 2030.',
+      zh: '你的 I-94 必须显示未过期的停留期或延期，并且你必须在这段期间内返回。2026 年 9 月 15 日起，新入境的 F、J 会拿到固定截止日期。如果你在那之前以 D/S 入境并一直保持身份，D/S 持续到 I-20 或 DS-2019 上的项目结束日期或 EAD 到期日，最晚到 2030 年。',
+      sources: [CFR, 'cfr8_214_1m', DS_RULE],
+    });
+  }
+
+  if (input.applyingNewVisa === 'yes') {
+    add({
+      id: 'new_visa_application',
+      effect: 'fail',
+      en: 'Applying for a new U.S. visa during the trip cancels the benefit. If the new visa is delayed or refused, you cannot use automatic revalidation to come back.',
+      zh: '行程中申请新的美国签证会让你失去这项待遇。如果新签证被拖延或拒签，就不能再靠自动重新生效回美国。',
+      sources: [CFR, ICE],
+    });
+  }
+  if (input.priorApplication === 'yes') {
+    add({
+      id: 'prior_application',
+      effect: 'fail',
+      en: 'SEVP lists two cases that rule out automatic revalidation: you applied for a new visa and it has not been issued yet, for example it is stuck in 221(g) administrative processing, or you applied and were refused.',
+      zh: 'SEVP 列出了两种不能使用自动重新生效的情况：申请了新签证但还没签发，例如卡在 221(g) 行政审查；或者申请后被拒签。',
+      sources: [ICE, CFR],
+    });
+  }
+
+  if (input.needsWaiver === 'yes') {
+    add({
+      id: 'needs_waiver',
+      effect: 'fail',
+      en: 'Travelers who need an INA 212(d)(3) waiver of inadmissibility cannot use automatic revalidation.',
+      zh: '需要 INA 212(d)(3) 不可入境豁免的人，不能使用自动重新生效。',
+      sources: [CFR],
+    });
+  } else if (input.needsWaiver === 'unsure') {
+    add({
+      id: 'needs_waiver_unsure',
+      effect: 'check',
+      en: 'If you were ever told you needed a waiver to get a visa, for example after an arrest or a past overstay, check with an attorney before you travel.',
+      zh: '如果你曾被告知需要豁免才能拿到签证，比如因为被捕或以前逾期滞留，出行前请咨询律师。',
+      sources: [CFR],
+    });
+  }
+
+  generalChecks(input, add);
+
+  if (s === 'other') {
+    add({
+      id: 'status_other',
+      effect: 'check',
+      en: 'We only model the common statuses. The rule applies to most nonimmigrant visas, but check your category with an advisor.',
+      zh: '我们只覆盖常见身份。这条规定适用于大多数非移民签证，但你的类别请向顾问确认。',
+      sources: [CFR],
+    });
+  }
+
+  const verdict = finish(reasons);
+  if (verdict !== 'not_eligible' && has(STUDENT_FJ, s)) {
+    add({
+      id: 'fixed_admission_info',
+      effect: 'info',
+      en: 'When you come back, CBP updates your I-94 to a fixed end date, your program end date plus 30 days, instead of D/S. Check your new I-94 online after you return.',
+      zh: '回来时 CBP 会把你的 I-94 更新为固定截止日期，也就是项目结束日期加 30 天，而不是 D/S。回美国后上网查一下新的 I-94。',
+      sources: [DS_RULE],
+    });
+  }
+  return { verdict, reasons };
+}
+
+/** Default answers used to pre-fill the form and as the base of test cases. */
+export const DEFAULT_INPUT: AvrInput = {
+  nationality: 'CN',
+  secondNationality: '',
+  status: 'F-1',
+  onOpt: 'no',
+  optEad: 'yes',
+  visaStamp: 'expired',
+  visaEntries: 'multiple',
+  visaMatchesStatus: 'yes',
+  visaRevoked: 'no',
+  destination: 'mexico',
+  otherCountries: 'no',
+  tripDays: 5,
+  i94Valid: 'yes',
+  formValid: 'yes',
+  sevisActive: 'yes',
+  applyingNewVisa: 'no',
+  priorApplication: 'no',
+  pendingPetition: 'no',
+  greenCardPending: 'no',
+  passportValid: 'six_months',
+  maintainedStatus: 'yes',
+  needsWaiver: 'no',
+};

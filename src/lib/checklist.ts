@@ -1,0 +1,74 @@
+// Documents to carry for an automatic revalidation trip. Each item is sourced.
+import type { AvrInput } from './avr';
+
+export interface ChecklistItem {
+  id: string;
+  en: string;
+  zh: string;
+  sources: string[];
+}
+
+export function checklist(input: AvrInput): ChecklistItem[] {
+  const items: ChecklistItem[] = [
+    {
+      id: 'passport',
+      en: 'A passport valid for at least six months past your stay, unless your country is on the exception list. If your old visa is in an expired passport, bring both passports.',
+      zh: '有效期比停留期多出至少六个月的护照，除非你的国家在豁免名单上（中国不在）。如果旧签证在过期护照里，两本护照都带上。',
+      sources: ['cfr8_214_1a3', 'ice_sevp_travel'],
+    },
+    {
+      id: 'i94',
+      en: 'Your most recent I-94 record. A printout from the CBP I-94 website works.',
+      zh: '最新的 I-94 记录，可以从 CBP 的 I-94 网站打印。',
+      sources: ['cfr22_41_112d', 'cbp_carrier_guide'],
+    },
+  ];
+  const s = input.status;
+  if (s === 'F-1' || s === 'F-2' || s === 'M-1' || s === 'M-2') {
+    items.push({
+      id: 'i20',
+      en: 'A current I-20 with a recent DSO travel signature. Dependents carry their own I-20.',
+      zh: '有效的 I-20，并且有 DSO 近期的旅行签字。家属需要带各自的 I-20。',
+      sources: ['cfr8_214_1b', 'ice_sevp_travel'],
+    });
+  }
+  if (s === 'J-1' || s === 'J-2') {
+    items.push({
+      id: 'ds2019',
+      en: 'A current DS-2019 signed for travel by your program sponsor.',
+      zh: '有效的 DS-2019，并有项目担保方的旅行签字。',
+      sources: ['cfr8_214_1b'],
+    });
+  }
+  if (s === 'F-1' && input.onOpt === 'yes') {
+    items.push({
+      id: 'opt',
+      en: 'On OPT: your EAD card in hand, the I-20 endorsed for OPT, and a letter of employment if you have one. If you go over the OPT unemployment limit while abroad, SEVP says you cannot re-enter.',
+      zh: 'OPT 期间：随身带 EAD 卡、OPT 背书的 I-20，有工作的话带雇佣信。SEVP 说明，如果在境外期间超过 OPT 失业天数上限，就不能再入境。',
+      sources: ['ice_sevp_travel'],
+    });
+  }
+  if (s === 'F-2' || s === 'M-2' || s === 'J-2') {
+    items.push({
+      id: 'principal',
+      en: 'Proof that the principal is in status, such as a copy of their I-20 or DS-2019, or their EAD if they are on OPT.',
+      zh: '证明主申请人身份有效的材料，例如对方 I-20 或 DS-2019 的复印件，对方在 OPT 期间则带 EAD 复印件。',
+      sources: ['ice_sevp_travel'],
+    });
+  }
+  if (input.pendingPetition === 'eos') {
+    items.push({
+      id: 'i797c',
+      en: 'A copy of the I-797C receipt for your pending extension, and the I-20 or DS-2019 that shows the proposed stay.',
+      zh: '延期申请的 I-797C 收据复印件，以及显示拟议停留期的 I-20 或 DS-2019。',
+      sources: ['cfr8_214_1c8'],
+    });
+  }
+  items.push({
+    id: 'expired_visa',
+    en: 'The expired visa itself. Automatic revalidation extends that visa, so the officer needs to see it.',
+    zh: '过期的签证本身。自动重新生效延长的就是这张签证，官员需要看到它。',
+    sources: ['cfr22_41_112d'],
+  });
+  return items;
+}
