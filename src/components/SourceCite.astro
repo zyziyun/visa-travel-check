@@ -1,9 +1,13 @@
 ---
+// Source links for one claim. The long form (rules and change log) prints each verified date.
+// The short form, used where many claims sit together, keeps the date in the link title and
+// the page prints it once with VerifiedLine, so the same date is not repeated on every line.
 import { getSource } from '../data/sources';
 import { t, type Lang } from '../i18n/ui';
 interface Props { ids: string[]; lang: Lang; short?: boolean }
 const { ids, lang, short = false } = Astro.props;
 const s = t(lang);
+const when = (v: string | null) => (v ? `${s.verified} ${v}` : s.notVerified);
 ---
 <div class="cite">
   {s.sources}{lang === 'zh' ? '：' : ': '}
@@ -12,8 +16,9 @@ const s = t(lang);
     return (
       <span>
         {i > 0 && '; '}
-        <a href={src.url} rel="noopener" target="_blank" title={short ? src.title : undefined}>{short ? src.short ?? src.title : src.title}</a>
-        {' '}({src.verified ? `${s.verified} ${src.verified}` : s.notVerified})
+        <a href={src.url} rel="noopener" target="_blank" title={short ? `${src.title}. ${when(src.verified)}` : undefined}>{short ? src.short ?? src.title : src.title}</a>
+        {!short && ` (${when(src.verified)})`}
+        {short && !src.verified && ` (${s.notVerified})`}
       </span>
     );
   })}
