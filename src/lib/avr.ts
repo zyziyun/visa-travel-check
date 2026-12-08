@@ -107,6 +107,7 @@ const CFR8 = 'cfr8_214_1b';
 const ICE = 'ice_sevp_travel';
 const CBP = 'cbp_carrier_guide';
 const DS_RULE = 'fr_fixed_admission';
+const FAM = 'fam_403_9';
 
 function finish(reasons: Reason[]): Verdict {
   if (reasons.some((r) => r.effect === 'fail')) return 'not_eligible';
@@ -122,7 +123,7 @@ function finish(reasons: Reason[]): Verdict {
 function generalChecks(input: AvrInput, add: (r: Reason) => void) {
   const s = input.status;
 
-  // Passport: 22 CFR 41.112(d)(2)(v); six months: 8 CFR 214.1(a)(3)(i) and the ICE list of exempt countries.
+  // Passport: 22 CFR 41.112(d); six months: 8 CFR 214.1(a)(3)(i) and the 9 FAM 403.9-3(B)(2)(f) list.
   if (input.passportValid === 'no') {
     add({
       id: 'passport_invalid',
@@ -136,17 +137,17 @@ function generalChecks(input: AvrInput, add: (r: Reason) => void) {
       add({
         id: 'passport_short_club',
         effect: 'ok',
-        en: 'Your passport has less than six months left, but your country is on the list that only needs a passport valid through the date of entry.',
-        zh: '你的护照有效期不足六个月，但你的国家在“护照只需在入境当天有效”的名单上。',
-        sources: [ICE],
+        en: 'Your passport has less than six months left. Your country has an agreement with the U.S. that adds six months to the printed expiry, so the passport only has to stay valid for your period of stay.',
+        zh: '你的护照有效期不足六个月。你的国家和美国有协议，护照有效期按印的到期日再加六个月算，所以护照只需要覆盖你的停留期。',
+        sources: ['cfr8_214_1a3', FAM],
       });
     } else {
       add({
         id: 'passport_short',
         effect: 'fail',
-        en: 'Your passport must be valid for six months beyond your stay. Your country is not on the list of exceptions; China is not on it either. Renew the passport before this trip.',
-        zh: '护照有效期需要比停留期多出六个月。你的国家不在豁免名单上，中国也不在。出行前先换护照。',
-        sources: ['cfr8_214_1a3', ICE],
+        en: 'Your passport must be valid for six months beyond your period of stay. Your country is not on the State Department list of countries that get six extra months, and mainland China is not on it either. Renew the passport before this trip.',
+        zh: '护照有效期需要比停留期多出六个月。你的国家不在国务院“护照额外加六个月”的名单上，中国大陆护照也不在。出行前先换护照。',
+        sources: ['cfr8_214_1a3', FAM],
       });
     }
   }
@@ -259,10 +260,10 @@ function generalChecks(input: AvrInput, add: (r: Reason) => void) {
       id: hl ? 'i485_hl' : 'i485_other',
       effect: 'check',
       en: hl
-        ? 'A pending green card application is not abandoned by travel if you return in valid H or L status. You still need a way back in, such as automatic revalidation or advance parole. Confirm with your attorney.'
+        ? 'A pending green card application is not abandoned by travel only if you stay employed by the same H or L employer, return to resume that status, and hold a valid H or L visa if one is required. An expired visa used under automatic revalidation may not meet that last condition, so do not count on it. Talk to your attorney, or travel on advance parole.'
         : 'Leaving the U.S. while your green card application is pending abandons it unless you have advance parole. Do not travel without talking to your attorney.',
       zh: hl
-        ? '如果你以有效的 H 或 L 身份回来，出境不会让绿卡申请被视为放弃。但你仍然需要合法的回程方式，例如自动重新生效或回美证。请和律师确认。'
+        ? '只有同时满足这几条，出境才不会让绿卡申请被视为放弃：仍然受雇于同一个 H 或 L 雇主，回来继续这个身份，并且在需要签证时持有有效的 H 或 L 签证。用过期签证走自动重新生效不一定满足最后一条，不要指望它。请和律师确认，或者用回美证出行。'
         : '绿卡申请审理期间出境，如果没有回美证，申请会被视为放弃。和律师谈过之前不要出行。',
       sources: ['cfr8_245_2a4'],
     });
@@ -323,16 +324,25 @@ export function evaluate(input: AvrInput): AvrResult {
     add({
       id: 'no_visa',
       effect: 'fail',
-      en: 'Automatic revalidation extends a visa you already have. With no U.S. visa stamp at all, you need to apply for a visa before you travel, unless your nationality is visa exempt.',
-      zh: '自动重新生效只能延长你已经有的签证。如果你从来没有美国签证，出境前需要先申请签证，除非你的国籍本身免签。',
+      en: 'Automatic revalidation extends a visa you already have. With no U.S. visa stamp at all, you need to apply for a visa before you travel, unless you do not need a U.S. visa at all, as with Canadian citizens.',
+      zh: '自动重新生效只能延长你已经有的签证。如果你从来没有美国签证，出境前需要先申请签证，除非你本来就不需要美国签证，比如加拿大公民。',
       sources: [CFR],
     });
     return { verdict: 'not_applicable', reasons };
   }
 
   // A valid visa in the same class: AVR is not needed, but the trip still has to work.
-  const validSameClass = input.visaStamp === 'unexpired' && input.visaMatchesStatus === 'yes' && input.visaRevoked === 'no';
+  const validSameClass = input.visaStamp === 'unexpired' && input.visaMatchesStatus === 'yes' && input.visaRevoked !== 'yes';
   if (validSameClass && input.visaEntries !== 'single_used') {
+    if (input.visaRevoked === 'unsure') {
+      add({
+        id: 'visa_revoked_unsure',
+        effect: 'check',
+        en: 'You are not sure whether your visa was revoked. A revoked visa cannot be used for travel even if its dates are still good. Confirm this with your advisor or an attorney before you travel.',
+        zh: '你不确定签证是否被撤销过。被撤销的签证即使还在有效期内也不能用来入境。出行前请先和顾问或律师确认。',
+        sources: ['cfr22_41_122'],
+      });
+    }
     add({
       id: 'valid_visa',
       effect: 'info',
@@ -355,7 +365,7 @@ export function evaluate(input: AvrInput): AvrResult {
   }
 
   // From here on the traveler relies on 22 CFR 41.112(d).
-  if (validSameClass && input.visaEntries === 'single_used') {
+  if (validSameClass && input.visaRevoked === 'no' && input.visaEntries === 'single_used') {
     add({
       id: 'single_entry_used',
       effect: 'check',
@@ -508,9 +518,9 @@ export function evaluate(input: AvrInput): AvrResult {
     add({
       id: 'trip_exactly_30',
       effect: 'check',
-      en: 'Exactly 30 days is a gray zone. The regulation says "not exceeding 30 days", but the ICE student FAQ says "fewer than thirty days". Plan to come back a day earlier.',
-      zh: '刚好 30 天属于灰色地带。法规写的是“不超过 30 天”，但 ICE 学生 FAQ 写的是“少于 30 天”。建议提前一天回来。',
-      sources: [CFR, ICE],
+      en: 'Exactly 30 days is a gray zone. The regulation and the CBP carrier guide say 30 days or fewer, but the ICE student FAQ says "fewer than thirty days". Plan to come back a day earlier.',
+      zh: '刚好 30 天属于灰色地带。法规和 CBP 承运人指南写的是“不超过 30 天”，但 ICE 学生 FAQ 写的是“少于 30 天”。建议提前一天回来。',
+      sources: [CFR, ICE, CBP],
     });
   } else {
     add({ id: 'trip_ok', effect: 'ok', en: 'Your trip is within 30 days.', zh: '你的行程在 30 天以内。', sources: [CFR] });
@@ -521,8 +531,8 @@ export function evaluate(input: AvrInput): AvrResult {
     add({
       id: 'i94_expired',
       effect: 'fail',
-      en: 'Your I-94 must show an unexpired admission period or extension of stay, and you must return within it. Since September 15, 2026, new F and J admissions get a fixed end date. If you were admitted for D/S before then and kept your status, D/S lasts until your I-20 or DS-2019 program end date or EAD expiry, and no later than 2030.',
-      zh: '你的 I-94 必须显示未过期的停留期或延期，并且你必须在这段期间内返回。2026 年 9 月 15 日起，新入境的 F、J 会拿到固定截止日期。如果你在那之前以 D/S 入境并一直保持身份，D/S 持续到 I-20 或 DS-2019 上的项目结束日期或 EAD 到期日，最晚到 2030 年。',
+      en: 'Your I-94 must show an unexpired admission period or extension of stay, and you must return within it. Since September 15, 2026, new F and J admissions get a fixed end date. If you were admitted for D/S before then and kept your status, your stay runs until the later of your I-20 or DS-2019 program end date or your EAD expiry, and no longer than four years after the rule took effect. Extensions a DSO grants after that date no longer count; you now need a USCIS extension of stay.',
+      zh: '你的 I-94 必须显示未过期的停留期或延期，并且你必须在这段期间内返回。2026 年 9 月 15 日起，新入境的 F、J 会拿到固定截止日期。如果你在那之前以 D/S 入境并一直保持身份，停留期到 I-20 或 DS-2019 上的项目结束日期和 EAD 到期日两者中较晚的那个，最长不超过新规生效后四年。新规生效后 DSO 给的延期不再算数，需要向 USCIS 申请延期。',
       sources: [CFR, 'cfr8_214_1m', DS_RULE],
     });
   }

@@ -334,14 +334,14 @@ export const CASES: AvrCase[] = [
     input: { passportValid: 'short' },
     verdict: 'not_eligible',
     reasons: ['passport_short'],
-    basis: '8 CFR 214.1(a)(3)(i); China is not on the ICE list of passport exceptions',
+    basis: '8 CFR 214.1(a)(3)(i); mainland China is not on the 9 FAM 403.9-3(B)(2)(f) list',
   },
   {
     name: 'Indian H-1B, passport valid on return but less than six months left, Canada',
     input: { nationality: 'IN', status: 'H-1B', destination: 'canada', passportValid: 'short' },
     verdict: 'eligible',
     reasons: ['passport_short_club'],
-    basis: 'ICE SEVP travel FAQ lists India among countries whose passports need only be valid through entry',
+    basis: '9 FAM 403.9-3(B)(2)(f) lists India',
   },
   {
     name: 'UK passport holder who is also an Iranian national',
@@ -419,6 +419,41 @@ export const CASES: AvrCase[] = [
     verdict: 'not_eligible',
     reasons: ['dest_island_other', 'trip_too_long', 'new_visa_application'],
     basis: '22 CFR 41.112(d)(2)(ii) and (vii)',
+  },
+  {
+    name: 'Hong Kong passport F-1, less than six months left, Mexico',
+    input: { nationality: 'HK', passportValid: 'short' },
+    verdict: 'eligible',
+    reasons: ['passport_short_club', 'basis_expired'],
+    basis: '9 FAM 403.9-3(B)(2)(f) lists Hong Kong; mainland China is not listed',
+  },
+  {
+    name: 'Albanian F-1, less than six months left: on the 2025 FAM list',
+    input: { nationality: 'AL', passportValid: 'short' },
+    verdict: 'eligible',
+    reasons: ['passport_short_club'],
+    basis: '9 FAM 403.9-3(B)(2)(f), revised 03-26-2025, adds Albania',
+  },
+  {
+    name: 'Bangladeshi F-1, less than six months left: not on the FAM list',
+    input: { nationality: 'BD', passportValid: 'short' },
+    verdict: 'not_eligible',
+    reasons: ['passport_short'],
+    basis: 'Bangladesh is on the old ICE list but not on 9 FAM 403.9-3(B)(2)(f)',
+  },
+  {
+    name: 'Unexpired visa, unsure if revoked, Japan trip',
+    input: { visaStamp: 'unexpired', visaRevoked: 'unsure', destination: 'other' },
+    verdict: 'check',
+    reasons: ['visa_revoked_unsure', 'valid_visa'],
+    basis: '22 CFR 41.122(c): a revoked visa is not valid for travel; with dates still good, AVR is not the question',
+  },
+  {
+    name: 'H-1B with pending I-485, Canada, expired visa',
+    input: { status: 'H-1B', destination: 'canada', greenCardPending: 'yes' },
+    verdict: 'check',
+    reasons: ['i485_hl'],
+    basis: '8 CFR 245.2(a)(4)(ii)(C) needs a valid H or L visa if one is required',
   },
 ];
 

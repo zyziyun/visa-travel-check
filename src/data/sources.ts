@@ -26,6 +26,7 @@ export const SOURCES: Record<string, Source> = {
     publisher: 'eCFR, Office of the Federal Register',
     url: 'https://www.ecfr.gov/current/title-8/section-214.1#p-214.1(b)',
     verified: '2026-12-08',
+    note: 'Amended in 2026: the text now says CBP may admit, not shall admit.',
   },
   ina_101b5: {
     id: 'ina_101b5',
@@ -38,9 +39,9 @@ export const SOURCES: Record<string, Source> = {
     id: 'cbp_carrier_guide',
     title: 'CBP Carrier Information Guide, Part I E (Listing of Adjacent Islands) and G (Automatic Revalidation)',
     publisher: 'U.S. Customs and Border Protection',
-    url: 'https://www.cbp.gov/sites/default/files/assets/documents/2019-Mar/2019%20Carrier%20Information%20Guide%20-%20ENGLISH.pdf',
+    url: 'https://www.cbp.gov/sites/default/files/assets/documents/2023-Nov/Carrier%20Information%20Guide%20ENGLISH.pdf',
     verified: '2026-12-08',
-    note: 'Published March 2019. Its list of excluded nationalities (Iran, Sudan, Syria) is out of date.',
+    note: 'November 2023 edition. Part I E lists adjacent islands, with Cuba excluded where a rule says so. Part I G says students must be away 30 days or fewer. Its excluded nationalities, Iran, Sudan and Syria, are out of date.',
   },
   ice_sevp_travel: {
     id: 'ice_sevp_travel',
@@ -49,6 +50,14 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.ice.gov/sevis/travel',
     verified: '2026-12-08',
     note: 'Page says Updated: 07/08/2025.',
+  },
+  fam_403_9: {
+    id: 'fam_403_9',
+    title: '9 FAM 403.9-3(B)(2), countries that extend passport validity for six months',
+    publisher: 'U.S. Department of State, Foreign Affairs Manual',
+    url: 'https://fam.state.gov/fam/09FAM/09FAM040309.html',
+    verified: '2026-12-08',
+    note: 'Section dated CT:VISA-2143, 03-26-2025. Mainland China is not listed; Hong Kong, Macau and Taiwan are.',
   },
   state_avr: {
     id: 'state_avr',
@@ -107,9 +116,9 @@ export const SOURCES: Record<string, Source> = {
   },
   cbp_evus: {
     id: 'cbp_evus',
-    title: 'EVUS section of the CBP Carrier Information Guide',
+    title: 'CBP Carrier Information Guide, Part I F, EVUS',
     publisher: 'U.S. Customs and Border Protection',
-    url: 'https://www.cbp.gov/sites/default/files/assets/documents/2019-Mar/2019%20Carrier%20Information%20Guide%20-%20ENGLISH.pdf',
+    url: 'https://www.cbp.gov/sites/default/files/assets/documents/2023-Nov/Carrier%20Information%20Guide%20ENGLISH.pdf',
     verified: '2026-12-08',
   },
   fr_fixed_admission: {

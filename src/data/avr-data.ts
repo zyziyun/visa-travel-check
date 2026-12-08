@@ -106,16 +106,20 @@ export const PROCLAMATION_PARTIAL = [
 export const PROCLAMATION_NATIONALITIES = [...PROCLAMATION_FULL, ...PROCLAMATION_PARTIAL] as const;
 
 /**
- * Countries whose passports only need to be valid through the date of entry,
- * as listed in the ICE SEVP travel FAQ (updated 07/08/2025). China is not on it,
- * so a PRC passport needs six months of validity.
+ * Countries whose passports the U.S. treats as valid for six months past the
+ * printed expiry, from 9 FAM 403.9-3(B)(2)(f), CT:VISA-2143, 03-26-2025.
+ * A passport from one of these only has to be valid for the period of stay.
+ * "Antilles" on the FAM list has no ISO code and is left out. Mainland China is not on the list;
+ * Hong Kong, Macau and Taiwan are.
  */
 export const SIX_MONTH_CLUB = [
-  'DZ', 'AG', 'AR', 'AU', 'AT', 'BS', 'BD', 'BB', 'BE', 'BO', 'BA', 'BR', 'CA', 'CL', 'CO', 'CR', 'CI', 'CU', 'CY', 'CZ',
-  'DK', 'DM', 'DO', 'EC', 'EG', 'SV', 'ET', 'FI', 'FR', 'DE', 'GR', 'GD', 'GT', 'GN', 'GY', 'HK', 'HU', 'IS', 'IN', 'IE',
-  'IL', 'IT', 'JM', 'JP', 'JO', 'KR', 'KW', 'LA', 'LV', 'LB', 'LI', 'LU', 'MG', 'MY', 'MT', 'MU', 'MX', 'MC', 'NL', 'NZ',
-  'NI', 'NG', 'NO', 'OM', 'PK', 'PA', 'PY', 'PE', 'PH', 'PL', 'PT', 'QA', 'RO', 'RU', 'SN', 'KN', 'LC', 'VC', 'SG', 'SK',
-  'SI', 'ZA', 'ES', 'LK', 'SD', 'SR', 'SE', 'CH', 'SY', 'TW', 'TH', 'TG', 'TT', 'TN', 'TR', 'AE', 'GB', 'UY', 'VE', 'ZW',
+  'AL', 'AD', 'AO', 'AG', 'AR', 'AM', 'AW', 'AU', 'AT', 'BS', 'BB', 'BE', 'BZ', 'BM', 'BO', 'BA', 'BR', 'BG', 'MM', 'CA',
+  'CL', 'CO', 'CR', 'CI', 'HR', 'CY', 'CZ', 'DK', 'DM', 'DO', 'EG', 'SV', 'EE', 'ET', 'FM', 'FJ', 'FI', 'FR', 'GA', 'GE',
+  'DE', 'GR', 'GD', 'GT', 'GN', 'GY', 'HT', 'VA', 'HK', 'HU', 'IS', 'ID', 'IE', 'IN', 'IT', 'JM', 'IL', 'XK', 'LV', 'JP',
+  'LY', 'LI', 'LB', 'LU', 'MO', 'LT', 'MG', 'MY', 'MK', 'MT', 'MR', 'MV', 'MX', 'MC', 'MU', 'ME', 'MZ', 'MN', 'NL', 'NZ',
+  'NP', 'NG', 'NO', 'NI', 'PW', 'PA', 'PK', 'PY', 'PE', 'PG', 'PL', 'PT', 'PH', 'RO', 'RU', 'QA', 'SA', 'RS', 'SM', 'SG',
+  'SK', 'SC', 'ZA', 'KR', 'SI', 'LK', 'KN', 'ES', 'VC', 'SR', 'LC', 'CH', 'TW', 'SE', 'TT', 'TN', 'TH', 'TV', 'UA', 'TR',
+  'GB', 'UY', 'AE', 'VE', 'ZW', 'UZ',
 ] as const;
 
 /** ISO 3166-1 alpha-2 codes offered in the nationality picker. */
