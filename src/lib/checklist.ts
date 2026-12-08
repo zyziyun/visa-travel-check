@@ -14,7 +14,7 @@ export function checklist(input: AvrInput): ChecklistItem[] {
       id: 'passport',
       en: 'A passport valid for at least six months past your stay, unless your country is on the exception list. If your old visa is in an expired passport, bring both passports.',
       zh: '有效期比停留期多出至少六个月的护照，除非你的国家在国务院的六个月名单上，中国大陆不在。如果旧签证在过期护照里，两本护照都带上。',
-      sources: ['cfr8_214_1a3', 'ice_sevp_travel'],
+      sources: ['cfr8_214_1a3', 'fam_403_9'],
     },
     {
       id: 'i94',

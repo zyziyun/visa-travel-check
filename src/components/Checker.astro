@@ -394,5 +394,5 @@ const YN: [string, string][] = [['yes', L.yes], ['no', L.no]];
       setTimeout(() => (btn.textContent = old), 2000);
     } catch { /* clipboard blocked; the URL bar still has the link */ }
   });
-  if (restore()) { sync(); render(false); } else sync();
+  if (restore()) { sync(); render(false); track('Shared Open'); } else sync();
 </script>

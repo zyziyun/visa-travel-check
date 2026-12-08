@@ -35,7 +35,8 @@ export const ANALYTICS = {
   // Plausible-style script. Leave domain empty to load nothing.
   plausibleDomain: '',
   // The tagged-events build lets the checker send three custom events:
-  // "Verdict" (prop: verdict), "Copy Link" and "Affiliate Click".
+  // "Verdict" (prop: verdict), "Copy Link", "Shared Open", "Affiliate Click"
+  // and "Follow Click" (prop: target = changes, rss, xhs or x).
   scriptSrc: 'https://plausible.io/js/script.tagged-events.js',
 };
 
