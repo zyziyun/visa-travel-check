@@ -260,7 +260,7 @@ const YN: [string, string][] = [['yes', L.yes], ['no', L.no]];
 <script>
   import { evaluate, type AvrInput } from '../lib/avr';
   import { checklist } from '../lib/checklist';
-  import { destinationEntry, ENTRY_TEXT } from '../lib/destination';
+  import { destinationEntry, entryText, entryTag, presentVerdict } from '../lib/destination';
 
   const data = JSON.parse(document.getElementById('avr-data')!.textContent!);
   const track = (name: string, props?: Record<string, string>) => {
@@ -328,10 +328,9 @@ const YN: [string, string][] = [['yes', L.yes], ['no', L.no]];
     if (dest && input.nationality === 'CN') {
       destWrap.hidden = false;
       const entry = destinationEntry({ status: dest.status, expired_us_visa_ok: dest.expiredOk }, input.visaStamp);
-      const msg = ENTRY_TEXT[entry];
-      const entryTag: Record<string, string> = zh
-        ? { ok: '可以入境', ok_if_conditions: '满足条件可入境', needs_visa: `需要先办${dest.name}签证`, check: '无法核实' }
-        : { ok: 'Entry allowed', ok_if_conditions: 'Entry if conditions met', needs_visa: `Needs a ${dest.name} visa`, check: 'Unverified' };
+      const nm = { en: dest.name, zh: dest.name };
+      const msg = entryText(entry, nm);
+      const tag = entryTag(entry, nm);
       const tone = entry === 'needs_visa' ? 'fail' : entry === 'check' ? 'check' : 'ok';
       if (entry === 'needs_visa' || entry === 'check') {
         const line = document.createElement('p');
@@ -343,15 +342,14 @@ const YN: [string, string][] = [['yes', L.yes], ['no', L.no]];
         vEl.appendChild(line);
       }
       // A return that works does not help if the trip out cannot happen: never show green then.
-      if (entry === 'needs_visa' && r.verdict === 'eligible') {
-        vEl.className = 'verdict v-check';
+      const pv = presentVerdict(r.verdict, entry, nm);
+      if (pv.en) {
+        vEl.className = `verdict v-${pv.cls}`;
         vEl.querySelectorAll('.trip-line').forEach((n) => n.remove());
-        vEl.querySelector('h2')!.textContent = zh
-          ? `回美国大概率没问题，但去${dest.name}要先办签证`
-          : `Coming back likely works, but you need a visa for ${dest.name} first`;
+        vEl.querySelector('h2')!.textContent = zh ? pv.zh! : pv.en;
       }
       document.getElementById('avr-dest-body')!.innerHTML =
-        `<p data-entry="${entry}"><span class="tag ${tone}">${esc(entryTag[entry])}</span><strong>${esc(zh ? msg.zh : msg.en)}</strong></p><p class="small">${esc(dest.text)} <a href="${data.countryBase}${dest.slug}/">${esc(dest.name)}</a> <span class="muted">(${data.ui.verified} ${dest.verified})</span></p>`;
+        `<p data-entry="${entry}"><span class="tag ${tone}">${esc(zh ? tag.zh : tag.en)}</span><strong>${esc(zh ? msg.zh : msg.en)}</strong></p><p class="small">${esc(dest.text)} <a href="${data.countryBase}${dest.slug}/">${esc(dest.name)}</a> <span class="muted">(${data.ui.verified} ${dest.verified})</span></p>`;
     } else destWrap.hidden = true;
 
     const listWrap = document.getElementById('avr-checklist-wrap')!;
@@ -408,11 +406,12 @@ const YN: [string, string][] = [['yes', L.yes], ['no', L.no]];
     days.setAttribute('aria-invalid', String(!ok));
     return ok;
   };
+  let hadResult = false;
   days.addEventListener('input', () => {
-    if (!daysOk() && !document.getElementById('avr-output')!.hidden) {
-      document.getElementById('avr-output')!.hidden = true;
-      document.getElementById('avr-empty')!.hidden = false;
-    }
+    const out = document.getElementById('avr-output')!;
+    if (!daysOk()) {
+      if (!out.hidden) { hadResult = true; out.hidden = true; document.getElementById('avr-empty')!.hidden = false; }
+    } else if (hadResult) { hadResult = false; render(false); }
   });
   form.addEventListener('submit', (e) => {
     e.preventDefault();

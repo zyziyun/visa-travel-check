@@ -5,7 +5,7 @@ import AdSlot from '../components/AdSlot.astro';
 import Affiliate from '../components/Affiliate.astro';
 import { type Country, REGION_ZH } from '../data/countries';
 import { ADJACENT_ISLANDS, CONTIGUOUS } from '../data/avr-data';
-import { destinationEntry, ENTRY_TEXT } from '../lib/destination';
+import { destinationEntry, entryText } from '../lib/destination';
 import { SCENARIOS } from '../data/scenarios';
 import { SITE } from '../config/site';
 import { t, href, type Lang } from '../i18n/ui';
@@ -45,8 +45,8 @@ const jsonLd = [
       {c.status === 'unlocks' && <><dt>{zh ? '认哪些美签' : 'Which U.S. visas'}</dt><dd>{zh ? c.us_visa_types_zh ?? c.us_visa_types : c.us_visa_types}</dd></>}
       <dt>{zh ? '最长停留' : 'Max stay'}</dt><dd>{(zh ? c.max_stay_zh : c.max_stay) ?? (zh ? '来源未说明' : 'Not stated in the source')}</dd>
       {c.authorization && <><dt>{zh ? '需要提前办理' : 'Pre-arrival step'}</dt><dd><a href={c.authorization.url} rel="noopener" target="_blank">{c.authorization.name}</a>{c.authorization.fee ? `. ${zh ? '费用' : 'Fee'}: ${c.authorization.fee}` : ''}</dd></>}
-      <dt>{zh ? '持有效美签' : 'With a valid U.S. visa'}</dt><dd>{zh ? ENTRY_TEXT[withValid].zh : ENTRY_TEXT[withValid].en}</dd>
-      <dt>{zh ? '美签已过期' : 'With an expired U.S. visa'}</dt><dd>{zh ? ENTRY_TEXT[withExpired].zh : ENTRY_TEXT[withExpired].en}</dd>
+      <dt>{zh ? '持有效美签' : 'With a valid U.S. visa'}</dt><dd>{zh ? entryText(withValid, { en: c.country, zh: c.nameZh }).zh : entryText(withValid, { en: c.country, zh: c.nameZh }).en}</dd>
+      <dt>{zh ? '美签已过期' : 'With an expired U.S. visa'}</dt><dd>{zh ? entryText(withExpired, { en: c.country, zh: c.nameZh }).zh : entryText(withExpired, { en: c.country, zh: c.nameZh }).en}</dd>
     </dl>
   </div>
 

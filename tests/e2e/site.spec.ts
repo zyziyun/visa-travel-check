@@ -219,3 +219,15 @@ test('opening a full share link shows the result on screen', async ({ page }) =>
   await page.goto(shared);
   await expect(page.locator('#avr-verdict h2')).toBeInViewport();
 });
+
+test('scenario pages show the same headline as the checker for the same answers', async ({ page }) => {
+  for (const slug of ['f1-expired-visa-mexico', 'f1-expired-visa-canada', 'h1b-expired-visa-mexico']) {
+    await page.goto(`/scenarios/${slug}/`);
+    const scen = (await page.locator('.verdict h2').first().innerText()).trim();
+    const cls = await page.locator('.verdict').first().getAttribute('class');
+    const link = await page.locator('a[href^="/#"]').first().getAttribute('href');
+    await page.goto(link!);
+    await expect(page.locator('#avr-verdict h2')).toHaveText(scen);
+    expect(await page.locator('#avr-verdict').getAttribute('class')).toBe(cls);
+  }
+});

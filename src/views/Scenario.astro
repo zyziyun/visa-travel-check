@@ -9,7 +9,7 @@ import { withDefaults } from '../data/avr-cases';
 import { evaluate } from '../lib/avr';
 import { checklist } from '../lib/checklist';
 import { getCountry } from '../data/countries';
-import { destinationEntry, ENTRY_TEXT } from '../lib/destination';
+import { destinationEntry, entryText, entryTag, presentVerdict } from '../lib/destination';
 import { SITE } from '../config/site';
 import { t, href, type Lang } from '../i18n/ui';
 interface Props { lang: Lang; sc: Scenario }
@@ -24,22 +24,25 @@ const reasons = r.reasons.filter((x) => r.verdict !== 'not_eligible' || x.effect
 const items = r.verdict === 'eligible' || r.verdict === 'check' ? checklist(input) : [];
 const country = sc.country ? getCountry(sc.country) : undefined;
 const entry = country ? destinationEntry(country, input.visaStamp) : undefined;
+const nm = country ? { en: country.country, zh: country.nameZh } : { en: '', zh: '' };
+const pv = presentVerdict(r.verdict, input.nationality === 'CN' ? entry : undefined, nm);
+const headline = pv.en ? (zh ? pv.zh! : pv.en) : s.verdict[r.verdict];
 const shareHash = new URLSearchParams(Object.entries(input).map(([k, v]) => [k, String(v)])).toString();
 const L = sc[lang];
 const jsonLd = [
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: L.title, acceptedAnswer: { '@type': 'Answer', text: `${s.verdict[r.verdict]}. ${L.intro}` } }] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: L.title, acceptedAnswer: { '@type': 'Answer', text: `${headline}. ${L.intro}` } }] },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: s.nav.scenarios, item: new URL(href(lang, '/scenarios/'), SITE.url).toString() },
     { '@type': 'ListItem', position: 2, name: L.h1, item: new URL(href(lang, `/scenarios/${sc.slug}/`), SITE.url).toString() },
   ] },
 ];
 ---
-<Base lang={lang} title={L.title} description={`${s.verdict[r.verdict]}. ${L.intro}`.slice(0, 158)} path={`/scenarios/${sc.slug}/`} jsonLd={jsonLd}>
+<Base lang={lang} title={L.title} description={`${headline}. ${L.intro}`.slice(0, 158)} path={`/scenarios/${sc.slug}/`} jsonLd={jsonLd}>
   <p class="breadcrumbs"><a href={href(lang, '/scenarios/')}>{s.nav.scenarios}</a> / {L.h1}</p>
   <h1>{L.h1}</h1>
   <p class="lede">{L.intro}</p>
-  <div class={`verdict v-${r.verdict}`} data-verdict={r.verdict}>
-    <h2>{s.verdict[r.verdict]}</h2>
+  <div class={`verdict v-${pv.cls}`} data-verdict={r.verdict}>
+    <h2>{headline}</h2>
     <p class="small">{zh ? '假设：其他条件都满足（I-94 有效、护照有效、一直保持身份、没有申请新签证）。' : 'Assumes everything else is in order: valid I-94, valid passport, status maintained, no new visa application.'}</p>
   </div>
   <ul class="reasons">
@@ -50,7 +53,7 @@ const jsonLd = [
   {country && entry && input.nationality === 'CN' && (
     <>
       <h2>{zh ? `去程：中国护照能进${country.nameZh}吗？` : `Getting in: ${country.country} with a Chinese passport`}</h2>
-      <p><span class={`pill s-${country.status}`}>{s.countryStatus[country.status]}</span> <strong>{zh ? ENTRY_TEXT[entry].zh : ENTRY_TEXT[entry].en}</strong></p>
+      <p data-entry={entry}><span class={`tag ${entry === 'needs_visa' ? 'fail' : entry === 'check' ? 'check' : 'ok'}`}>{zh ? entryTag(entry, nm).zh : entryTag(entry, nm).en}</span> <strong>{zh ? entryText(entry, nm).zh : entryText(entry, nm).en}</strong></p>
       <p class="small">{zh ? country.conditions_zh : country.conditions_en} <a href={href(lang, `/countries/${country.slug}/`)}>{zh ? '来源和细节' : 'Source and details'}</a> <span class="muted">({s.verified} {country.verified_date})</span></p>
     </>
   )}

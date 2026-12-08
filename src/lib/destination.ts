@@ -35,11 +35,45 @@ export const ENTRY_TEXT: Record<EntryResult, { en: string; zh: string }> = {
     zh: '满足这里列出的条件，你的美签可以帮你入境。',
   },
   needs_visa: {
-    en: 'With your U.S. visa in this state, you need this country’s own visa to get in.',
-    zh: '以你美签现在的状态，得先办这个国家的签证才能入境。',
+    en: 'With your U.S. visa in this state, you need a visa for {name} to get in.',
+    zh: '以你美签现在的状态，得先办{name}签证才能入境。',
   },
   check: {
     en: 'Unverified, check embassy. Official sources do not say whether this works.',
     zh: '无法核实，请向使馆确认。官方来源没有说明这种情况是否可行。',
   },
 };
+
+/** Entry sentence with the destination's name filled in. */
+export const entryText = (e: EntryResult, name: { en: string; zh: string }) => ({
+  en: ENTRY_TEXT[e].en.replace('{name}', name.en),
+  zh: ENTRY_TEXT[e].zh.replace('{name}', name.zh),
+});
+
+/** Short badge for the entry result, named after the destination. */
+export const entryTag = (e: EntryResult, name: { en: string; zh: string }) =>
+  ({
+    ok: { en: 'Entry allowed', zh: '可以入境' },
+    ok_if_conditions: { en: 'Entry if conditions met', zh: '满足条件可入境' },
+    needs_visa: { en: `Needs a ${name.en} visa`, zh: `需要先办${name.zh}签证` },
+    check: { en: 'Unverified', zh: '无法核实' },
+  })[e];
+
+/**
+ * How a verdict is shown once the trip out is known. A return that works is never shown
+ * green when the traveler cannot get into the destination. Checker and scenario pages share this.
+ */
+export function presentVerdict(
+  verdict: string,
+  entry: EntryResult | undefined,
+  name: { en: string; zh: string },
+): { cls: string; en?: string; zh?: string } {
+  if (verdict === 'eligible' && entry === 'needs_visa') {
+    return {
+      cls: 'check',
+      en: `Coming back likely works, but you need a visa for ${name.en} first`,
+      zh: `回美国大概率没问题，但去${name.zh}要先办签证`,
+    };
+  }
+  return { cls: verdict };
+}
