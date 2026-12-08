@@ -34,7 +34,17 @@ export const AFFILIATE = {
 export const ANALYTICS = {
   // Plausible-style script. Leave domain empty to load nothing.
   plausibleDomain: '',
-  scriptSrc: 'https://plausible.io/js/script.js',
+  // The tagged-events build lets the checker send three custom events:
+  // "Verdict" (prop: verdict), "Copy Link" and "Affiliate Click".
+  scriptSrc: 'https://plausible.io/js/script.tagged-events.js',
+};
+
+// The owner's own channels. Each link renders only when it is filled in.
+export const SOCIAL = {
+  xiaohongshu: '',
+  x: '',
+  // Path under /public to a WeChat group QR image, e.g. '/wechat-group.png'.
+  wechatQr: '',
 };
 
 export const isPlaceholder = (v: string) => !v || v.includes('XXXX');

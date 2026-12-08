@@ -95,6 +95,14 @@ main { padding-bottom: 48px; min-height: 60vh; }
 .empty { text-align: center; padding: 28px 16px; color: var(--muted); }
 .empty svg { display: block; margin: 0 auto 10px; }
 
+/* Follow box and change log */
+.follow { margin-top: 18px; }
+.follow h3 { margin-top: 0; }
+.follow-links { display: flex; gap: 6px 18px; flex-wrap: wrap; margin-bottom: 0; }
+.qr { margin: 12px 0 0; }
+.changes { list-style: none; padding: 0; display: grid; gap: 14px; }
+.changes p { margin: 6px 0; }
+
 /* Tables */
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
 table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }

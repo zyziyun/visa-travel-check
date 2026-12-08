@@ -1,4 +1,5 @@
 ---
+import FollowBox from '../components/FollowBox.astro';
 import Base from '../layouts/Base.astro';
 import AdSlot from '../components/AdSlot.astro';
 import Affiliate from '../components/Affiliate.astro';
@@ -72,4 +73,5 @@ const jsonLd = [
   )}
   <AdSlot slot="inArticle" />
   <Affiliate lang={lang} />
+  <FollowBox lang={lang} />
 </Base>

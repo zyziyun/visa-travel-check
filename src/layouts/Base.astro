@@ -49,7 +49,8 @@ const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) 
     {ANALYTICS.plausibleDomain && (
       <script defer data-domain={ANALYTICS.plausibleDomain} src={ANALYTICS.scriptSrc}></script>
     )}
-  </head>
+    <link rel="alternate" type="application/rss+xml" title="Rule changes" href="/changes.xml" />
+</head>
   <body>
     <a class="skip" href="#main">{lang === 'zh' ? '跳到正文' : 'Skip to content'}</a>
     <header class="site-header">
@@ -79,6 +80,7 @@ const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) 
         <p>{s.lastReviewed}: <time datetime={SITE.lastReviewed}>{SITE.lastReviewed}</time></p>
         <p class="footer-links">
           <a href={href(lang, '/about/')}>{s.nav.about}</a>
+          <a href={href(lang, '/changes/')}>{lang === 'zh' ? '变更记录' : 'Change log'}</a>
           <a href={href(lang, '/privacy/')}>{s.privacy}</a>
           <a href={SITE.repo} rel="noopener">{s.openSource}</a>
         </p>

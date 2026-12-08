@@ -136,3 +136,16 @@ test('robots, sitemap and 404', async ({ request, page }) => {
   const res = await page.goto('/no-such-page/');
   expect(res?.status()).toBe(404);
 });
+
+test('change log page, RSS feed and follow box under the verdict', async ({ request, page }) => {
+  const rss = await request.get('/changes.xml');
+  expect(rss.status()).toBe(200);
+  const xml = await rss.text();
+  expect(xml).toContain('<rss');
+  expect(xml).toContain('fam.state.gov');
+  await page.goto('/zh/changes/');
+  await expect(page.locator('ol.changes > li')).toHaveCount(5);
+  await page.goto('/');
+  await page.getByRole('button', { name: 'See my result' }).click();
+  await expect(page.locator('#avr-output .follow a[href="/changes.xml"]')).toBeVisible();
+});
