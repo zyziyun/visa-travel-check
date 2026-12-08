@@ -7,6 +7,7 @@ export type EntryResult = 'ok' | 'ok_if_conditions' | 'needs_visa' | 'check';
 export function destinationEntry(
   c: Pick<Country, 'status' | 'expired_us_visa_ok'>,
   usVisa: 'expired' | 'unexpired' | 'none',
+  entries?: 'multiple' | 'single_unused' | 'single_used',
 ): EntryResult {
   switch (c.status) {
     case 'visa_free_anyway':
@@ -16,7 +17,9 @@ export function destinationEntry(
     case 'unverified':
       return 'check';
     case 'unlocks':
-      if (usVisa === 'unexpired') return 'ok_if_conditions';
+      // A used single-entry visa is still unexpired, but sources such as Mexico's ask for one that
+      // allows further entries, and most are silent. Never call it fine.
+      if (usVisa === 'unexpired') return entries === 'single_used' ? 'check' : 'ok_if_conditions';
       if (usVisa === 'none') return 'needs_visa';
       // Expired U.S. visa: only fine when the destination's own source says so.
       if (c.expired_us_visa_ok === true) return 'ok_if_conditions';

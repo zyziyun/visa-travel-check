@@ -15,3 +15,14 @@ describe('destination entry for Chinese passports', () => {
   ];
   for (const [name, c, v, want] of cases) it(name, () => expect(destinationEntry(c, v)).toBe(want));
 });
+
+describe('entries left on an unexpired visa', () => {
+  const unlocks = { status: 'unlocks' as const, expired_us_visa_ok: false };
+  it('a used single-entry visa is never shown as fine for an unlocks country', () => {
+    expect(destinationEntry(unlocks, 'unexpired', 'single_used')).toBe('check');
+  });
+  it('multiple or unused single entries keep the normal answer', () => {
+    expect(destinationEntry(unlocks, 'unexpired', 'multiple')).toBe('ok_if_conditions');
+    expect(destinationEntry(unlocks, 'unexpired', 'single_unused')).toBe('ok_if_conditions');
+  });
+});

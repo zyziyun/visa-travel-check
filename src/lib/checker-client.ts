@@ -82,7 +82,7 @@ export function initChecker(data: CheckerData) {
   function destFor(input: AvrInput): { d: DestEntry; entry: EntryResult } | undefined {
     const d = data.destEntry[input.destination];
     if (!d || input.nationality !== 'CN') return undefined;
-    return { d, entry: destinationEntry({ status: liveStatus(d), expired_us_visa_ok: d.expiredOk }, input.visaStamp) };
+    return { d, entry: destinationEntry({ status: liveStatus(d), expired_us_visa_ok: d.expiredOk }, input.visaStamp, input.visaEntries) };
   }
 
   function headline(input: AvrInput) {
