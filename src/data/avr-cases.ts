@@ -469,6 +469,34 @@ export const CASES: AvrCase[] = [
     reasons: ['valid_visa', 'nationality_proclamation'],
     basis: 'Proclamation 10998 lists Iran; a valid visa does not answer the travel-ban question by itself',
   },
+  {
+    name: 'H-4, expired H-4 visa, Canada 5 days, unexpired I-94',
+    input: { status: 'H-4', destination: 'canada' },
+    verdict: 'eligible',
+    reasons: ['basis_expired', 'dest_contiguous', 'trip_ok'],
+    basis: '22 CFR 41.112(d) applies to any nonimmigrant with an unexpired I-94 returning from contiguous territory within 30 days',
+  },
+  {
+    name: 'L-1, expired L-1 visa, Canada 4 days, unexpired I-94',
+    input: { status: 'L-1', destination: 'canada', tripDays: 4 },
+    verdict: 'eligible',
+    reasons: ['basis_expired', 'dest_contiguous', 'trip_ok'],
+    basis: '22 CFR 41.112(d) applies to any nonimmigrant with an unexpired I-94 returning from contiguous territory within 30 days',
+  },
+  {
+    name: 'Valid single-entry visa already used, Canada 5 days',
+    input: { visaStamp: 'unexpired', visaEntries: 'single_used', destination: 'canada' },
+    verdict: 'check',
+    reasons: ['single_entry_used', 'dest_contiguous'],
+    basis: '22 CFR 41.112(d) speaks of an expired visa; a used single-entry visa is not addressed',
+  },
+  {
+    name: 'Chinese F-1, expired visa, two weeks in Japan',
+    input: { destination: 'other', tripDays: 14 },
+    verdict: 'not_eligible',
+    reasons: ['dest_other'],
+    basis: '22 CFR 41.112(d) covers only contiguous territory and adjacent islands; Japan is neither',
+  },
 ];
 
 export const withDefaults = (c: AvrCase): AvrInput => ({ ...DEFAULT_INPUT, ...c.input });
