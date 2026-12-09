@@ -123,6 +123,7 @@ export function initChecker(data: CheckerData) {
     h2.textContent = text;
     vEl.querySelectorAll('.trip-line').forEach((n) => n.remove());
     if (scroll) track('Verdict', { verdict: r.verdict });
+    document.dispatchEvent(new CustomEvent('avr:result'));
     const dates = new Set<string>();
     const order = { fail: 0, check: 1, ok: 2, info: 3 } as const;
     const reasons = r.reasons.filter((x) => r.verdict !== 'not_eligible' || x.effect !== 'ok').slice().sort((a, b) => order[a.effect] - order[b.effect]);

@@ -1,5 +1,6 @@
 ---
 import FollowBox from './FollowBox.astro';
+import XCard from './XCard.astro';
 import Question from './Question.astro';
 import { ADJACENT_ISLANDS, CONTIGUOUS, CUBA, NATIONALITY_CODES, OTHER_DESTINATION, US_TERRITORIES } from '../core/data/avr-data';
 import { STATUSES } from '../core/logic/avr';
@@ -156,6 +157,7 @@ const step = (n: number) => `<span class="step-num">${C.stepOf(n)}</span>${C.ste
       <p class="small muted">{C.footer}</p>
       <p class="small"><a href={href(lang, '/rules/')}>{C.readMore}</a></p>
       <FollowBox lang={lang} />
+      <XCard lang={lang} />
     </div>
   </section>
 </div>

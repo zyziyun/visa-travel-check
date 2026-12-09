@@ -245,3 +245,21 @@ main > ol, main > ul:not(.cards):not(.changes) { max-width: 60em; }
   #ctable td.cname a { display: flex; align-items: center; min-height: 48px; }
   #ctable tr { padding: 6px 14px 12px; }
 }
+
+/* X follow card, shown at the end of a finished check */
+.xcard { position: relative; margin-top: 20px; padding: 20px 22px; background: var(--soft); border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: var(--radius); animation: xcard-in 0.4s ease-out; }
+.xcard[hidden] { display: none; }
+.xcard p { margin: 0; }
+.xcard-close { position: absolute; top: 6px; right: 6px; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; border-radius: var(--radius); color: var(--muted); cursor: pointer; }
+.xcard-close:hover { color: var(--ink); background: var(--card); }
+.xcard-who { display: flex; align-items: center; gap: 12px; padding-right: 44px; }
+.xcard-who img { border-radius: 50%; flex: none; }
+.xcard-name { font-weight: 700; color: var(--navy); }
+.xcard-bio { color: var(--muted); font-size: 0.95rem; }
+.xcard-title { margin-top: 14px !important; font-weight: 700; color: var(--ink); font-size: 1.05rem; line-height: 1.4; }
+.xcard-body { margin-top: 6px !important; color: var(--ink); }
+.xcard-follow { margin-top: 14px; gap: 10px; background: var(--navy); }
+.xcard-follow:hover { background: var(--accent-dark); }
+@keyframes xcard-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .xcard { animation: none; } }
+@media print { .xcard { display: none !important; } }

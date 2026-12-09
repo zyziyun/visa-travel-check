@@ -340,3 +340,37 @@ test('country tables in every language fit the screen without sideways scroll', 
     expect(wrap, `${lang || 'en'} table`).toBeLessThanOrEqual(1);
   }
 });
+
+test.describe('X follow card', () => {
+  test('hidden on load, shown after a finished check, and stays dismissed', async ({ page }) => {
+    await page.goto('/');
+    const card = page.locator('#xcard');
+    await expect(card).toBeHidden();
+    await page.waitForTimeout(1500);
+    await expect(card).toBeHidden();
+    await submit(page);
+    await expect(card).toBeVisible({ timeout: 8000 });
+    const follow = card.locator('a.xcard-follow');
+    await expect(follow).toHaveAttribute('href', 'https://x.com/Wendy_YunZi');
+    await expect(follow).toHaveAttribute('target', '_blank');
+    await expect(follow).toHaveAttribute('rel', /noopener/);
+    await card.locator('[data-xcard-close]').click();
+    await expect(card).toBeHidden();
+    expect(await page.evaluate(() => localStorage.getItem('xcard:dismissed'))).toBe('1');
+    await page.reload();
+    await submit(page);
+    await page.waitForTimeout(5000);
+    await expect(card).toBeHidden();
+  });
+
+  test('Esc closes it and the copy is localized', async ({ page }) => {
+    await page.goto('/zh/');
+    await submit(page);
+    const card = page.locator('#xcard');
+    await expect(card).toBeVisible({ timeout: 8000 });
+    await expect(card.locator('.xcard-follow')).toContainText('关注 @Wendy_YunZi');
+    await card.locator('[data-xcard-close]').focus();
+    await page.keyboard.press('Escape');
+    await expect(card).toBeHidden();
+  });
+});
