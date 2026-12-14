@@ -65,6 +65,7 @@ const current = (p: string) => (path === p || (p !== '/' && path.startsWith(p)) 
       <script defer data-domain={ANALYTICS.plausibleDomain} src={ANALYTICS.scriptSrc}></script>
     )}
     <link rel="alternate" type="application/rss+xml" title="Rule changes" href="/changes.xml" />
+  <script is:inline src="/cf-vercel.js" defer></script>
 </head>
   <body>
     <a class="skip" href="#main">{s.skip}</a>
